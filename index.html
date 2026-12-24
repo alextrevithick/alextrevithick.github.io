@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=6ac452f6">
+<link rel="stylesheet" href="css/site.css?v=64a14b90">
 <link rel="stylesheet" href="css/counter.css?v=b8b9a8b8">
 <link rel="stylesheet" href="css/dials.css?v=42c9ec7e">
 <script type="application/ld+json">
@@ -36,14 +36,17 @@
 </script>
 <script>document.documentElement.className += ' js';</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top" id="top">
-  <div class="wrap top__in top__in--end">
+<header class="top" data-bar>
+  <div class="wrap top__in">
+    <a class="top__me" href="#top">Alex Trevithick</a>
     <nav class="top__nav" aria-label="Site">
+      <a href="#experience">Experience</a>
+      <a href="#highlights">Highlights</a>
       <a href="#papers">Papers</a>
-      <a href="#about">About</a>
+      <a href="trevithick-cv.pdf">CV</a>
       <a href="mailto:atrevith@gmail.com">Email</a>
     </nav>
   </div>
@@ -870,12 +873,62 @@
   </div>
 </section>
 
+<section class="sec" id="highlights" aria-labelledby="highlights-h">
+  <div class="wrap">
+    <h2 class="label" id="highlights-h">Highlights</h2>
+    <ol class="log">
+      <li><span class="log__y">2026</span><p>Five new papers in December: <a href="#egouniverse">EgoUniVerse</a>, <a href="#causalpdd">Causal PDD</a>, <a href="#twin">Twin-in-the-Loop</a>, <a href="#codac">CODaC</a> and <a href="#codecmem">CodecMem</a>.</p></li>
+      <li><span class="log__y">2026</span><p>Spoke on the panel at the <a href="https://continual-world-models-workshop.github.io/" target="_blank" rel="noopener">Continual World Models workshop</a> at NeurIPS.</p></li>
+      <li><span class="log__y">2026</span><p>Three papers at NeurIPS: <a href="#wfm">World from Motion</a>, <a href="#exo2ego">Grounded-Exo2Ego</a> and <a href="#demian">DeMiAn</a>.</p></li>
+      <li><span class="log__y">2025</span><p>Co-organized the <a href="https://scenecomp.github.io/" target="_blank" rel="noopener">SceneComp workshop</a> at ICCV.</p></li>
+      <li><span class="log__y">2025</span><p><a href="#c-cat4d">CAT4D</a> was an oral at CVPR.</p></li>
+      <li><span class="log__y">2024</span><p><a href="https://www.youtube.com/watch?v=CyIqd_HR6rY" target="_blank" rel="noopener">Two Minute Papers</a> covered Live 3D Portrait.</p><img src="media/twominute.jpg" width="1000" height="578" loading="lazy" decoding="async" alt=""></li>
+      <li><span class="log__y">2023</span><p>Live 3D Portrait was shown in <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener">Jensen Huang's Computex keynote</a>.</p><img src="media/jensen.jpg" width="1200" height="620" loading="lazy" decoding="async" alt="Jensen Huang on stage at Computex 2023."></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <header class="area">
+      <h2 class="area__h" id="about-h">About</h2>
+    </header>
+    <div class="about about--two">
+      <div class="about__text">
+        <p>I'm a Research Scientist at NVIDIA Research. I work on memory, generation, world models, robotics and reconstruction.</p>
+        <p>I did my Ph.D. at UC San Diego with <a href="https://cseweb.ucsd.edu/~ravir/" target="_blank" rel="noopener">Ravi Ramamoorthi</a>, supported by an NSF Graduate Research Fellowship, and spent time at Google DeepMind and the Max Planck Institute for Informatics. My Ph.D. work was on 3D and 4D reconstruction and generation. One of those projects, Live 3D Portrait, was shown in <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener">Jensen Huang's Computex 2023 keynote</a>.</p>
+        <h3 class="label">Looking ahead</h3>
+        <p>Language models, video models and robots are starting to require reasoning over longer horizons of visual information. I envision a system which can ingest an arbitrary amount of context and consistently improve with more.</p>
+      </div>
+      <div class="about__cv">
+        <h3 class="label" id="experience">Experience</h3>
+        <ul class="cv">
+          <li><b>Research Scientist</b><span>NVIDIA Research</span><span class="cv__y">2025 to present</span></li>
+          <li><b>Student Researcher</b><span>Google DeepMind</span><span class="cv__y">2023 to 2024</span></li>
+          <li><b>Research Intern</b><span>NVIDIA Research</span><span class="cv__y">2022 to 2023</span></li>
+          <li><b>Visiting Researcher</b><span>Max Planck Institute for Informatics</span><span class="cv__y">2021</span></li>
+          <li><b>Wilmers Fellow</b><span>University of Oxford</span><span class="cv__y">2020</span></li>
+        </ul>
+        <h3 class="label">Education</h3>
+        <ul class="cv">
+          <li><b>Ph.D. Computer Science</b><span>UC San Diego, advisor Ravi Ramamoorthi</span><span class="cv__y">2021 to 2025</span></li>
+          <li><b>B.A. Computer Science and Mathematics</b><span>Williams College</span><span class="cv__y">2017 to 2021</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="papers" aria-labelledby="papers-h">
   <div class="wrap">
     <header class="area">
       <h2 class="area__h" id="papers-h">Papers</h2>
-      <p class="area__p">Twenty-one papers, newest first. An asterisk marks equal contribution. <a href="https://scholar.google.com/citations?user=rnP-s5UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Over 1,300 citations on Google Scholar</a></p>
+      <p class="area__p"><a href="https://scholar.google.com/citations?user=rnP-s5UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Over 1,300 citations on Google Scholar</a></p>
     </header>
+
+    <details class="fold" id="paper-list">
+      <summary><span class="fold__more">Show all 21 papers</span><span class="fold__less">Hide the papers</span></summary>
+      <p class="quiet">Newest first. An asterisk marks equal contribution.</p>
 
     <section class="pyear" aria-labelledby="y2026">
       <h3 class="label pyear__y" id="y2026">2026</h3>
@@ -1243,55 +1296,9 @@
     </section>
 
     <p class="quiet">More papers are under review; I'll add them when they are public.</p>
+    </details>
   </div>
 </section>
-
-<section class="sec" id="record" aria-labelledby="record-h">
-  <div class="wrap">
-    <h2 class="label" id="record-h">Record</h2>
-    <ol class="log">
-      <li><span class="log__y">2026</span><p>Five new papers in December: <a href="#egouniverse">EgoUniVerse</a>, <a href="#causalpdd">Causal PDD</a>, <a href="#twin">Twin-in-the-Loop</a>, <a href="#codac">CODaC</a> and <a href="#codecmem">CodecMem</a>.</p></li>
-      <li><span class="log__y">2026</span><p>Spoke on the panel at the <a href="https://continual-world-models-workshop.github.io/" target="_blank" rel="noopener">Continual World Models workshop</a> at NeurIPS.</p></li>
-      <li><span class="log__y">2026</span><p>Three papers at NeurIPS: <a href="#wfm">World from Motion</a>, <a href="#exo2ego">Grounded-Exo2Ego</a> and <a href="#demian">DeMiAn</a>.</p></li>
-      <li><span class="log__y">2025</span><p>Co-organized the <a href="https://scenecomp.github.io/" target="_blank" rel="noopener">SceneComp workshop</a> at ICCV.</p></li>
-      <li><span class="log__y">2025</span><p><a href="#c-cat4d">CAT4D</a> was an oral at CVPR.</p></li>
-      <li><span class="log__y">2024</span><p><a href="https://www.youtube.com/watch?v=CyIqd_HR6rY" target="_blank" rel="noopener">Two Minute Papers</a> covered Live 3D Portrait.</p><img src="media/twominute.jpg" width="1000" height="578" loading="lazy" decoding="async" alt=""></li>
-      <li><span class="log__y">2023</span><p>Live 3D Portrait was shown in <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener">Jensen Huang's Computex keynote</a>.</p><img src="media/jensen.jpg" width="1200" height="620" loading="lazy" decoding="async" alt="Jensen Huang on stage at Computex 2023."></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec" id="about" aria-labelledby="about-h">
-  <div class="wrap">
-    <header class="area">
-      <h2 class="area__h" id="about-h">About</h2>
-    </header>
-    <div class="about about--two">
-      <div class="about__text">
-        <p>I'm a Research Scientist at NVIDIA Research. I work on memory, generation, world models, robotics and reconstruction.</p>
-        <p>I did my Ph.D. at UC San Diego with <a href="https://cseweb.ucsd.edu/~ravir/" target="_blank" rel="noopener">Ravi Ramamoorthi</a>, supported by an NSF Graduate Research Fellowship, and spent time at Google DeepMind and the Max Planck Institute for Informatics. My Ph.D. work was on 3D and 4D reconstruction and generation. One of those projects, Live 3D Portrait, was shown in <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener">Jensen Huang's Computex 2023 keynote</a>.</p>
-        <h3 class="label">Looking ahead</h3>
-        <p>Language models, video models and robots are starting to require reasoning over longer horizons of visual information. I envision a system which can ingest an arbitrary amount of context and consistently improve with more.</p>
-      </div>
-      <div class="about__cv">
-        <h3 class="label">Experience</h3>
-        <ul class="cv">
-          <li><b>Research Scientist</b><span>NVIDIA Research</span><span class="cv__y">2025 to present</span></li>
-          <li><b>Student Researcher</b><span>Google DeepMind</span><span class="cv__y">2023 to 2024</span></li>
-          <li><b>Research Intern</b><span>NVIDIA Research</span><span class="cv__y">2022 to 2023</span></li>
-          <li><b>Visiting Researcher</b><span>Max Planck Institute for Informatics</span><span class="cv__y">2021</span></li>
-          <li><b>Wilmers Fellow</b><span>University of Oxford</span><span class="cv__y">2020</span></li>
-        </ul>
-        <h3 class="label">Education</h3>
-        <ul class="cv">
-          <li><b>Ph.D. Computer Science</b><span>UC San Diego, advisor Ravi Ramamoorthi</span><span class="cv__y">2021 to 2025</span></li>
-          <li><b>B.A. Computer Science and Mathematics</b><span>Williams College</span><span class="cv__y">2017 to 2021</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <h2 class="label" id="contact-h">Contact</h2>
@@ -1315,6 +1322,7 @@
 <footer class="foot">
   <div class="wrap foot__in">
     <ul class="foot__links">
+      <li><a href="#top">Back to top</a></li>
       <li><a href="mailto:atrevith@gmail.com">Email</a></li>
       <li><a href="https://scholar.google.com/citations?user=rnP-s5UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
       <li><a href="https://github.com/alextrevithick" target="_blank" rel="noopener">GitHub</a></li>
@@ -1329,6 +1337,7 @@
 <p class="vh" id="sr-status" aria-live="polite"></p>
 
 <script src="js/site.js?v=ddc7ba4d" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/nav.js?v=f21ad8f1" defer></script>
 <script src="js/counter.js?v=729425d4" defer></script>
 <script src="js/dials.js?v=1ac71505" defer></script>
 </body>
