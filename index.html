@@ -1,2420 +1,1334 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>Alex Trevithick</title>
-  <meta name="author" content="Alex Trevithick">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap">
-  <link rel="icon" type="image/png" href="images/seal_icon.png">
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/split-type"></script>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BBE72W766K"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-BBE72W766K');
-  </script>
-
-  <script>
-    $(document).ready(function() {
-      var token = '6fd1a27edd89b6';
-      var url = 'https://ipinfo.io?token=' + token;
-
-      $.getJSON(url, function(data) {
-        var city = data.city;
-        
-        // Send the city information to Google Analytics as an event label
-        gtag('event', 'city_info2', {
-          'event_label': city
-        });
-      })
-      .fail(function(jqxhr, textStatus, error) {
-        var err = textStatus + ", " + error;
-        console.log("Request Failed: " + err);
-      });
-    });
-  </script>
-
-  <!-- Update Outbound Link Tracking to Use gtag.js -->
-  <script>
-    var captureOutboundLink = function(url) {
-      gtag('event', 'click', {
-        'event_category': 'outbound',
-        'event_label': url,
-        'transport_type': 'beacon',
-        'event_callback': function() {
-          document.location = url;
-        }
-      });
-    }
-  </script>
-
-  <style>
-    :root {
-      --primary: #121212;
-      --secondary: #64ffda;
-      --text: #e6e6e6;
-      --text-secondary: #a0a0a0;
-      --accent: #ff5e5b;
-      --background: #121212;
-      --card-bg: rgba(30, 30, 30, 0.7);
-      --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-      --link: #64ffda;          /* New: unvisited link color */
-      --link-hover: #9fffea;    /* New: hover link color */
-      --link-visited: #64ffda;  /* New: visited link color */
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: var(--background);
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(100, 255, 218, 0.03) 0%, transparent 60%),
-        radial-gradient(circle at 85% 85%, rgba(255, 94, 91, 0.03) 0%, transparent 60%),
-        linear-gradient(180deg, rgba(18, 18, 18, 1) 0%, rgba(24, 24, 28, 1) 100%);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    /* Navigation */
-    .navbar {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background-color: rgba(18, 18, 18, 0.85);
-      backdrop-filter: blur(10px);
-      z-index: 100;
-      padding: 1rem 0;
-      transition: var(--transition);
-    }
-
-    .navbar-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Wave-Particle Duality Logo - Complete Redesign */
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 500;
-      letter-spacing: 0.02em;
-    }
-    
-    .logo-icon {
-      position: relative;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: rgba(30, 41, 59, 0.6);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    
-    /* Wave animation using SVG for perfect continuity */
-    .wave-container {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .wave-svg {
-      position: absolute;
-      width: 100%;
-      height: 2px;
-      top: 50%;
-      transform: translateY(-50%);
-      overflow: hidden;
-    }
-    
-    .wave-svg svg {
-      position: absolute;
-      width: 200%;
-      height: 100%;
-      left: 0;
-      animation: moveSvgWave 6s infinite linear;
-    }
-    
-    @keyframes moveSvgWave {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-    
-    /* Central particle */
-    .particle {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      background: #4fd1c5;
-      border-radius: 50%;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 10px 2px rgba(79, 209, 197, 0.6);
-      z-index: 3;
-      animation: particleJitter 3.7s infinite ease-in-out;
-    }
-    
-    @keyframes particleJitter {
-      0%, 100% {
-        transform: translate(-50%, -50%);
-      }
-      25% {
-        transform: translate(-48%, -52%);
-      }
-      50% {
-        transform: translate(-51%, -49%);
-      }
-      75% {
-        transform: translate(-52%, -51%);
-      }
-    }
-    
-    /* Orbit and electron */
-    .orbit {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      border: 1px solid rgba(79, 209, 197, 0.4);
-      border-radius: 50%;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 2;
-    }
-    
-    .orbit-pulse {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border: 1px dashed rgba(79, 209, 197, 0.2);
-      border-radius: 50%;
-      animation: orbitPulse 4.7s infinite ease-in-out;
-    }
-    
-    @keyframes orbitPulse {
-      0%, 100% {
-        opacity: 0.2;
-        transform: scale(0.95);
-      }
-      50% {
-        opacity: 0.6;
-        transform: scale(1.05);
-      }
-    }
-    
-    /* Electron with stochastic movement */
-    .electron-wrapper {
-      position: absolute;
-      width: 24px; /* Match exactly with orbit width */
-      height: 24px; /* Match exactly with orbit height */
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      animation: rotateElectron 8s infinite linear;
-      z-index: 2;
-    }
-    
-    @keyframes rotateElectron {
-      0% {
-        transform: translate(-50%, -50%) rotate(0deg);
-      }
-      100% {
-        transform: translate(-50%, -50%) rotate(360deg);
-      }
-    }
-    
-    .electron {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      background: #4fd1c5;
-      border-radius: 50%;
-      top: 0;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 6px 1px rgba(79, 209, 197, 0.6);
-      animation: electronStochastic 3.7s infinite ease-in-out;
-    }
-    
-    @keyframes electronStochastic {
-      0%, 100% {
-        transform: translate(-50%, -50%);
-      }
-      25% {
-        transform: translate(-52%, -48%);
-      }
-      50% {
-        transform: translate(-48%, -52%);
-      }
-      75% {
-        transform: translate(-51%, -49%);
-      }
-    }
-    
-    /* Background glow */
-    .glow {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle, rgba(79, 209, 197, 0.2) 0%, rgba(79, 209, 197, 0) 70%);
-      animation: glowPulse 3.9s infinite alternate ease-in-out;
-      z-index: 1;
-    }
-    
-    @keyframes glowPulse {
-      0% {
-        opacity: 0.3;
-      }
-      100% {
-        opacity: 0.7;
-      }
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-    }
-
-    .nav-link {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      position: relative;
-      transition: var(--transition);
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 2px;
-      bottom: -5px;
-      left: 0;
-      background-color: var(--secondary);
-      transition: var(--transition);
-    }
-
-    .nav-link:hover {
-      color: var(--secondary);
-    }
-
-    .nav-link:hover::after {
-      width: 100%;
-    }
-
-    /* Hero Section */
-    .hero {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 800px;
-      text-align: center;
-    }
-
-    .hero-subtitle {
-      color: var(--secondary);
-      font-size: 1.2rem;
-      margin-bottom: 1rem;
-      font-weight: 400;
-    }
-
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 5rem;
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
-      font-weight: 700;
-    }
-
-    .hero-description {
-      max-width: 600px;
-      color: var(--text-secondary);
-      font-size: 1.1rem;
-      margin-bottom: 2rem;
-    }
-
-    .hero-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-top: 2rem;
-      margin-bottom: 2.5rem;
-      flex-wrap: wrap;
-    }
-
-    .hero-link {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1rem;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-link:hover {
-      color: var(--secondary);
-      transform: translateY(-3px);
-    }
-
-    .hero-image {
-      display: none;
-    }
-
-    .btn {
-      display: inline-block;
-      background-color: transparent;
-      color: var(--secondary);
-      border: 1px solid var(--secondary);
-      border-radius: 4px;
-      padding: 0.75rem 1.5rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .btn:hover {
-      background-color: rgba(100, 255, 218, 0.1);
-      transform: translateY(-3px);
-    }
-
-    /* About Section */
-    .section {
-      padding: 100px 0;
-      position: relative;
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      margin-bottom: 3rem;
-      position: relative;
-      display: inline-block;
-    }
-
-    .section-title::after {
-      content: '';
-      position: absolute;
-      width: 80px;
-      height: 4px;
-      background-color: var(--secondary);
-      bottom: -10px;
-      left: 0;
-    }
-
-    .about-content {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .about-text {
-      color: var(--text-secondary);
-    }
-
-    .about-text p {
-      margin-bottom: 1.5rem;
-    }
-
-    .about-image {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 2rem;
-    }
-
-    .about-image img {
-      width: 250px;
-      height: 250px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Research Section */
-    .research-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 2rem;
-    }
-
-    .research-card {
-      background-color: var(--card-bg);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      transition: var(--transition);
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .research-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    .research-image {
-      width: 100%;
-      height: 0;
-      padding-bottom: 100%; /* Square aspect ratio */
-      position: relative;
-      overflow: hidden;
-      transition: var(--transition);
-    }
-
-    .research-image a {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 2;
-    }
-
-    .research-image img, 
-    .research-image video {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 0.3s ease;
-    }
-
-    .research-card:hover .research-image img {
-      transform: scale(1.05);
-    }
-
-    .research-content {
-      padding: 1.5rem;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .research-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      color: var(--text);
-    }
-
-    .research-authors {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 1rem;
-    }
-
-    .research-venue {
-      font-size: 0.85rem;
-      font-style: italic;
-      color: var(--secondary);
-      margin-bottom: 1rem;
-    }
-
-    .research-description {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.5rem;
-      flex-grow: 1;
-    }
-
-    .research-links {
-      display: flex;
-      gap: 1rem;
-      margin-top: auto;
-    }
-
-    .research-link {
-      font-size: 0.85rem;
-      color: var(--link);
-      text-decoration: none;
-      transition: var(--transition);
-      font-weight: 600;
-    }
-
-    .research-link:hover {
-      color: var(--link-hover);
-    }
-
-    .research-link:visited {
-      color: var(--link-visited);
-    }
-
-    /* Media Section */
-    .media-list {
-      background-color: var(--card-bg);
-      border-radius: 10px;
-      padding: 2rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    }
-
-    .media-item {
-      padding: 1rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .media-item:last-child {
-      border-bottom: none;
-    }
-
-    .media-date {
-      font-weight: 700;
-      color: var(--secondary);
-      margin-bottom: 0.5rem;
-    }
-
-    .media-content {
-      color: var(--text-secondary);
-    }
-
-    /* Experience Section */
-    .experience-container {
-      display: flex;
-      flex-direction: column;
-      gap: 3rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .experience-item {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      padding: 1.5rem;
-      border-radius: 8px;
-      background-color: rgba(30, 41, 59, 0.4);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      position: relative;
-    }
-
-    .experience-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .experience-logo {
-      flex-shrink: 0;
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 3px solid var(--accent);
-      background-color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.25rem;
-    }
-
-    .experience-logo img {
-      width: 75%;
-      height: 75%;
-      object-fit: contain;
-    }
-
-    .experience-content {
-      flex: 1;
-    }
-
-    .experience-title {
-      font-size: 1.4rem;
-      margin-bottom: 0.75rem;
-      color: var(--text);
-    }
-
-    .experience-institution {
-      font-size: 1.1rem;
-      color: var(--text-secondary);
-      margin-bottom: 1rem;
-    }
-
-    .experience-details {
-      color: var(--text-secondary);
-      margin-bottom: 0.5rem;
-      line-height: 1.5;
-    }
-
-    .experience-date {
-      position: absolute;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      font-weight: bold;
-      color: var(--accent);
-      font-size: 1.1rem;
-      background-color: rgba(255, 94, 91, 0.1);
-      padding: 0.4rem 0.8rem;
-      border-radius: 4px;
-    }
-
-    @media (max-width: 768px) {
-      .experience-item {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
-        padding-bottom: 4rem; /* Add space at bottom for date */
-        padding-top: 1.5rem; /* Reduce top padding */
-      }
-      
-      .experience-logo {
-        width: 80px;
-        height: 80px;
-      }
-      
-      .experience-date {
-        bottom: 1rem;
-        right: 50%;
-        transform: translateX(50%);
-        top: auto; /* Reset top property */
-      }
-    }
-
-    /* Education Section Styles */
-    .education-container {
-      display: flex;
-      flex-direction: column;
-      gap: 3rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .education-item {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      padding: 1.5rem;
-      border-radius: 8px;
-      background-color: rgba(30, 41, 59, 0.4);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      position: relative;
-    }
-
-    .education-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .education-logo {
-      flex-shrink: 0;
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 3px solid var(--accent);
-      background-color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.25rem;
-    }
-
-    .education-logo img {
-      width: 90%;
-      height: 90%;
-      object-fit: contain;
-    }
-
-    .education-content {
-      flex: 1;
-    }
-
-    .education-degree {
-      font-size: 1.4rem;
-      margin-bottom: 0.75rem;
-      color: var(--text);
-    }
-
-    .education-institution {
-      font-size: 1.1rem;
-      color: var(--text-secondary);
-      margin-bottom: 1rem;
-    }
-
-    .education-details {
-      color: var(--text-secondary);
-      margin-bottom: 0.5rem;
-      line-height: 1.4;
-    }
-
-    .education-year {
-      position: absolute;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      font-weight: bold;
-      color: var(--accent);
-      font-size: 1.1rem;
-      background-color: rgba(255, 94, 91, 0.1);
-      padding: 0.4rem 0.8rem;
-      border-radius: 4px;
-    }
-
-    @media (max-width: 768px) {
-      .education-item {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
-        padding-bottom: 4rem; /* Add space at bottom for date */
-        padding-top: 1.5rem; /* Reduce top padding */
-      }
-      
-      .education-logo {
-        width: 80px;
-        height: 80px;
-      }
-      
-      .education-year {
-        bottom: 1rem;
-        right: 50%;
-        transform: translateX(50%);
-        top: auto; /* Reset top property */
-      }
-    }
-
-    /* Footer */
-    .footer {
-      padding: 3rem 0;
-      text-align: center;
-      color: var(--text-secondary);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .footer-content {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      margin: 2rem 0;
-    }
-
-    .footer-link {
-      color: var(--text);
-      text-decoration: none;
-      transition: var(--transition);
-    }
-
-    .footer-link:hover {
-      color: var(--secondary);
-    }
-
-    .footer-credit {
-      display: none;
-    }
-
-    /* Animations */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive */
-    @media (max-width: 992px) {
-      .hero-title {
-        font-size: 4rem;
-      }
-      
-      .about-content {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      
-      .about-image {
-        order: -1;
-        max-width: 400px;
-        margin: 0 auto;
-      }
-      
-      /* Responsive styles for the new About section */
-      #about .about-container > div > div {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 40px;
-      }
-      
-      #about .about-container > div > div > div:first-child {
-        align-items: center;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .hero-title {
-        font-size: 3rem;
-      }
-      
-      .hero-image {
-        display: none;
-      }
-      
-      .research-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .education-item {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
-      }
-      
-      .education-logo {
-        width: 80px;
-        height: 80px;
-      }
-      
-      /* Additional responsive styles for the About section on smaller screens */
-      #about .about-container > div > div {
-        padding: 30px 20px;
-      }
-      
-      #about .about-container > div > div > div:first-child > div:first-child {
-        width: 200px;
-        height: 200px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      /* Even smaller screens adjustments for About section */
-      #about .about-container > div > div > div:first-child > div:first-child {
-        width: 180px;
-        height: 180px;
-      }
-      
-      #about .about-container h3:first-of-type {
-        font-size: 1.5rem;
-      }
-      
-      #about .about-container p {
-        font-size: 1rem;
-      }
-    }
-
-    /* Particle Background */
-    .particles {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-    }
-
-    /* Scroll Progress Bar */
-    .progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      background-color: var(--secondary);
-      width: 0%;
-      z-index: 1000;
-      transition: width 0.1s ease;
-    }
-
-    /* Mobile Menu */
-    .mobile-menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    @media (max-width: 768px) {
-      .mobile-menu-btn {
-        display: block;
-      }
-      
-      .nav-links {
-        position: fixed;
-        top: 0;
-        right: -300px;
-        width: 300px;
-        height: 100vh;
-        background-color: var(--primary);
-        flex-direction: column;
-        padding: 2rem;
-        transition: right 0.3s ease;
-      }
-      
-      .nav-links.active {
-        right: 0;
-      }
-    }
-
-    /* Global link styles */
-    a {
-      color: var(--link);
-      text-decoration: none;
-      transition: var(--transition);
-    }
-
-    a:hover {
-      color: var(--link-hover);
-    }
-
-    a:visited {
-      color: var(--link-visited);
-    }
-
-    /* About section link styles */
-    .about-text a {
-      color: var(--link);
-      font-weight: 500;
-      border-bottom: 1px dashed rgba(100, 255, 218, 0.4);
-      padding-bottom: 1px;
-    }
-
-    .about-text a:hover {
-      color: var(--link-hover);
-      border-bottom: 1px dashed var(--link-hover);
-    }
-
-    .about-text a:visited {
-      color: var(--link-visited);
-    }
-
-    /* Update hero links for better mobile display */
-    @media (max-width: 480px) {
-      .hero-links {
-        gap: 1rem;
-      }
-      
-      .hero-link {
-        font-size: 0.9rem;
-      }
-      
-      .hero-title {
-        font-size: 2.5rem;
-      }
-      
-      .hero-description {
-        font-size: 1rem;
-      }
-    }
-
-    /* Add cursor-tracking background effect */
-    .cursor-effect {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: -2;
-      opacity: 0.4;
-    }
-
-    .cursor-glow {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(100, 255, 218, 0.05) 0%,
-        rgba(100, 255, 218, 0.02) 40%,
-        transparent 70%
-      );
-      transform: translate(-50%, -50%);
-      transition: transform 0.8s cubic-bezier(0.075, 0.82, 0.165, 1);
-    }
-
-    /* Timeline Section Styles */
-    .timeline {
-      position: relative;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2rem 0;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      background: var(--accent);
-      transform: translateX(-50%);
-    }
-    
-    /* Add decorative circle at the end of timeline */
-    .timeline::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 16px;
-      height: 16px;
-      background: var(--accent);
-      border-radius: 50%;
-      transform: translateX(-50%);
-      box-shadow: 0 0 0 4px rgba(255, 94, 91, 0.2);
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 3rem;
-      width: 100%;
-    }
-
-    .timeline-item:nth-child(odd) {
-      padding-right: calc(50% + 2rem);
-      text-align: right;
-    }
-
-    .timeline-item:nth-child(even) {
-      padding-left: calc(50% + 2rem);
-      text-align: left;
-    }
-
-    .timeline-icon {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      background: white;
-      border: 3px solid var(--accent);
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      z-index: 1;
-      padding: 0.25rem;
-    }
-
-    .timeline-icon img {
-      width: 85%;
-      height: 85%;
-      object-fit: contain;
-    }
-
-    .timeline-content {
-      padding: 1.5rem;
-      background: rgba(30, 41, 59, 0.4);
-      border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .timeline-content:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .timeline-content h3 {
-      margin-bottom: 0.5rem;
-      color: var(--text-primary);
-      font-size: 1.3rem;
-    }
-
-    .timeline-content p {
-      color: var(--text-secondary);
-      margin-bottom: 0.5rem;
-    }
-
-    .timeline-date {
-      display: inline-block;
-      padding: 0.4rem 0.8rem;
-      background-color: rgba(255, 94, 91, 0.1);
-      color: var(--accent);
-      border-radius: 4px;
-      font-size: 1.1rem;
-      font-weight: bold;
-      margin-top: 0.5rem;
-    }
-
-    /* Media Section Styles */
-    .media-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-      gap: 2rem;
-    }
-
-    .media-item {
-      background: rgba(30, 41, 59, 0.4);
-      border-radius: 8px;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      height: 100%;
-      display: grid;
-      grid-template-rows: auto 1fr;
-    }
-
-    .media-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .media-image {
-      position: relative;
-      height: 220px;
-      overflow: hidden;
-    }
-
-    @media (min-width: 992px) {
-      .media-image {
-        height: 280px;
-      }
-    }
-
-    @media (min-width: 1200px) {
-      .media-image {
-        height: 320px;
-      }
-    }
-
-    .media-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-
-    .play-button {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 60px;
-      height: 60px;
-      background-color: rgba(0, 0, 0, 0.7);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      opacity: 0.8;
-      transition: all 0.3s ease;
-    }
-
-    .play-button svg {
-      width: 30px;
-      height: 30px;
-      margin-left: 4px;
-    }
-
-    .media-item:hover .play-button {
-      background-color: var(--accent);
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1.1);
-    }
-
-    .media-item:hover .media-image img {
-      transform: scale(1.05);
-      filter: brightness(0.8);
-    }
-
-    .media-content {
-      padding: 1.5rem;
-      display: grid;
-      grid-template-rows: auto auto 1fr auto;
-      gap: 0.8rem;
-    }
-
-    .media-title {
-      font-size: 1.3rem;
-      color: var(--text-primary);
-    }
-
-    .media-description {
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .media-spacer {
-      /* Empty spacer to push button to bottom */
-    }
-
-    .media-link {
-      display: inline-block;
-      padding: 0.5rem 1rem;
-      background: var(--accent);
-      color: var(--background);
-      border-radius: 4px;
-      font-weight: bold;
-      text-decoration: none;
-      transition: background 0.3s ease;
-      width: fit-content;
-      margin-top: auto;
-    }
-
-    .media-link:hover {
-      background: #4fd1c5;
-    }
-
-    @media (max-width: 768px) {
-      .timeline::before {
-        left: 30px;
-      }
-      
-      .timeline::after {
-        left: 30px;
-      }
-      
-      .timeline-item:nth-child(odd),
-      .timeline-item:nth-child(even) {
-        padding-left: 80px;
-        padding-right: 0;
-        text-align: left;
-      }
-      
-      .timeline-icon {
-        left: 30px;
-      }
-      
-      .media-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Add essential fixes for the About section */
-    #about .section-title::after {
-      height: 2px !important;
-    }
-    
-    #about .about-container {
-      position: relative;
-      z-index: 2;
-    }
-    
-    /* Medium screen adjustments - for tablets and small laptops */
-    @media (min-width: 769px) and (max-width: 1199px) {
-      #about .about-content-wrapper {
-        padding-top: 80px !important;
-        grid-template-columns: 1fr 1fr !important;
-      }
-      
-      #about .profile-container {
-        margin-top: 20px !important;
-      }
-      
-      #about .profile-image {
-        width: 180px !important;
-        height: 180px !important;
-        margin-top: 10px !important;
-      }
-      
-      #about .bio-greeting {
-        margin-top: 15px !important;
-      }
-    }
-    
-    /* Mobile adjustments */
-    @media (max-width: 768px) {
-      #about .about-content-wrapper {
-        grid-template-columns: 1fr !important;
-        gap: 30px !important;
-        padding: 50px 30px 30px !important;
-      }
-      
-      #about .profile-container {
-        align-items: center !important;
-      }
-      
-      #about .profile-image {
-        width: 180px !important;
-        height: 180px !important;
-        margin-bottom: 30px !important;
-        margin-top: 15px !important;
-      }
-    }
-  </style>
-
-  <style>
-    @media (min-width: 769px) and (max-width: 1199px) {
-      /* Fix for the banner */
-      #about .about-banner {
-        height: 3px !important;
-        min-height: 3px !important;
-        max-height: 3px !important;
-        overflow: hidden !important;
-      }
-      
-      /* Add more padding to the content wrapper */
-      #about .about-content-wrapper {
-        padding-top: 80px !important;
-      }
-      
-      /* Add more margin to the profile container */
-      #about .profile-container {
-        margin-top: 20px !important;
-      }
-      
-      /* Reduce profile image size slightly */
-      #about .profile-image {
-        width: 180px !important;
-        height: 180px !important;
-        margin-top: 10px !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Trevithick | Memory, world models, robotics</title>
+<meta name="description" content="Alex Trevithick is a Research Scientist at NVIDIA Research working on memory, generation, world models, robotics and reconstruction.">
+<meta property="og:title" content="Alex Trevithick | Memory, world models, robotics">
+<meta property="og:description" content="Alex Trevithick is a Research Scientist at NVIDIA Research working on memory, generation, world models, robotics and reconstruction.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alextrevithick.com/">
+<meta name="theme-color" content="#EDEEF0">
+<link rel="icon" href="media/icon-48.png?v=1" sizes="48x48" type="image/png">
+<link rel="icon" href="media/icon.svg?v=1" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=ae384e0b">
+<link rel="stylesheet" href="css/counter.css?v=b8b9a8b8">
+<link rel="stylesheet" href="css/dials.css?v=42c9ec7e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Alex Trevithick",
+  "jobTitle": "Research Scientist",
+  "worksFor": { "@type": "Organization", "name": "NVIDIA Research" },
+  "url": "https://alextrevithick.com/",
+  "sameAs": [
+    "https://scholar.google.com/citations?user=rnP-s5UAAAAJ&hl=en",
+    "https://github.com/alextrevithick",
+    "https://twitter.com/alextrevith"
+  ]
+}
+</script>
+<script>document.documentElement.className += ' js';</script>
 </head>
-
 <body>
-  <!-- Cursor Effect -->
-  <div class="cursor-effect">
-    <div class="cursor-glow"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap top__in top__in--end">
+    <nav class="top__nav" aria-label="Site">
+      <a href="#papers">Papers</a>
+      <a href="#about">About</a>
+      <a href="mailto:atrevith@gmail.com">Email</a>
+    </nav>
   </div>
-  
-  <!-- Progress Bar -->
-  <div class="progress-bar"></div>
-  
-  <!-- Particle Background -->
-  <div class="particles" id="particles-js"></div>
+</header>
 
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container navbar-container">
-      <a href="#" class="logo">
-        <div class="logo-icon">
-          <div class="glow"></div>
-          <div class="wave-container">
-            <div class="wave-svg">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 2">
-                <defs>
-                  <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="rgba(79, 209, 197, 0)" />
-                    <stop offset="10%" stop-color="rgba(79, 209, 197, 0.2)" />
-                    <stop offset="20%" stop-color="rgba(79, 209, 197, 0.8)" />
-                    <stop offset="30%" stop-color="rgba(79, 209, 197, 0.2)" />
-                    <stop offset="40%" stop-color="rgba(79, 209, 197, 0)" />
-                    <stop offset="50%" stop-color="rgba(79, 209, 197, 0)" />
-                    <stop offset="60%" stop-color="rgba(79, 209, 197, 0.2)" />
-                    <stop offset="70%" stop-color="rgba(79, 209, 197, 0.8)" />
-                    <stop offset="80%" stop-color="rgba(79, 209, 197, 0.2)" />
-                    <stop offset="90%" stop-color="rgba(79, 209, 197, 0)" />
-                    <stop offset="100%" stop-color="rgba(79, 209, 197, 0)" />
-                  </linearGradient>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#waveGradient)" />
-              </svg>
-            </div>
-            <div class="particle"></div>
-            <div class="orbit">
-              <div class="orbit-pulse"></div>
-            </div>
-            <div class="electron-wrapper">
-              <div class="electron"></div>
-            </div>
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="who">
+      <img class="who__photo" src="media/me_480.png" width="480" height="447" decoding="async" alt="Alex Trevithick">
+      <div class="who__id">
+        <h1 class="hero__h" id="hero-h">Alex Trevithick</h1>
+        <p class="who__role">Research Scientist, NVIDIA Research</p>
+        <p class="who__was">Ph.D., UC San Diego. Previously Google DeepMind.</p>
+      </div>
+      <p class="who__say">I build systems that remember what they see and get better with more information.</p>
+      <nav class="links who__nav" aria-label="Areas">
+        <a href="#visual-memory">Visual memory</a>
+        <a href="#robotics">Robotics</a>
+        <a href="#world-models">World models</a>
+        <a href="#generation">Video generation</a>
+        <a href="#reconstruction">Reconstruction</a>
+      </nav>
+    </div>
+
+    <h2 class="hero__idea">Intelligent systems improve with experience.</h2>
+    <figure class="hero__strip">
+      <div class="trio">
+        <div>
+          <div class="clip clip--own clip--cover" style="--w:400px;--ar:20/11;--pos:50% 0">
+            <img src="media/cm_push_seq_3_end.jpg" width="400" height="338" decoding="async" alt="">
+            <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_push_seq_3.mp4" width="400" height="338" aria-label="A simulated robot arm, seen from its wrist camera, pushes a blue block onto an orange target dot on its third attempt."></video>
+          </div>
+          <p class="trio__label"><a href="#add-attempts">More attempts</a>: a robot pushes closer to its target on each try.</p>
+        </div>
+        <div>
+          <div class="clip clip--own clip--cover" style="--w:800px;--ar:20/11">
+            <img src="media/m2r_tile_watermill.jpg" width="800" height="440" decoding="async" alt="">
+            <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/m2r_tile_watermill.mp4" width="800" height="440" aria-label="M2R: a stone watermill with a wooden wheel beside an arched bridge. The camera leaves over the bridge to two cottages and returns to the opening view. A small inset shows the coarse mesh the frame is rendered from."></video>
+          </div>
+          <p class="trio__label"><a href="#m2r">More places</a>: a world model remembers the watermill it left.</p>
+        </div>
+        <div>
+          <div class="clip clip--own clip--cover" style="--w:1024px;--ar:20/11">
+            <img src="media/cm_long_horse.jpg" width="1024" height="576" decoding="async" alt="">
+            <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_long_horse.mp4" width="1024" height="576" aria-label="A 60-second generated video: a rider on a chestnut horse in a mountain meadow."></video>
+          </div>
+          <p class="trio__label"><a href="#add-time">More time</a>: one minute of generated video.</p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+<section class="sec" id="visual-memory" aria-labelledby="vm-h">
+  <div class="wrap">
+    <header class="area">
+      <h2 class="area__h" id="vm-h">Visual memory</h2>
+      <p class="area__p">I work on memory that adapts to observation complexity.</p>
+    </header>
+
+    <article class="feature" id="codecmem">
+      <div class="feature__text">
+        <p class="label label--case">arXiv 2026</p>
+        <h3 class="feature__name">CodecMem</h3>
+        <p>CodecMem uses a video codec as the memory of a video model. A still scene costs nothing and fast motion costs more.</p>
+        <p class="feature__key">18x fewer inference FLOPs than dense attention on the benchmark; first average rank among 12 compressed-memory baselines.</p>
+        <p class="links">
+          <a href="https://research.nvidia.com/labs/amri/projects/codecmem/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2612.04174" target="_blank" rel="noopener">Paper</a>
+          <a href="#add-time">In a video model</a>
+          <a href="#add-attempts">In a robot policy</a>
+        </p>
+      </div>
+      <figure class="feature__media">
+        <div class="counter" role="group" aria-label="Token counter for a 20-second robot cup game">
+          <div class="counter__frame">
+            <img id="codec-img" src="media/seq/cup_150.jpg" width="640" height="360" loading="lazy" decoding="sync" alt="Wrist-camera view of a robot cup game. Green boxes mark the regions the codec stored for the 4 frames on screen.">
+            <span class="counter__chip counter__chip--tl">Robot cup game</span>
+            <span class="counter__chip counter__chip--tr"><i class="counter__sw" aria-hidden="true"></i>Codec stored&nbsp;<span id="codec-chip-n">52</span></span>
+            <span class="counter__chip counter__chip--bl">Dense: 340 per window</span>
+          </div>
+          <div class="counter__ctl">
+            <button type="button" class="btn" id="codec-play">Play</button>
+            <label class="vh" for="codec-range">Position in the 20-second clip</label>
+            <input class="range" id="codec-range" type="range" min="0" max="150" step="1" value="150" style="--p:100%">
+            <span class="counter__time" id="codec-time">20.0 s</span>
+          </div>
+          <div class="counter__read">
+            <p class="counter__line"><span class="label">Dense so far</span> <span class="counter__n" id="codec-dense-total">25,840</span></p>
+            <p class="counter__line"><span class="label">Codec so far</span> <span class="counter__n" id="codec-total">1,430</span></p>
+            <p class="counter__line"><span class="label">Fewer tokens</span> <span class="counter__n" id="codec-ratio">18.1x</span></p>
           </div>
         </div>
-        Alex Trevithick
-      </a>
-      <div class="nav-links">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#research" class="nav-link">Research</a>
-        <a href="#media" class="nav-link">Media</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="trevithick-cv.pdf" class="nav-link" onclick="captureOutboundLink('trevithick-cv.pdf'); return false;">CV</a>
-      </div>
-      <button class="mobile-menu-btn">☰</button>
-    </div>
-  </nav>
+        <figcaption class="cap">Green boxes mark what the codec stored for the 4 frames on screen. Whole clip: 1,430 codec tokens; dense attention keeps every token, 25,840.</figcaption>
+      </figure>
+    </article>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-content">
-      <h3 class="hero-subtitle fade-in">Hello, I'm</h3>
-      <h1 class="hero-title fade-in">Alex Trevithick</h1>
-      <p class="hero-description fade-in">
-        I'm a researcher, working on training and leveraging generative models for 3D and 4D computer vision.
-      </p>
-      <div class="hero-links fade-in">
-        <a href="mailto:atrevith@gmail.com" class="hero-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-          Email
-        </a>
-        <a href="https://twitter.com/alextrevith" class="hero-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
-          Twitter
-        </a>
-        <a href="https://scholar.google.com/citations?user=rnP-s5UAAAAJ&hl=en&oi=sra" class="hero-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-          Scholar
-        </a>
-        <a href="https://github.com/alextrevithick" class="hero-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-          GitHub
-        </a>
+    <article class="feature" id="m2r">
+      <div class="feature__text">
+        <p class="label label--case">arXiv 2026</p>
+        <h3 class="feature__name">M2R</h3>
+        <p>A real-time video renderer that stores what it generates on mesh surfaces, so a place looks the same when you return. It runs on worlds written by coding agents.</p>
+        <p class="feature__key">720p at 40 FPS; more than doubles object permanence.</p>
+        <p class="links">
+          <a href="https://research.nvidia.com/labs/sil/projects/m2r/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2611.32445" target="_blank" rel="noopener">Paper</a>
+        </p>
       </div>
-      <a href="#about" class="btn fade-in">Learn more</a>
-    </div>
-  </section>
+      <figure class="feature__media" data-sw>
+        <div class="clip clip--own" style="--w:1280px;--ar:1280/704">
+          <img src="media/m2r_watermill.jpg" width="1280" height="704" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/m2r_watermill.mp4" width="1280" height="704" aria-label="M2R single-agent walkthrough: a stone watermill with a wooden wheel beside an arched bridge. The camera leaves over the bridge to two cottages and returns to the opening view."></video>
+        </div>
+        <div class="thumbs js-only" role="group" aria-label="M2R clip shown">
+          <button type="button" aria-pressed="true" data-src="media/m2r_watermill.mp4" data-poster="media/m2r_watermill.jpg" data-w="1280" data-h="704" data-label="M2R single-agent walkthrough: a stone watermill with a wooden wheel beside an arched bridge. The camera leaves over the bridge to two cottages and returns to the opening view." data-cap="The camera leaves the watermill, walks to the cottages and returns to the same view."><img src="media/m2r_watermill.jpg" width="1280" height="704" loading="lazy" decoding="async" alt=""><span>Leave and return</span></button>
+          <button type="button" aria-pressed="false" data-src="media/m2r_four_agents.mp4" data-poster="media/m2r_four_agents.jpg" data-w="1920" data-h="1058" data-label="M2R: four agents in one generated town, in a two by two grid. Each tile has a small inset of the coarse mesh it is rendered from." data-cap="Four agents in one generated town, each with an inset of its coarse mesh."><img src="media/m2r_four_agents.jpg" width="1920" height="1058" loading="lazy" decoding="async" alt=""><span>One town</span></button>
+          <button type="button" aria-pressed="false" data-src="media/m2r_campus_underwater.mp4" data-poster="media/m2r_campus_underwater.jpg" data-w="1920" data-h="1058" data-label="M2R: four agents in one glass-walled building rendered as an underwater scene, in a two by two grid. Each tile follows one sea creature and has a small inset of the coarse mesh." data-cap="Four agents in one building, rendered underwater, each from its own camera."><img src="media/m2r_campus_underwater.jpg" width="1920" height="1058" loading="lazy" decoding="async" alt=""><span>Underwater</span></button>
+          <button type="button" aria-pressed="false" data-src="media/m2r_four_worlds.mp4" data-poster="media/m2r_four_worlds.jpg" data-w="1920" data-h="1058" data-label="M2R: four different worlds in a two by two grid: a person on a coast path, a tank among autumn trees, a goldfish over a sunken courtyard and a four-legged robot in a hall of stone columns. Each tile has a small inset of the coarse mesh." data-cap="Four worlds, each rendered from a coarse mesh."><img src="media/m2r_four_worlds.jpg" width="1920" height="1058" loading="lazy" decoding="async" alt=""><span>Four worlds</span></button>
+        </div>
+        <p class="links nojs-only"><a href="media/m2r_four_agents.mp4">One town clip</a><a href="media/m2r_campus_underwater.mp4">Underwater clip</a><a href="media/m2r_four_worlds.mp4">Four worlds clip</a></p>
+        <figcaption class="cap" data-sw-cap>The camera leaves the watermill, walks to the cottages and returns to the same view.</figcaption>
+      </figure>
+    </article>
 
-  <!-- About Section -->
-  <section id="about" class="section" style="padding-top: 40px; padding-bottom: 100px; position: relative;">
-    <div class="container">
-      <!-- Fixed height for the section title -->
-      <h2 class="section-title fade-in" style="margin-bottom: 1.5rem; font-size: 2.2rem; position: relative; z-index: 5;">About Me</h2>
-      
-      <div class="about-container fade-in" style="max-width: 1100px; margin: 30px auto 0; position: relative; z-index: 3;">
-        <!-- Main card with dark background -->
-        <div style="background-color: rgba(18, 18, 24, 0.7); 
-                    border-radius: 16px; 
-                    overflow: hidden;
-                    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-                    border: 1px solid rgba(255, 255, 255, 0.05);
-                    position: relative;">
-          
-          <!-- Decorative elements - THINNER BANNER with improved z-index and fixed height -->
-          <div class="about-banner" style="position: absolute; top: 0; left: 0; right: 0; height: 6px; 
-                      background: linear-gradient(90deg, var(--secondary), var(--accent));
-                      z-index: 10; min-height: 6px; max-height: 6px; overflow: hidden;"></div>
-          
-          <!-- Bottom gradient accent -->
-          <div style="position: absolute; bottom: 60px; left: 60px; width: 220px; height: 220px; 
-                      border-radius: 50%; background: radial-gradient(circle, 
-                      rgba(255, 94, 91, 0.05) 0%, transparent 70%);
-                      filter: blur(25px); z-index: 1;"></div>
-          
-          <!-- Only add the essential CSS fixes -->
-          <style>
-            /* Fix for the section title height and profile pic positioning */
-            .section-title::after {
-              height: 2px !important;
-            }
-            
-            .about-container {
-              position: relative;
-              z-index: 2;
-            }
-            
-            /* Medium screen adjustments - for tablets and small laptops */
-            @media (min-width: 769px) and (max-width: 1199px) {
-              .about-content-wrapper {
-                padding-top: 80px !important;
-                grid-template-columns: 1fr 1fr !important;
-              }
-              
-              .profile-container {
-                margin-top: 20px !important;
-              }
-              
-              .profile-image {
-                width: 180px !important;
-                height: 180px !important;
-                margin-top: 10px !important;
-              }
-              
-              .bio-greeting {
-                margin-top: 15px !important;
-              }
-            }
-            
-            @media (max-width: 768px) {
-              .about-content-wrapper {
-                grid-template-columns: 1fr !important;
-                gap: 30px !important;
-                padding: 50px 30px 30px !important;
-              }
-              
-              .profile-container {
-                align-items: center !important;
-              }
-              
-              .profile-image {
-                width: 180px !important;
-                height: 180px !important;
-                margin-bottom: 30px !important;
-                margin-top: 15px !important;
-              }
-              
-              .bio-greeting {
-                font-size: 1.5rem !important;
-                text-align: center !important;
-              }
-              
-              .bio-text, .research-description {
-                font-size: 1rem !important;
-              }
-              
-              .research-panel {
-                margin-top: 30px !important;
-              }
-              
-              .cta-button {
-                margin-top: 20px !important;
-                justify-content: center !important;
-              }
-              
-              #about.section {
-                padding-top: 30px !important;
-              }
-              
-              #about .section-title {
-                font-size: 1.8rem !important;
-                margin-bottom: 1.2rem !important;
-              }
-            }
-          </style>
-          
-          <!-- Content wrapper with improved spacing for profile image -->
-          <div class="about-content-wrapper" style="padding: 45px 60px 60px; position: relative; z-index: 3; display: grid; 
-                      grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 0;">
-            
-            <!-- Left column with profile and credentials -->
-            <div class="profile-container" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; margin-top: 15px;">
-              <!-- Profile image with improved styling and subtle background effect -->
-              <div class="profile-image" style="width: 240px; height: 240px; border-radius: 16px; overflow: hidden; 
-                          margin-bottom: 40px; border: 3px solid rgba(100, 255, 218, 0.2); 
-                          box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); position: relative;
-                          transform: rotate(0deg);">
-                <!-- Subtle gradient background to help distinguish hair -->
-                <div style="position: absolute; inset: 0; z-index: 1;
-                           background: radial-gradient(circle at 30% 30%, 
-                                       rgba(40, 80, 95, 0.65) 0%, 
-                                       rgba(15, 15, 35, 0.75) 70%);"></div>
-                <!-- Subtle edge highlight to create separation -->
-                <div style="position: absolute; inset: 0; z-index: 1;
-                           box-shadow: inset 0 0 30px 8px rgba(100, 255, 218, 0.12);
-                           pointer-events: none;"></div>
-                <img src="images/me9.png" alt="Alex Trevithick" 
-                     style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); position: relative; z-index: 2;">
-                <div style="position: absolute; inset: 0; z-index: 3;
-                             box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);"></div>
-              </div>
-              
-              <!-- Credentials with improved spacing and visual hierarchy -->
-              <div style="width: 100%; display: flex; flex-direction: column; gap: 24px;">
-                <!-- NEW: NVIDIA Position - More understated styling -->
-                <div style="display: flex; align-items: center; gap: 16px; 
-                             background: rgba(30, 41, 59, 0.4);
-                             padding: 16px; border-radius: 12px; border-left: 3px solid rgba(118, 185, 0, 0.6);">
-                  <div style="width: 56px; height: 56px; border-radius: 12px; 
-                               background-color: white; display: flex; align-items: center; 
-                               justify-content: center; flex-shrink: 0; padding: 0.2rem;
-                               box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);">
-                    <img src="images/nvidia.jpg" alt="NVIDIA" 
-                         style="width: 100%; height: 100%; object-fit: contain;">
-                  </div>
-                  <div>
-                    <p style="margin: 0 0 4px 0; font-size: 0.9rem; color: var(--text-secondary); 
-                               font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Next</p>
-                    <p style="margin: 0 0 4px 0; font-size: 1.3rem; color: var(--text); font-weight: 600;">Research Scientist</p>
-                    <p style="margin: 0; font-size: 0.95rem; color: var(--text-secondary);">NVIDIA Research</p>
-                  </div>
-                </div>
-                
-                <!-- UCSD affiliation - Restructured to match NVIDIA format -->
-                <div style="display: flex; align-items: center; gap: 16px;">
-                  <div style="width: 56px; height: 56px; border-radius: 12px; 
-                               background-color: white; display: flex; align-items: center; 
-                               justify-content: center; flex-shrink: 0; padding: 0.2rem;
-                               box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);">
-                    <img src="images/ucsd.png" alt="UC San Diego" 
-                         style="width: 100%; height: 100%; object-fit: contain;">
-                  </div>
-                  <div>
-                    <p style="margin: 0 0 4px 0; font-size: 0.9rem; color: var(--text-secondary); 
-                               font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Education</p>
-                    <p style="margin: 0 0 4px 0; font-size: 1.3rem; color: var(--text); font-weight: 600;">Ph.D. Computer Science</p>
-                    <p style="margin: 0; font-size: 0.95rem; color: var(--text-secondary);">UC San Diego</p>
-                  </div>
-                </div>
-                
-                <!-- Advisor with improved styling -->
-                <div style="display: flex; align-items: flex-start; gap: 16px;">
-                  <div style="width: 56px; height: 56px; border-radius: 12px; 
-                               background-color: rgba(100, 255, 218, 0.1); display: flex; 
-                               align-items: center; justify-content: center; flex-shrink: 0;
-                               box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" 
-                         fill="none" stroke="var(--secondary)" stroke-width="2" 
-                         stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"></path>
-                      <polygon points="12 15 17 21 7 21 12 15"></polygon>
-                    </svg>
-                  </div>
-                  <div>
-                    <p style="margin: 0 0 4px 0; font-size: 0.9rem; color: var(--secondary); 
-                               font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Advisor</p>
-                    <p style="margin: 0; font-size: 1.1rem; color: var(--text);">
-                      <a href="https://cseweb.ucsd.edu/~ravir/" 
-                         style="color: var(--text); text-decoration: none; 
-                                transition: color 0.2s ease; position: relative;
-                                display: inline-block; padding-bottom: 2px;">
-                        Prof. Ravi Ramamoorthi
-                        <span style="position: absolute; bottom: 0; left: 0; width: 0; 
-                                     height: 1px; background-color: var(--secondary);
-                                     transition: width 0.3s ease;"></span>
-                      </a>
-                    </p>
-                  </div>
-                </div>
-                
-              </div>
+    <article class="feature" id="lyris">
+      <div class="feature__text">
+        <p class="label label--case">arXiv 2026</p>
+        <h3 class="feature__name">Lyris</h3>
+        <p>Walkthroughs of over three minutes from one photo. A 3D point cloud remembers what the camera has seen and grows as it reaches new places. A vision-language model plans the 3D layout of rooms the camera has not seen.</p>
+        <p class="feature__key">Consistency upon return improved 22% on average; camera error reduced 3.8x.</p>
+        <p class="links">
+          <a href="https://research.nvidia.com/labs/sil/projects/lyris/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2611.31239" target="_blank" rel="noopener">Paper</a>
+        </p>
+      </div>
+      <figure class="feature__media" data-sw>
+        <div class="duo duo--inset">
+          <div class="clip clip--own" style="--w:832px;--ar:832/480">
+            <img src="media/lyris_house_tour.jpg" width="832" height="480" loading="lazy" decoding="async" alt="">
+            <video id="lyris-tour" data-auto data-keep-controls controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/lyris_house_tour.mp4" width="832" height="480" aria-label="Lyris walkthrough of a whole house generated from one photo, sped up."></video>
+          </div>
+          <div class="clip clip--white" style="--w:304px;--ar:304/304">
+            <img src="media/lyris_house_tour_memory.jpg" width="304" height="304" loading="lazy" decoding="async" alt="">
+            <video data-follow="lyris-tour" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/lyris_house_tour_memory.mp4" width="304" height="304" aria-label="The point-cloud memory growing along the camera path, with colored layout boxes ahead of it."></video>
+          </div>
+        </div>
+        <div class="thumbs js-only" role="group" aria-label="Walkthrough shown">
+          <button type="button" aria-pressed="true" data-src="media/lyris_house_tour.mp4" data-poster="media/lyris_house_tour.jpg" data-label="Lyris walkthrough of a whole house generated from one photo, sped up." data-src2="media/lyris_house_tour_memory.mp4" data-poster2="media/lyris_house_tour_memory.jpg" data-label2="The point-cloud memory growing along the camera path, with colored layout boxes ahead of it."><img src="media/lyris_house_tour.jpg" width="832" height="480" loading="lazy" decoding="async" alt=""><span>House</span></button>
+          <button type="button" aria-pressed="false" data-src="media/lyris_park.mp4" data-poster="media/lyris_park.jpg" data-label="Lyris walkthrough of a park, sped up: a path past a lawn and a wooden pergola to a pavilion by the water, then back to the opening view." data-src2="media/lyris_park_memory.mp4" data-poster2="media/lyris_park_memory.jpg" data-label2="The point-cloud memory of the park growing along the camera path, with colored layout boxes at the far end of the path."><img src="media/lyris_park.jpg" width="832" height="480" loading="lazy" decoding="async" alt=""><span>Park</span></button>
+        </div>
+        <p class="links nojs-only"><a href="media/lyris_park.mp4">Park walkthrough</a></p>
+        <figcaption class="cap">A generated walkthrough, sped up, and its point-cloud memory with the planned layout boxes.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+<section class="sec" id="robotics" aria-labelledby="rob-h">
+  <div class="wrap">
+    <header class="area">
+      <h2 class="area__h" id="rob-h">Robotics</h2>
+      <p class="area__p">I work on robot policies that learn from their own attempts and from dense language.</p>
+    </header>
+
+    <div class="dial" id="add-attempts" role="group" aria-labelledby="add-attempts-h" data-dial="steps" data-auto-ms="2500">
+      <p class="dial__kicker"><span class="dial__tag dial__tag--case">CodecMem, in a robot policy</span></p>
+      <h3 class="dial__title" id="add-attempts-h">Add attempts</h3>
+
+      <div class="dial__stage">
+        <ol class="push">
+          <li class="push__item is-past" data-stop="0">
+            <div class="dial__tile" style="--w:400px;--ar:400/338">
+              <img src="media/cm_push_seq_0_end.jpg" width="400" height="338" loading="lazy" decoding="async" alt="">
+              <video controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_push_seq_0.mp4" width="400" height="338" aria-label="The given push, seen from the wrist camera. The blue block stops 12.9 cm from the center of the orange target dot."></video>
             </div>
-            
-            <!-- Right column with bio text -->
-            <div class="bio-container" style="display: flex; flex-direction: column; justify-content: space-between;">
-              <!-- Bio content with improved typography and spacing -->
-              <div>
-                <h3 class="bio-greeting" style="font-size: 1.8rem; margin: 0 0 24px 0; color: var(--text); 
-                           font-weight: 700; font-family: 'Playfair Display', serif;">
-                  Hello, I'm Alex
-                </h3>
-                
-                <!-- Updated: Career trajectory with less promotional tone -->
-                <p class="bio-text" style="font-size: 1.15rem; line-height: 1.7; margin: 0 0 24px 0; 
-                           color: var(--text-secondary);">
-                  I'm a Research Scientist at <a href="https://www.nvidia.com/en-us/research/" style="color: var(--link); 
-                                                          border-bottom: 1px dashed rgba(100, 255, 218, 0.4); 
-                                                          padding-bottom: 1px; text-decoration: none;
-                                                          transition: all 0.2s ease;">NVIDIA</a> after finishing my <strong style="color: var(--text);">Ph.D.</strong> at 
-                  <a href="https://cse.ucsd.edu/" style="color: var(--link); 
-                                                          border-bottom: 1px dashed rgba(100, 255, 218, 0.4); 
-                                                          padding-bottom: 1px; text-decoration: none;
-                                                          transition: all 0.2s ease;">UC San Diego</a>, 
-                  advised by Professor 
-                  <a href="https://cseweb.ucsd.edu/~ravir/" style="color: var(--link); 
-                                                                   border-bottom: 1px dashed rgba(100, 255, 218, 0.4); 
-                                                                   padding-bottom: 1px; text-decoration: none;
-                                                                   transition: all 0.2s ease;">Ravi Ramamoorthi</a> 
-                  and supported by the 
-                  <a href="https://www.nsfgrfp.org/" style="color: var(--link); 
-                                                            border-bottom: 1px dashed rgba(100, 255, 218, 0.4); 
-                                                            padding-bottom: 1px; text-decoration: none;
-                                                            transition: all 0.2s ease;">NSF Graduate Research Fellowship</a>.
-                </p>
-                
-                <p class="bio-text" style="font-size: 1.15rem; line-height: 1.7; margin: 0 0 32px 0; 
-                           color: var(--text-secondary);">
-                  Reach out if you're interested in collaborating!
-                </p>
-              </div>
-              
-              <!-- Research interests panel - using the original larger panel style instead of the grid -->
-              <div class="research-panel" style="background-color: rgba(30, 41, 59, 0.4); border-radius: 12px; 
-                           padding: 32px; position: relative; overflow: hidden;
-                           box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);">
-                <!-- Decorative background element -->
-                <div style="position: absolute; top: -30px; right: -30px; width: 150px; height: 150px; 
-                             border-radius: 50%; background: radial-gradient(circle, 
-                             rgba(100, 255, 218, 0.08) 0%, transparent 70%);
-                             filter: blur(15px);"></div>
-                
-                <h3 style="font-size: 1.3rem; margin: 0 0 16px 0; color: var(--text); 
-                           display: flex; align-items: center; gap: 12px;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" 
-                       fill="none" stroke="var(--secondary)" stroke-width="2" 
-                       stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                  </svg>
-                  Research Interests
-                </h3>
-                
-                <p class="research-description" style="font-size: 1.1rem; line-height: 1.7; margin: 0; color: var(--text-secondary); position: relative; z-index: 2;">
-                  I'm interested in training and leveraging generative models for computer vision, especially pushing towards 
-                  <span style="color: var(--text); font-weight: 500;">4D reconstruction</span>, 
-                  <span style="color: var(--text); font-weight: 500;">real-time inference</span>, and 
-                  <span style="color: var(--text); font-weight: 500;">photorealistic generation</span>.
-                </p>
-              </div>
-              
-              <!-- Call to action to research section -->
-              <div class="cta-button" style="margin-top: 24px; text-align: right;">
-                <a href="#research" style="display: inline-flex; align-items: center; gap: 8px; 
-                                           color: var(--secondary); font-weight: 600; 
-                                           text-decoration: none; transition: all 0.2s ease;">
-                  See my research
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" 
-                       fill="none" stroke="currentColor" stroke-width="2" 
-                       stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              </div>
+            <p class="push__label" id="push-l0"><b>Given push</b> 12.9 cm off</p>
+            <button type="button" class="push__pick" data-pick aria-pressed="false" aria-labelledby="push-l0"></button>
+          </li>
+          <li class="push__item is-past" data-stop="1">
+            <div class="dial__tile" style="--w:400px;--ar:400/338">
+              <img src="media/cm_push_seq_1_end.jpg" width="400" height="338" loading="lazy" decoding="async" alt="">
+              <video controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_push_seq_1.mp4" width="400" height="338" aria-label="Attempt 1, seen from the wrist camera. The block stops 5.5 cm from the center of the target dot."></video>
             </div>
+            <p class="push__label" id="push-l1"><b>Attempt 1</b> 5.5 cm off</p>
+            <button type="button" class="push__pick" data-pick aria-pressed="false" aria-labelledby="push-l1"></button>
+          </li>
+          <li class="push__item is-past" data-stop="2">
+            <div class="dial__tile" style="--w:400px;--ar:400/338">
+              <img src="media/cm_push_seq_2_end.jpg" width="400" height="338" loading="lazy" decoding="async" alt="">
+              <video controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_push_seq_2.mp4" width="400" height="338" aria-label="Attempt 2, seen from the wrist camera. The block stops 2.4 cm from the center of the target dot."></video>
+            </div>
+            <p class="push__label" id="push-l2"><b>Attempt 2</b> 2.4 cm off</p>
+            <button type="button" class="push__pick" data-pick aria-pressed="false" aria-labelledby="push-l2"></button>
+          </li>
+          <li class="push__item is-on" data-stop="3">
+            <div class="dial__tile" style="--w:400px;--ar:400/338">
+              <img src="media/cm_push_seq_3_end.jpg" width="400" height="338" loading="lazy" decoding="async" alt="">
+              <video controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_push_seq_3.mp4" width="400" height="338" aria-label="Attempt 3, seen from the wrist camera. The block stops on the target dot, 1.5 cm from its center."></video>
+            </div>
+            <p class="push__label" id="push-l3"><b>Attempt 3</b> 1.5 cm off, on target</p>
+            <button type="button" class="push__pick" data-pick aria-pressed="true" aria-labelledby="push-l3"></button>
+          </li>
+        </ol>
+      </div>
+
+      <div class="dial__ctl dial__ctl--wide">
+        <div class="dial__slider dial__slider--under">
+          <label class="vh" for="attempt-range">Push shown</label>
+          <input class="range" id="attempt-range" type="range" min="0" max="3" step="1" value="3" style="--p:100%" aria-valuetext="Attempt 3: 1.5 cm off, on target.">
+        </div>
+        <ol hidden>
+          <li data-at="0">Given push: 12.9 cm from the target center.</li>
+          <li data-at="1">Attempt 1: 5.5 cm off.</li>
+          <li data-at="2">Attempt 2: 2.4 cm off.</li>
+          <li data-at="3">Attempt 3: 1.5 cm off, on target.</li>
+        </ol>
+      </div>
+
+      <div class="dial__text">
+        <p>The physics are hidden, so the robot uses its memory of earlier pushes to get closer.</p>
+        <p class="dial__note">The orange dot is the target.</p>
+      </div>
+      <div class="dial__measured">
+        <div class="solved">
+          <p class="label">Scenes solved within N attempts</p>
+          <div class="solved__plot" data-chart="solved-data">
+            <p>After 10 attempts: dense attention 94.8%, CodecMem 92.7%, no memory 68.8%.</p>
+          </div>
+          <div class="solved__text">
+            <p>96 unseen scenes, in simulation.</p>
+          </div>
+          <div class="vh">
+            <table id="solved-data">
+              <caption>Scenes solved within N attempts, in percent, on 96 unseen scenes</caption>
+              <thead>
+                <tr><th scope="col">Attempt</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr>
+              </thead>
+              <tbody>
+                <tr data-line="codec"><th scope="row">CodecMem</th><td>49.0</td><td>71.9</td><td>82.3</td><td>86.5</td><td>89.6</td><td>90.6</td><td>91.7</td><td>91.7</td><td>92.7</td><td>92.7</td></tr>
+                <tr data-line="dense"><th scope="row">Dense attention</th><td>44.8</td><td>71.9</td><td>83.3</td><td>90.6</td><td>91.7</td><td>92.7</td><td>92.7</td><td>93.8</td><td>93.8</td><td>94.8</td></tr>
+                <tr data-line="none"><th scope="row">No memory</th><td>18.8</td><td>36.5</td><td>44.8</td><td>45.8</td><td>54.2</td><td>56.2</td><td>63.5</td><td>66.7</td><td>68.8</td><td>68.8</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Research Section -->
-  <section id="research" class="section">
-    <div class="container">
-      <h2 class="section-title fade-in">Research</h2>
-      <p class="fade-in" style="margin-bottom: 3rem; color: var(--text-secondary);">
-        I'm interested in training and leveraging generative models for computer vision, especially pushing towards 4D reconstruction, real-time inference, and photorealistic generation.
-      </p>
-      <div class="research-grid">
-        <!-- SimVS -->
-        <div class="research-card fade-in">
-          <div class="research-image">
-            <a href="simvs/"></a>
-            <img src="images/simvs.gif" alt="SimVS">
+    <article class="feature" id="robomme">
+      <div class="feature__text">
+        <p class="label">Robot memory benchmark</p>
+        <h3 class="feature__name">CodecMem on RoboMME</h3>
+        <p>On RoboMME, CodecMem averages 71.3% against 48.6% for the best previous world action model.</p>
+        <p class="links">
+          <a href="#codecmem">CodecMem</a>
+        </p>
+      </div>
+      <figure class="feature__media">
+        <div class="duo">
+          <div class="chart">
+            <svg class="bars" viewBox="0 30 412 197" role="img" aria-labelledby="rb-t rb-d">
+              <title id="rb-t">RoboMME success by suite, in percent</title>
+              <desc id="rb-d">Counting: CodecMem 88.5, RTP 33.5, LingBot-VA 27.5, Cosmos 3 10.0. Permanence: CodecMem 63.8, RTP 51.5, LingBot-VA 42.5, Cosmos 3 22.5. Reference: CodecMem 52.2, RTP 47.5, LingBot-VA 37.0, Cosmos 3 37.5. Imitation: CodecMem 80.5, RTP 62.0, LingBot-VA 54.5, Cosmos 3 45.0.</desc>
+              <line class="bars__base" x1="0" x2="412" y1="200.5" y2="200.5"/>
+              <rect class="b b--codec" x="12" y="49.55" width="18" height="150.45"/><rect class="b b--rtp" x="33" y="143.05" width="18" height="56.95"/><rect class="b b--ling" x="54" y="153.25" width="18" height="46.75"/><rect class="b b--cos" x="75" y="183" width="18" height="17"/>
+              <text class="bars__v" x="21" y="42" text-anchor="middle">88.5</text><text class="bars__l" x="52.5" y="222" text-anchor="middle">Counting</text>
+              <rect class="b b--codec" x="114" y="91.54" width="18" height="108.46"/><rect class="b b--rtp" x="135" y="112.45" width="18" height="87.55"/><rect class="b b--ling" x="156" y="127.75" width="18" height="72.25"/><rect class="b b--cos" x="177" y="161.75" width="18" height="38.25"/>
+              <text class="bars__v" x="123" y="84" text-anchor="middle">63.8</text><text class="bars__l" x="154.5" y="222" text-anchor="middle">Permanence</text>
+              <rect class="b b--codec" x="216" y="111.26" width="18" height="88.74"/><rect class="b b--rtp" x="237" y="119.25" width="18" height="80.75"/><rect class="b b--ling" x="258" y="137.1" width="18" height="62.9"/><rect class="b b--cos" x="279" y="136.25" width="18" height="63.75"/>
+              <text class="bars__v" x="225" y="104" text-anchor="middle">52.2</text><text class="bars__l" x="256.5" y="222" text-anchor="middle">Reference</text>
+              <rect class="b b--codec" x="318" y="63.15" width="18" height="136.85"/><rect class="b b--rtp" x="339" y="94.6" width="18" height="105.4"/><rect class="b b--ling" x="360" y="107.35" width="18" height="92.65"/><rect class="b b--cos" x="381" y="123.5" width="18" height="76.5"/>
+              <text class="bars__v" x="327" y="56" text-anchor="middle">80.5</text><text class="bars__l" x="358.5" y="222" text-anchor="middle">Imitation</text>
+            </svg>
           </div>
-          <div class="research-content">
-            <h3 class="research-title">SimVS: Simulating World Inconsistencies for Robust View Synthesis</h3>
-            <p class="research-authors">
-              <strong>Alex Trevithick</strong>, Roni Paiss, Philipp Henzler, Dor Verbin, Rundi Wu, Hadi Alzayer, Ruiqi Gao, Ben Poole, Jonathan T. Barron, Aleksander Holynski, Ravi Ramamoorthi, Pratul P. Srinivasan
-            </p>
-            <p class="research-venue">Computer Vision and Pattern Recognition (CVPR), 2025</p>
-            <p class="research-description">
-              Turn inconsistent captures into consistent multiview images through simulation with video models.
-            </p>
-            <div class="research-links">
-              <a href="simvs/" class="research-link">Project Page</a>
-              <a href="https://arxiv.org/abs/2412.07696" class="research-link">Paper</a>
+          <div class="clip" style="--w:512px;--ar:512/256">
+            <img src="media/cm_robomme_a.jpg" width="512" height="256" loading="lazy" decoding="async" alt="">
+            <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_robomme_a.mp4" width="512" height="256" aria-label="A RoboMME rollout of the CodecMem policy: a robot arm above colored blocks on a wooden table."></video>
+          </div>
+        </div>
+        <figcaption class="cap">
+          <span class="legend">
+            <span><i class="key key--codec" aria-hidden="true"></i>CodecMem</span>
+            <span><i class="key key--rtp" aria-hidden="true"></i>RTP</span>
+            <span><i class="key key--ling" aria-hidden="true"></i>LingBot-VA (time-aware)</span>
+            <span><i class="key key--cos" aria-hidden="true"></i>Cosmos 3 (keyframes)</span>
+          </span>
+          Success by suite, in percent, for four world action models. Clip: a CodecMem policy rollout.
+        </figcaption>
+      </figure>
+    </article>
+
+    <article class="feature feature--wide" id="demian">
+      <div class="feature__text">
+        <p class="label label--case">NeurIPS 2026</p>
+        <h3 class="feature__name">DeMiAn</h3>
+        <p>DeMiAn re-labels existing robot demonstrations with dense language: over 1M robot clips and 50K egocentric videos. Policies improve without new demonstrations.</p>
+        <p class="feature__key">+5 points on RoboCasa over a task-only baseline.</p>
+        <p class="links">
+          <a href="https://pearls-lab.github.io/demian/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2605.17077" target="_blank" rel="noopener">Paper</a>
+          <a href="https://github.com/pearls-lab/demian" target="_blank" rel="noopener">Code</a>
+        </p>
+      </div>
+      <figure class="feature__media">
+        <div class="duo duo--halves">
+          <div class="scrollx" role="group" aria-label="Rollout with the task-only instruction. On a small screen it scrolls sideways.">
+            <div class="clip" style="--w:672px;--ar:672/298;--pos:50% 100%">
+              <span class="tag">Task-only instruction</span>
+              <img src="media/demian_comparison.jpg" width="1344" height="316" loading="lazy" decoding="async" alt="">
+              <video id="demian-l" data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/demian_comparison.mp4" width="1344" height="316" aria-label="Rollout with the task-only instruction: Open the right drawer."></video>
+            </div>
+          </div>
+          <div class="scrollx" role="group" aria-label="Rollout with the dense instruction. On a small screen it scrolls sideways.">
+            <div class="clip" style="--w:672px;--ar:672/298;--pos:50% 100%">
+              <span class="tag">Dense instruction with reasoning</span>
+              <img src="media/demian_comparison.jpg" width="1344" height="316" loading="lazy" decoding="async" alt="">
+              <video data-follow="demian-l" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/demian_comparison.mp4" width="1344" height="316" aria-label="Rollout with the dense instruction, which adds reasoning about how to open the drawer."></video>
             </div>
           </div>
         </div>
+        <figcaption class="cap">Two rollouts of 'Open the right drawer'. Under each, the instruction the policy reads.</figcaption>
+      </figure>
+    </article>
 
-        <!-- CAT4D -->
-        <div class="research-card fade-in">
-          <div class="research-image">
-            <a href="https://cat-4d.github.io/"></a>
-            <img src="images/cat4d.gif" alt="CAT4D">
-          </div>
-          <div class="research-content">
-            <h3 class="research-title">CAT4D: Create Anything in 4D with Multi-View Video Diffusion Models</h3>
-            <p class="research-authors">
-              Rundi Wu, Ruiqi Gao, Ben Poole, <strong>Alex Trevithick</strong>, Changxi Zheng, Jonathan T. Barron, Aleksander Holynski
-            </p>
-            <p class="research-venue">Computer Vision and Pattern Recognition (CVPR), 2025</p>
-            <p class="research-description">
-              Sample 4D scenes from text, video, or sparse images.
-            </p>
-            <div class="research-links">
-              <a href="https://cat-4d.github.io/" class="research-link">Project Page</a>
-              <a href="https://arxiv.org/abs/2411.18613" class="research-link">Paper</a>
+    <article class="feature" id="bridging">
+      <div class="feature__text">
+        <p class="label label--case">arXiv 2026</p>
+        <h3 class="feature__name">Frontier to Robot</h3>
+        <p>A frontier model writes demonstrations and instructions; a fast local policy learns from them and executes in real time.</p>
+        <p class="links">
+          <a href="https://pearls-lab.github.io/2bridge/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2610.03615" target="_blank" rel="noopener">Paper</a>
+          <a href="https://github.com/pearls-lab/2bridge" target="_blank" rel="noopener">Code</a>
+        </p>
+      </div>
+      <figure class="feature__media">
+        <div class="trio">
+          <div>
+            <div class="clip clip--own" style="--w:480px;--ar:480/368">
+              <img src="media/f2r_claw_machine.jpg" width="480" height="368" loading="lazy" decoding="async" alt="">
+              <video data-follow="f2r-lead" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/f2r_claw_machine.mp4" width="480" height="368" aria-label="A small white robot arm on a table lifts a blue plush toy out of a pile of plush toys, toward a white basket."></video>
             </div>
+            <p class="trio__label">Claw machine</p>
+          </div>
+          <div>
+            <div class="clip clip--own" style="--w:480px;--ar:480/368">
+              <img src="media/f2r_stack_cups.jpg" width="480" height="368" loading="lazy" decoding="async" alt="">
+              <video id="f2r-lead" data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/f2r_stack_cups.mp4" width="480" height="368" aria-label="The same robot arm picks up a clear plastic cup and lowers it into another clear cup."></video>
+            </div>
+            <p class="trio__label">Stack cups</p>
+          </div>
+          <div>
+            <div class="clip clip--own" style="--w:480px;--ar:480/368">
+              <img src="media/f2r_fold_cloth.jpg" width="480" height="368" loading="lazy" decoding="async" alt="">
+              <video data-follow="f2r-lead" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/f2r_fold_cloth.mp4" width="480" height="368" aria-label="The same robot arm grips the edge of a white towel and folds it over on itself."></video>
+            </div>
+            <p class="trio__label">Fold cloth</p>
           </div>
         </div>
+        <figcaption class="cap">On a real robot.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
 
-        <!-- RealmDreamer -->
-        <div class="research-card fade-in">
-          <div class="research-image">
-            <a href="https://realmdreamer.github.io/"></a>
-            <img src="images/lighthouse.gif" alt="RealmDreamer">
-          </div>
-          <div class="research-content">
-            <h3 class="research-title">RealmDreamer: Text-Driven 3D Scene Generation with Inpainting and Depth Diffusion</h3>
-            <p class="research-authors">
-              Jaidev Shriram*, <strong>Alex Trevithick</strong>*, Lingjie Liu, Ravi Ramamoorthi
-            </p>
-            <p class="research-venue">International Conference on 3D Vision (3DV), 2025</p>
-            <p class="research-description">
-              Sample 3D scenes from text with diffusion.
-            </p>
-            <div class="research-links">
-              <a href="https://realmdreamer.github.io/" class="research-link">Project Page</a>
-              <a href="https://arxiv.org/abs/2404.07199" class="research-link">Paper</a>
-              <a href="https://github.com/jaidevshriram/realmdreamer" class="research-link">Code</a>
-            </div>
+<section class="sec" id="world-models" aria-labelledby="wm-h">
+  <div class="wrap">
+    <header class="area">
+      <h2 class="area__h" id="wm-h">World models</h2>
+      <p class="area__p">I work on dynamic 3D worlds that people can move through, act in and change.</p>
+    </header>
+
+    <article class="feature feature--wide" id="wfm">
+      <div class="feature__text">
+        <p class="label label--case">NeurIPS 2026</p>
+        <h3 class="feature__name">World from Motion</h3>
+        <p>Turns one video into a dynamic 3D scene you can view from new angles. A video model fills in what the camera never saw.</p>
+        <p class="links">
+          <a href="https://research.nvidia.com/labs/amri/projects/world-from-motion/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2607.01202" target="_blank" rel="noopener">Paper</a>
+        </p>
+      </div>
+      <figure class="feature__media pan pan--4" data-sw data-start="3" style="--w:2048px;--ar:2048/384">
+        <div class="pan__view">
+          <div class="pan__strip">
+            <img src="media/wfm_strip_dancer.jpg" width="2048" height="384" loading="lazy" decoding="async" alt="">
+            <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/wfm_strip_dancer.mp4" width="2048" height="384" aria-label="Four views in step. The input video: a dancer in a red dress spinning in a courtyard. The initial reconstruction from a new viewpoint, smeared and with white holes. The video model's sample for that viewpoint. The final scene rendered from that viewpoint."></video>
+            <span class="pan__tag">Input video</span>
+            <span class="pan__tag">Initial reconstruction</span>
+            <span class="pan__tag">Video model sample</span>
+            <span class="pan__tag">Final scene</span>
+            <i class="pan__snap"></i><i class="pan__snap"></i><i class="pan__snap"></i><i class="pan__snap"></i>
           </div>
         </div>
+        <div class="pan__nav js-only" role="group" aria-label="View shown">
+          <button type="button" aria-pressed="false" aria-label="Input video">Input</button>
+          <button type="button" aria-pressed="false" aria-label="Initial reconstruction">Initial</button>
+          <button type="button" aria-pressed="false" aria-label="Video model sample">Sample</button>
+          <button type="button" aria-pressed="true" aria-label="Final scene">Final</button>
+        </div>
+        <div class="thumbs thumbs--part js-only" role="group" aria-label="Scene shown in the four views">
+          <button type="button" aria-pressed="true" data-src="media/wfm_strip_dancer.mp4" data-poster="media/wfm_strip_dancer.jpg" data-label="Four views in step. The input video: a dancer in a red dress spinning in a courtyard. The initial reconstruction from a new viewpoint, smeared and with white holes. The video model's sample for that viewpoint. The final scene rendered from that viewpoint." data-cap="From a new angle the initial reconstruction is smeared; the video model repairs it."><img src="media/wfm_strip_dancer.jpg" width="2048" height="384" loading="lazy" decoding="async" alt=""><span>Courtyard</span></button>
+          <button type="button" aria-pressed="false" data-src="media/wfm_strip_shopper.mp4" data-poster="media/wfm_strip_shopper.jpg" data-label="Four views in step. The input video: a man in a green jacket walking through a clothing shop. The initial reconstruction from a new, closer viewpoint, mostly white holes. The video model's sample for that viewpoint. The final scene rendered from that viewpoint." data-cap="The initial reconstruction of the shopper has holes; the video model fills them in."><img src="media/wfm_strip_shopper.jpg" width="2048" height="384" loading="lazy" decoding="async" alt=""><span>Shop</span></button>
+          <button type="button" aria-pressed="false" data-src="media/wfm_strip_basketball.mp4" data-poster="media/wfm_strip_basketball.jpg" data-label="Four views in step. The input video: a man with a basketball in a lab room. The initial reconstruction from a new viewpoint, with a white hole and the man as a faint ghost. The video model's sample for that viewpoint. The final scene rendered from that viewpoint." data-cap="A person with a basketball in a lab, in the same four views."><img src="media/wfm_strip_basketball.jpg" width="2048" height="384" loading="lazy" decoding="async" alt=""><span>Lab</span></button>
+        </div>
+        <p class="links nojs-only"><a href="media/wfm_strip_shopper.mp4">Shop, four views</a><a href="media/wfm_strip_basketball.mp4">Lab, four views</a></p>
+        <figcaption class="cap"><span class="nojs-only">Left to right: input video, initial reconstruction, video model sample, final scene. </span><span data-sw-cap>From a new angle the initial reconstruction is smeared; the video model repairs it.</span></figcaption>
+      </figure>
+    </article>
 
-        <!-- WYSIWYG -->
-        <div class="research-card fade-in">
-          <div class="research-image">
-            <a href="https://research.nvidia.com/labs/nxp/wysiwyg/"></a>
-            <img src="images/output_optimized.gif" alt="WYSIWYG">
-          </div>
-          <div class="research-content">
-            <h3 class="research-title">What You See Is What You GAN: Rendering Every Pixel for High-Fidelity Geometry in 3D GANs</h3>
-            <p class="research-authors">
-              <strong>Alex Trevithick</strong>, Matthew Chan, Towaki Takikawa, Umar Iqbal, Shalini De Mello, Manmohan Chandraker, Ravi Ramamoorthi, Koki Nagano
-            </p>
-            <p class="research-venue">Computer Vision and Pattern Recognition (CVPR), 2024</p>
-            <p class="research-description">
-              Photorealistic geometry in 3D generative models by rendering every pixel.
-            </p>
-            <div class="research-links">
-              <a href="https://research.nvidia.com/labs/nxp/wysiwyg/" class="research-link">Project Page</a>
-              <a href="https://research.nvidia.com/labs/nxp/wysiwyg/media/WYSIWYG.pdf" class="research-link">Paper</a>
+    <article class="feature" id="twin">
+      <div class="feature__text">
+        <p class="label label--case">arXiv 2026</p>
+        <h3 class="feature__name">Twin-in-the-Loop</h3>
+        <p>Two people act in one generated world. A shared digital twin stores where the objects end up, so what one person moves is there when the other looks.</p>
+        <p class="links">
+          <a href="https://twin-in-the-loop.github.io/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2612.13701" target="_blank" rel="noopener">Paper</a>
+        </p>
+      </div>
+      <figure class="feature__media">
+        <div class="trio">
+          <div>
+            <div class="clip clip--own" style="--w:720px;--ar:720/720">
+              <img src="media/twin_move.jpg" width="720" height="720" loading="lazy" decoding="async" alt="">
+              <video data-follow="twin-lead" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/twin_move.mp4" width="720" height="720" aria-label="Person B, seen from their own eyes, carries a metal jug to a black kitchen island."></video>
             </div>
+            <p class="trio__label">Person B moves a jug</p>
+          </div>
+          <div>
+            <div class="clip clip--own" style="--w:720px;--ar:720/720">
+              <img src="media/twin_without.jpg" width="720" height="720" loading="lazy" decoding="async" alt="">
+              <video data-follow="twin-lead" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/twin_without.mp4" width="720" height="720" aria-label="Person A looks at the island later. Without the twin the generator still draws a red tube there."></video>
+            </div>
+            <p class="trio__label">What A sees later, without the twin</p>
+          </div>
+          <div>
+            <div class="clip clip--own" style="--w:720px;--ar:720/720">
+              <img src="media/twin_with.jpg" width="720" height="720" loading="lazy" decoding="async" alt="">
+              <video id="twin-lead" data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/twin_with.mp4" width="720" height="720" aria-label="Person A looks at the island later. With the twin the jug stands where B left it."></video>
+            </div>
+            <p class="trio__label">What A sees later, with the twin</p>
           </div>
         </div>
+        <figcaption class="cap">The box marks where the twin says the jug is.</figcaption>
+      </figure>
+    </article>
 
-        <!-- AI-mediated 3D Videoconferencing -->
-        <div class="research-card fade-in">
-          <div class="research-image">
-            <a href="https://research.nvidia.com/labs/nxp/3dvc-siggraph-etech/"></a>
-            <img src="images/aimv.gif" alt="AI-mediated 3D Videoconferencing">
-          </div>
-          <div class="research-content">
-            <h3 class="research-title">AI-mediated 3D Videoconferencing</h3>
-            <p class="research-authors">
-              Michael Stengel, Koki Nagano, Chao Liu, Matthew Chan, <strong>Alex Trevithick</strong>, Shalini De Mello, Jonghyun Kim, David Luebke, Amrita Mazumdar, Shengze Wang, Mayoore Jaiswal
-            </p>
-            <p class="research-venue">SIGGRAPH Emerging Technologies, 2023</p>
-            <p class="research-description">
-              Real-time demo for immersive 3D videoconferencing built with Live 3D Portrait.
-            </p>
-            <div class="research-links">
-              <a href="https://research.nvidia.com/labs/nxp/3dvc-siggraph-etech/" class="research-link">Project Page</a>
-              <a href="https://research.nvidia.com/labs/nxp/3dvc-siggraph-etech/media/etech_abstract.pdf" class="research-link">Paper</a>
-            </div>
-          </div>
+    <article class="feature" id="egouniverse">
+      <div class="feature__text">
+        <p class="label label--case">arXiv 2026</p>
+        <h3 class="feature__name">EgoUniVerse</h3>
+        <p>Generates first-person video together with the wearer's body motion and head camera, from one image and a line of text. The same model recovers the body and camera from a video.</p>
+        <p class="links">
+          <a href="https://kyungwoncho.github.io/EgoUniVerse/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2612.37754" target="_blank" rel="noopener">Paper</a>
+        </p>
+      </div>
+      <figure class="feature__media">
+        <div class="clip clip--own" style="--w:1496px;--ar:1496/448">
+          <img src="media/egouniverse_pairs.jpg" width="1496" height="448" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/egouniverse_pairs.mp4" width="1496" height="448" aria-label="Two generated moments in a kitchen. Each shows the first-person video beside the body that makes it, with the path of the head camera."></video>
         </div>
+        <figcaption class="cap">Two generated moments: the video, and the body and camera that go with it.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
 
-        <!-- Live 3D Portrait -->
-        <div class="research-card fade-in">
-          <div class="research-image">
-            <a href="https://research.nvidia.com/labs/nxp/lp3d/"></a>
-            <img src="images/lp3d.gif" alt="Live 3D Portrait">
-          </div>
-          <div class="research-content">
-            <h3 class="research-title">Real-Time Radiance Fields for Single-Image Portrait View Synthesis</h3>
-            <p class="research-authors">
-              <strong>Alex Trevithick</strong>, Matthew Chan, Michael Stengel, Eric R. Chan, Chao Liu, Zhiding Yu, Sameh Khamis, Manmohan Chandraker, Ravi Ramamoorthi, Koki Nagano
-            </p>
-            <p class="research-venue">ACM Transactions on Graphics (SIGGRAPH), 2023</p>
-            <p class="research-description">
-              Real-time encoding and view synthesis from a single portrait image learned with strictly synthetic data.
-            </p>
-            <div class="research-links">
-              <a href="https://research.nvidia.com/labs/nxp/lp3d/" class="research-link">Project Page</a>
-              <a href="https://arxiv.org/abs/2305.02310" class="research-link">Paper</a>
-              <a href="https://www.youtube.com/watch?v=CyIqd_HR6rY" class="research-link">Two Minute Papers</a>
+<section class="sec" id="generation" aria-labelledby="vg-h">
+  <div class="wrap">
+    <header class="area">
+      <h2 class="area__h" id="vg-h">Video generation</h2>
+      <p class="area__p">I work on long-horizon generation, 3D object and camera control, and real-time streaming.</p>
+    </header>
+
+    <div class="dial" id="add-time" role="group" aria-labelledby="add-time-h" data-dial="seek">
+      <p class="dial__kicker"><span class="dial__tag dial__tag--case">CodecMem, in a video model</span></p>
+      <h3 class="dial__title" id="add-time-h">Add time</h3>
+
+      <div class="dial__stage">
+        <div class="strip" data-parts data-start="2">
+          <div class="strip__view" data-parts-view>
+            <div class="dial__tile strip__film" style="--w:1920px;--ar:1920/360">
+              <img src="media/cm_longcmp_classroom_scrub.jpg" width="1920" height="360" loading="lazy" decoding="async" alt="">
+              <video controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_longcmp_classroom_scrub.mp4" data-src-narrow="media/cm_longcmp_classroom_scrub_1280.mp4" width="1920" height="360" aria-label="One prompt generated for 60 seconds with three memories, side by side: MosaiChunk, RAVEN, CodecMem. A teacher and a class set off a model volcano in a classroom."></video>
+              <span class="tag">MosaiChunk</span>
+              <span class="tag">RAVEN</span>
+              <span class="tag tag--ours">CodecMem</span>
+              <i class="strip__snap"></i><i class="strip__snap"></i><i class="strip__snap"></i>
             </div>
           </div>
-        </div>
-
-        <!-- NerfDiff -->
-        <div class="research-card fade-in">
-          <div class="research-image">
-            <a href="https://jiataogu.me/nerfdiff/"></a>
-            <img src="images/nerfdiff.gif" alt="NerfDiff">
-          </div>
-          <div class="research-content">
-            <h3 class="research-title">NerfDiff: Single-image View Synthesis with NeRF-guided Distillation from 3D-aware Diffusion</h3>
-            <p class="research-authors">
-              Jiatao Gu, <strong>Alex Trevithick</strong>, Kai-En Lin, Josh Susskind, Christian Theobalt, Lingjie Liu, Ravi Ramamoorthi
-            </p>
-            <p class="research-venue">International Conference on Machine Learning (ICML), 2023</p>
-            <p class="research-description">
-              Distill the knowledge of a 3D-aware conditional diffusion model into a triplane NeRF.
-            </p>
-            <div class="research-links">
-              <a href="https://jiataogu.me/nerfdiff/" class="research-link">Project Page</a>
-              <a href="https://arxiv.org/abs/2302.10109" class="research-link">Paper</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- PVP -->
-        <div class="research-card fade-in">
-          <div class="research-image">
-            <a href="https://cseweb.ucsd.edu//~viscomp/projects/EGSR23PVP/"></a>
-            <img src="images/egsr2023.gif" alt="PVP">
-          </div>
-          <div class="research-content">
-            <h3 class="research-title">PVP: Personalized Video Prior for Editable Dynamic Portraits using StyleGAN</h3>
-            <p class="research-authors">
-              Kai-En Lin, <strong>Alex Trevithick</strong>, Keli Chang, Michel Sarkis, Mohsen Ghafoorian, Ning Bi, Gerhard Reitmayr, Ravi Ramamoorthi
-            </p>
-            <p class="research-venue">Computer Graphics Forum (EGSR), 2023</p>
-            <p class="research-description">
-              Leverage the StyleGAN latent space for multi view consistent edits in real-time.
-            </p>
-            <div class="research-links">
-              <a href="https://cseweb.ucsd.edu//~viscomp/projects/EGSR23PVP/" class="research-link">Project Page</a>
-              <a href="https://arxiv.org/pdf/2306.17123.pdf" class="research-link">Paper</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- GRF -->
-        <div class="research-card fade-in">
-          <div class="research-image">
-            <a href="https://arxiv.org/abs/2010.04595"></a>
-            <img src="images/vid_real.gif" alt="GRF">
-          </div>
-          <div class="research-content">
-            <h3 class="research-title">GRF: Learning a General Radiance Field for 3D Scene Representation and Rendering</h3>
-            <p class="research-authors">
-              <strong>Alex Trevithick</strong>, Bo Yang
-            </p>
-            <p class="research-venue">International Conference on Computer Vision (ICCV), 2021</p>
-            <p class="research-description">
-              Per-pixel features improve NeRF and allow it to generalize to new scenes without retraining.
-            </p>
-            <div class="research-links">
-              <a href="https://arxiv.org/abs/2010.04595" class="research-link">Paper</a>
-              <a href="https://github.com/alextrevithick/GRF" class="research-link">Code</a>
-              <a href="https://www.youtube.com/watch?v=nyLqnyMGfqs" class="research-link">Video</a>
-            </div>
+          <div class="strip__nav" role="group" aria-label="Memory shown" data-parts-nav>
+            <button type="button" aria-pressed="false">MosaiChunk</button>
+            <button type="button" aria-pressed="false">RAVEN</button>
+            <button type="button" aria-pressed="true">CodecMem</button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Media Section -->
-  <section id="media" class="section">
-    <div class="container">
-      <h2 class="section-title fade-in">Media Coverage</h2>
-      <div class="media-grid">
-        <div class="media-item fade-in">
-          <div class="media-image">
-            <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank">
-              <img src="images/jensen.png" alt="Jensen Huang at Computex">
-              <div class="play-button">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
-                </svg>
-              </div>
-            </a>
-          </div>
-          <div class="media-content">
-            <h3 class="media-title">NVIDIA CEO Jensen Huang Presents Our Work at Computex 2023</h3>
-            <p class="media-description">
-              Jensen Huang showcased our Live 3D Portrait technology during his keynote presentation at Computex 2023.
-            </p>
-            <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" class="media-link" target="_blank">Watch Video</a>
-          </div>
-        </div>
-        <div class="media-item fade-in">
-          <div class="media-image">
-            <a href="https://www.youtube.com/watch?v=CyIqd_HR6rY" target="_blank">
-              <img src="images/twominute.png" alt="Two Minute Papers">
-              <div class="play-button">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
-                </svg>
-              </div>
-            </a>
-          </div>
-          <div class="media-content">
-            <h3 class="media-title">Two Minute Papers Features Live 3D Portrait</h3>
-            <p class="media-description">
-              Our Live 3D Portrait research was featured on the popular YouTube channel Two Minute Papers.
-            </p>
-            <a href="https://www.youtube.com/watch?v=CyIqd_HR6rY" class="media-link" target="_blank">Watch Video</a>
-          </div>
+      <ul class="drift">
+        <li><b>MosaiChunk</b> 26 of 64 videos drift strongly</li>
+        <li><b>RAVEN</b> 32 of 64 videos drift strongly</li>
+        <li class="is-ours"><b>CodecMem</b> 2 of 64 videos drift strongly</li>
+      </ul>
+
+      <div class="dial__ctl dial__ctl--wide">
+        <div class="dial__slider dial__slider--bare">
+          <button type="button" class="btn" data-dial-play>Play</button>
+          <label class="vh" for="time-range">Seconds into the video</label>
+          <input class="range" id="time-range" type="range" min="0" max="60" step="0.5" value="36" style="--p:60%" aria-valuetext="0:36 of 1:00">
+          <span class="dial__time" data-dial-time aria-hidden="true">0:36 of 1:00</span>
         </div>
       </div>
+      <p class="dial__text">One prompt, three kinds of memory. Only CodecMem keeps the volcano for the whole minute.</p>
+      <p class="dial__note">Drift was rated by a VLM judge.</p>
     </div>
-  </section>
 
-  <!-- Experience Section -->
-  <section id="experience" class="section">
-    <div class="container">
-      <h2 class="section-title fade-in">Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item fade-in">
-          <div class="timeline-icon">
-            <img src="images/nvidia.jpg" alt="NVIDIA">
-          </div>
-          <div class="timeline-content">
-            <h3>Research Scientist</h3>
-            <p>NVIDIA AI</p>
-            <span class="timeline-date">2025-Present</span>
-          </div>
-        </div>
-        <div class="timeline-item fade-in">
-          <div class="timeline-icon">
-            <img src="images/deepmind.png" alt="Google DeepMind">
-          </div>
-          <div class="timeline-content">
-            <h3>Student Researcher</h3>
-            <p>Google DeepMind</p>
-            <span class="timeline-date">2023-2024</span>
-          </div>
-        </div>
-        <div class="timeline-item fade-in">
-          <div class="timeline-icon">
-            <img src="images/nvidia.jpg" alt="NVIDIA">
-          </div>
-          <div class="timeline-content">
-            <h3>Research Intern (2x)</h3>
-            <p>NVIDIA AI</p>
-            <span class="timeline-date">2022-2023</span>
-          </div>
-        </div>
-        <div class="timeline-item fade-in">
-          <div class="timeline-icon">
-            <img src="images/mpi.png" alt="Max Planck Institute">
-          </div>
-          <div class="timeline-content">
-            <h3>Visiting Researcher</h3>
-            <p>Max Planck Institute for Informatics</p>
-            <span class="timeline-date">2021</span>
-          </div>
-        </div>
-        <div class="timeline-item fade-in">
-          <div class="timeline-icon">
-            <img src="images/oxford_logo.png" alt="University of Oxford">
-          </div>
-          <div class="timeline-content">
-            <h3>Wilmers Fellow</h3>
-            <p>University of Oxford</p>
-            <span class="timeline-date">2020</span>
-          </div>
-        </div>
+    <article class="feature" id="codac">
+      <div class="feature__text">
+        <p class="label label--case">arXiv 2026</p>
+        <h3 class="feature__name">CODaC</h3>
+        <p>Sketch a path in 3D and an object in the picture follows it while the camera moves. One photo of a new object is enough to put it into an existing video.</p>
+        <p class="feature__key">3D object path error down 37% against earlier methods.</p>
+        <p class="links">
+          <a href="https://mukundvarmat.github.io/CODaC/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2612.08504" target="_blank" rel="noopener">Paper</a>
+        </p>
       </div>
-      <div class="timeline-decoration"></div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-links">
-          <a href="mailto:atrevith@gmail.com" class="footer-link">Email</a>
-          <a href="trevithick-cv.pdf" class="footer-link" onclick="captureOutboundLink('trevithick-cv.pdf'); return false;">CV</a>
-          <a href="https://twitter.com/alextrevith" class="footer-link">Twitter</a>
-          <a href="https://scholar.google.com/citations?user=rnP-s5UAAAAJ&hl=en&oi=sra" class="footer-link">Scholar</a>
-          <a href="https://github.com/alextrevithick" class="footer-link">GitHub</a>
+      <figure class="feature__media">
+        <div class="clip clip--own" style="--w:1280px;--ar:1280/738">
+          <img src="media/codac_teaser.jpg" width="1280" height="738" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/codac_teaser.mp4" width="1280" height="738" aria-label="CODaC: a statue of a horse gets a path sketched in 3D and walks along it while the camera orbits; then a car from one photo is driven down a wet street in an existing video."></video>
         </div>
+        <figcaption class="cap">A horse from one image, then a car added to a video. The inset shows the sketched path.</figcaption>
+      </figure>
+    </article>
+
+    <article class="feature" id="causalpdd">
+      <div class="feature__text">
+        <p class="label label--case">arXiv 2026</p>
+        <h3 class="feature__name">Causal PDD</h3>
+        <p>Distills a large video model into one that streams video in real time.</p>
+        <p class="links">
+          <a href="https://research.nvidia.com/labs/genair/causal-pdd/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2612.27215" target="_blank" rel="noopener">Paper</a>
+        </p>
+      </div>
+      <figure class="feature__media" data-sw>
+        <div class="clip clip--own" style="--w:1024px;--ar:1024/576">
+          <img src="media/causalpdd_cat.jpg" width="1024" height="576" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/causalpdd_cat.mp4" width="1024" height="576" aria-label="Generated video: a black and white cat with a red bow tie sits in front of a whiteboard that reads Causal PDD and speaks to the camera."></video>
+        </div>
+        <div class="thumbs js-only" role="group" aria-label="Causal PDD clip shown">
+          <button type="button" aria-pressed="true" data-src="media/causalpdd_cat.mp4" data-poster="media/causalpdd_cat.jpg" data-w="1024" data-h="576" data-label="Generated video: a black and white cat with a red bow tie sits in front of a whiteboard that reads Causal PDD and speaks to the camera." data-cap="Generated from text."><img src="media/causalpdd_cat.jpg" width="1024" height="576" loading="lazy" decoding="async" alt=""><span>From text</span></button>
+          <button type="button" aria-pressed="false" data-src="media/causalpdd_museum.mp4" data-poster="media/causalpdd_museum.jpg" data-w="832" data-h="480" data-label="Generated video: the camera walks through a museum hall, turns to a large painting and comes back to the opening view." data-cap="The camera path is given; the hall is the same when it returns."><img src="media/causalpdd_museum.jpg" width="832" height="480" loading="lazy" decoding="async" alt=""><span>Camera control</span></button>
+          <button type="button" aria-pressed="false" data-src="media/causalpdd_castle.mp4" data-poster="media/causalpdd_castle.jpg" data-w="832" data-h="480" data-label="Generated video: a flight around a castle with red roofs above a green lake." data-cap="Generated to follow a given depth video."><img src="media/causalpdd_castle.jpg" width="832" height="480" loading="lazy" decoding="async" alt=""><span>Depth control</span></button>
+        </div>
+        <p class="links nojs-only"><a href="media/causalpdd_museum.mp4">Camera control clip</a><a href="media/causalpdd_castle.mp4">Depth control clip</a></p>
+        <figcaption class="cap" data-sw-cap>Generated from text.</figcaption>
+      </figure>
+    </article>
+
+    <article class="feature" id="exo2ego">
+      <div class="feature__text">
+        <p class="label label--case">NeurIPS 2026</p>
+        <h3 class="feature__name">Grounded-Exo2Ego</h3>
+        <p>Generates the first-person view of a scene from one third-person video.</p>
+        <p class="links">
+          <a href="https://research.nvidia.com/labs/amri/projects/grounded-exo2ego/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2608.20534" target="_blank" rel="noopener">Paper</a>
+        </p>
+      </div>
+      <figure class="feature__media">
+        <div class="trio">
+          <div>
+            <div class="clip clip--own" style="--w:448px;--ar:448/448">
+              <img src="media/exo_cooking_exo.jpg" width="448" height="448" loading="lazy" decoding="async" alt="">
+              <video data-follow="exo-ours" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/exo_cooking_exo.mp4" width="448" height="448" aria-label="Third-person input video: a stove in a home kitchen with a person cooking at the right edge."></video>
+            </div>
+            <p class="trio__label">Third-person input</p>
+          </div>
+          <div>
+            <div class="clip clip--own" style="--w:448px;--ar:448/448">
+              <img src="media/exo_cooking_ours.jpg" width="448" height="448" loading="lazy" decoding="async" alt="">
+              <video id="exo-ours" data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/exo_cooking_ours.mp4" width="448" height="448" aria-label="Generated first-person view of the same moment: the stove and pans seen from the cook."></video>
+            </div>
+            <p class="trio__label">Generated first-person view</p>
+          </div>
+          <div>
+            <div class="clip clip--own" style="--w:448px;--ar:448/448">
+              <img src="media/exo_cooking_gt.jpg" width="448" height="448" loading="lazy" decoding="async" alt="">
+              <video data-follow="exo-ours" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/exo_cooking_gt.mp4" width="448" height="448" aria-label="The real first-person recording of the same moment."></video>
+            </div>
+            <p class="trio__label">Real first-person view</p>
+          </div>
+        </div>
+        <figcaption class="cap">All three show the same moment and play in step.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="reconstruction" aria-labelledby="reconstruction-h">
+  <div class="wrap">
+    <header class="area">
+      <h2 class="area__h" id="reconstruction-h">Reconstruction</h2>
+      <p class="area__p">I work on connecting generative models with 3D and 4D. Reconstruction can be viewed as an adaptive memory.</p>
+    </header>
+
+    <article class="feature" id="c-cat4d">
+      <div class="feature__text">
+        <p class="label label--case">CVPR 2025</p>
+        <h3 class="feature__name">CAT4D</h3>
+        <p>Sample 4D scenes from text, video, or sparse images.</p>
+        <p class="links">
+          <a href="https://cat-4d.github.io/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://arxiv.org/abs/2411.18613" target="_blank" rel="noopener">Paper</a>
+        </p>
+      </div>
+      <figure class="feature__media">
+          <div class="clip clip--own" style="--w:1536px;--ar:1536/1024">
+            <img src="media/cat4d_teaser.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+            <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cat4d_teaser.mp4" width="1536" height="1024" aria-label="CAT4D: six scenes in a grid, among them a cat kneading dough, a mouse chef and a campfire. Each cycles through input video, 4D reconstruction, frozen time and frozen camera."></video>
+          </div>
+        <figcaption class="cap">In turn: input video, 4D reconstruction, frozen time, frozen camera.</figcaption>
+      </figure>
+    </article>
+    <div class="cards">
+
+      <article class="card" id="c-realmdreamer" data-sw>
+        <header class="card__head">
+          <h3 class="card__name"><a href="#p-realmdreamer">RealmDreamer</a></h3>
+          <p class="label label--case">3DV 2025</p>
+        </header>
+        <div class="clip clip--cover" style="--w:1620px;--ar:1620/1024">
+          <img src="media/realmdreamer_wipe.jpg" width="1620" height="1024" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/realmdreamer_wipe.mp4" width="1620" height="1024" aria-label="RealmDreamer: four generated 3D scenes with the camera moving through each: a marble bust in a rotunda, a desk in an oval office, a boat on a stylized ocean, a bear at a classroom desk."></video>
+        </div>
+        <div class="thumbs js-only" role="group" aria-label="RealmDreamer clip shown">
+          <button type="button" aria-pressed="true" data-src="media/realmdreamer_wipe.mp4" data-poster="media/realmdreamer_wipe.jpg" data-w="1620" data-h="1024" data-label="RealmDreamer: four generated 3D scenes with the camera moving through each: a marble bust in a rotunda, a desk in an oval office, a boat on a stylized ocean, a bear at a classroom desk." data-cap="Four generated 3D scenes, with the camera moving through each."><img src="media/realmdreamer_wipe.jpg" width="1620" height="1024" loading="lazy" decoding="async" alt=""><span>Four scenes</span></button>
+          <button type="button" aria-pressed="false" data-src="media/realmdreamer_image_gate.mp4" data-poster="media/realmdreamer_image_gate.jpg" data-w="1024" data-h="512" data-label="RealmDreamer: the Brandenburg Gate as a 3D scene seen from a moving camera. Left, the rendering. Right, its depth map." data-cap="The Brandenburg Gate as a 3D scene: rendering left, depth right."><img src="media/realmdreamer_image_gate.jpg" width="1024" height="512" loading="lazy" decoding="async" alt=""><span>Gate</span></button>
+          <button type="button" aria-pressed="false" data-src="media/realmdreamer_image_conference.mp4" data-poster="media/realmdreamer_image_conference.jpg" data-w="1024" data-h="512" data-label="RealmDreamer: a conference room as a 3D scene seen from a moving camera. Left, the rendering. Right, its depth map." data-cap="A conference room as a 3D scene: rendering left, depth right."><img src="media/realmdreamer_image_conference.jpg" width="1024" height="512" loading="lazy" decoding="async" alt=""><span>Conference room</span></button>
+        </div>
+        <p class="cap" data-sw-cap>Four generated 3D scenes, with the camera moving through each.</p>
+        <p class="card__text">Sample 3D scenes from text with diffusion.</p>
+        <p class="links">
+          <a href="https://realmdreamer.github.io/" target="_blank" rel="noopener" aria-label="RealmDreamer: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2404.07199" target="_blank" rel="noopener" aria-label="RealmDreamer: paper">Paper</a>
+          <a href="https://github.com/jaidevshriram/realmdreamer" target="_blank" rel="noopener" aria-label="RealmDreamer: code">Code</a>
+          <a class="nojs-only" href="media/realmdreamer_image_gate.mp4">Gate clip</a>
+          <a class="nojs-only" href="media/realmdreamer_image_conference.mp4">Conference room clip</a>
+        </p>
+      </article>
+
+      <article class="card" id="c-gnm" data-sw>
+        <header class="card__head">
+          <h3 class="card__name"><a href="#p-gnm">Generative Neural Materials</a></h3>
+          <p class="label label--case">SIGGRAPH 2025</p>
+        </header>
+        <div class="clip clip--cover" style="--w:1920px;--ar:1920/1080">
+          <img src="media/gnm_hero.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/gnm_hero.mp4" width="1920" height="1080" aria-label="Generative Neural Materials: a rendered still life of about fifteen vases and pots on a wooden table, each in a different material, in a wide view and a close view."></video>
+        </div>
+        <div class="thumbs js-only" role="group" aria-label="Generative Neural Materials clip shown">
+          <button type="button" aria-pressed="true" data-src="media/gnm_hero.mp4" data-poster="media/gnm_hero.jpg" data-w="1920" data-h="1080" data-label="Generative Neural Materials: a rendered still life of about fifteen vases and pots on a wooden table, each in a different material, in a wide view and a close view." data-cap="A still life of vases, each with its own material."><img src="media/gnm_hero.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""><span>Still life</span></button>
+          <button type="button" aria-pressed="false" data-src="media/gnm_etched_glass.mp4" data-poster="media/gnm_etched_glass.jpg" data-w="1024" data-h="1024" data-label="Generative Neural Materials: pale blue-gray frosted glass with raised, swirling ridges, under changing light." data-cap="Etched glass with raised swirls."><img src="media/gnm_etched_glass.jpg" width="1024" height="1024" loading="lazy" decoding="async" alt=""><span>Etched glass</span></button>
+          <button type="button" aria-pressed="false" data-src="media/gnm_fur.mp4" data-poster="media/gnm_fur.jpg" data-w="1024" data-h="1024" data-label="Generative Neural Materials: cream and ginger fur under changing light." data-cap="Fur as a neural material."><img src="media/gnm_fur.jpg" width="1024" height="1024" loading="lazy" decoding="async" alt=""><span>Fur</span></button>
+          <button type="button" aria-pressed="false" data-src="media/gnm_perforated_metal.mp4" data-poster="media/gnm_perforated_metal.jpg" data-w="1024" data-h="1024" data-label="Generative Neural Materials: silver sheet metal with a fine grid of small holes, in soft folds with a moving sheen." data-cap="Perforated sheet metal."><img src="media/gnm_perforated_metal.jpg" width="1024" height="1024" loading="lazy" decoding="async" alt=""><span>Perforated metal</span></button>
+        </div>
+        <p class="cap" data-sw-cap>A still life of vases, each with its own material.</p>
+        <p class="card__text">Generate neural materials from an image or a text prompt with diffusion.</p>
+        <p class="links">
+          <a href="https://cseweb.ucsd.edu/~n2raghavan/webpage/gen_neumat.html" target="_blank" rel="noopener" aria-label="Generative Neural Materials: project page">Project page</a>
+          <a href="https://doi.org/10.1145/3721238.3730746" target="_blank" rel="noopener" aria-label="Generative Neural Materials: paper">Paper</a>
+          <a class="nojs-only" href="media/gnm_etched_glass.mp4">Etched glass clip</a>
+          <a class="nojs-only" href="media/gnm_fur.mp4">Fur clip</a>
+          <a class="nojs-only" href="media/gnm_perforated_metal.mp4">Perforated metal clip</a>
+        </p>
+      </article>
+
+      <article class="card" id="c-simvs">
+        <header class="card__head">
+          <h3 class="card__name"><a href="#p-simvs">SimVS</a></h3>
+          <p class="label label--case">CVPR 2025</p>
+        </header>
+        <div class="clip clip--white" style="--w:1920px;--ar:1920/1080">
+          <img src="media/simvs_explainer.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/simvs_explainer.mp4" width="1920" height="1080" aria-label="SimVS: a few inconsistent photos of a person in a lobby go into a multiview harmonization model and come out consistent. The radiance field built from them is shown beside the one from CAT3D."></video>
+        </div>
+        <p class="cap">Inconsistent photos come out consistent; the 3D result beside CAT3D's.</p>
+        <p class="card__text">Turn inconsistent captures into consistent multiview images through simulation with video models.</p>
+        <p class="links">
+          <a href="https://alextrevithick.com/simvs/" target="_blank" rel="noopener" aria-label="SimVS: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2412.07696" target="_blank" rel="noopener" aria-label="SimVS: paper">Paper</a>
+        </p>
+      </article>
+
+      <article class="card" id="c-wysiwyg">
+        <header class="card__head">
+          <h3 class="card__name"><a href="#p-wysiwyg">WYSIWYG</a></h3>
+          <p class="label label--case">CVPR 2024</p>
+        </header>
+        <div class="clip clip--dark" style="--w:1920px;--ar:1920/900">
+          <img src="media/wysiwyg_faces_pairs.jpg" width="1920" height="900" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/wysiwyg_faces_pairs.mp4" width="1920" height="900" aria-label="WYSIWYG: two generated faces side by side. Each goes from the rendering to its surface normals and then to its geometry, shown as a gray mesh."></video>
+        </div>
+        <p class="cap">Generated faces with their surface normals and geometry.</p>
+        <p class="card__text">Photorealistic geometry in 3D generative models by rendering every pixel.</p>
+        <p class="links">
+          <a href="https://research.nvidia.com/labs/amri/projects/wysiwyg/" target="_blank" rel="noopener" aria-label="WYSIWYG: project page">Project page</a>
+          <a href="https://research.nvidia.com/labs/amri/projects/wysiwyg/media/WYSIWYG.pdf" target="_blank" rel="noopener" aria-label="WYSIWYG: paper">Paper</a>
+          <a href="https://www.youtube.com/watch?v=rA3PreBTIac" target="_blank" rel="noopener" aria-label="WYSIWYG: video">Video</a>
+        </p>
+      </article>
+
+      <article class="card" id="c-lp3d" data-sw>
+        <header class="card__head">
+          <h3 class="card__name"><a href="#p-lp3d">Live 3D Portrait</a></h3>
+          <p class="label label--case">SIGGRAPH 2023</p>
+        </header>
+        <div class="clip clip--dark" style="--w:1920px;--ar:1920/1080">
+          <img src="media/lp3d_live_demo.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/lp3d_live_demo.mp4" width="1920" height="1080" aria-label="Live demo of Live 3D Portrait, filmed over a person's shoulder. A monitor shows their face from the camera, the same face rendered from another viewpoint, and a depth map. Both outputs follow as they move."></video>
+        </div>
+        <div class="thumbs js-only" role="group" aria-label="Live 3D Portrait clip shown">
+          <button type="button" aria-pressed="true" data-src="media/lp3d_live_demo.mp4" data-poster="media/lp3d_live_demo.jpg" data-w="1920" data-h="1080" data-label="Live demo of Live 3D Portrait, filmed over a person's shoulder. A monitor shows their face from the camera, the same face rendered from another viewpoint, and a depth map. Both outputs follow as they move." data-cap="Live demo: a phone video is lifted to 3D in real time."><img src="media/lp3d_live_demo.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""><span>Live demo</span></button>
+          <button type="button" aria-pressed="false" data-src="media/lp3d_results.mp4" data-poster="media/lp3d_results.jpg" data-w="1920" data-h="552" data-label="Live 3D Portrait: two portraits at a time, each as the input photo beside the output rendered from moving viewpoints." data-cap="Each input photo beside its 3D portrait, seen from moving viewpoints."><img src="media/lp3d_results.jpg" width="1920" height="552" loading="lazy" decoding="async" alt=""><span>Results</span></button>
+          <button type="button" aria-pressed="false" data-src="media/lp3d_talking_head.mp4" data-poster="media/lp3d_talking_head.jpg" data-w="1920" data-h="640" data-label="Four panels on black: a driving video of a person talking, a stylized portrait, the portrait animated to follow the video, and the animated portrait rendered from a moving viewpoint." data-cap="A video drives a stylized 2D avatar; Live 3D Portrait lifts it to 3D."><img src="media/lp3d_talking_head.jpg" width="1920" height="640" loading="lazy" decoding="async" alt=""><span>Stylized avatar</span></button>
+        </div>
+        <p class="cap" data-sw-cap>Live demo: a phone video is lifted to 3D in real time.</p>
+        <p class="card__text">Real-time view synthesis from a single portrait image, learned only from synthetic data.</p>
+        <p class="links">
+          <a href="https://research.nvidia.com/labs/amri/projects/lp3d/" target="_blank" rel="noopener" aria-label="Live 3D Portrait: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2305.02310" target="_blank" rel="noopener" aria-label="Live 3D Portrait: paper">Paper</a>
+          <a href="https://www.youtube.com/watch?v=IbA8oApHWNs" target="_blank" rel="noopener" aria-label="Live 3D Portrait: video">Video</a>
+          <a href="https://www.youtube.com/watch?v=CyIqd_HR6rY" target="_blank" rel="noopener" aria-label="Live 3D Portrait: Two Minute Papers">Two Minute Papers</a>
+          <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener" aria-label="Live 3D Portrait: Computex keynote">Computex keynote</a>
+          <a class="nojs-only" href="media/lp3d_results.mp4">Results clip</a>
+          <a class="nojs-only" href="media/lp3d_talking_head.mp4">Stylized avatar clip</a>
+        </p>
+      </article>
+
+      <article class="card" id="c-3dvc" data-sw>
+        <header class="card__head">
+          <h3 class="card__name"><a href="#p-3dvc">3D Videoconferencing</a></h3>
+          <p class="label label--case">SIGGRAPH Emerging Technologies 2023</p>
+        </header>
+        <div class="clip clip--dark" style="--w:1920px;--ar:1920/1080">
+          <img src="media/3dvc_live_portrait.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/3dvc_live_portrait.mp4" width="1920" height="1080" aria-label="At the booth, two laptops with webcams. On one screen a visitor's webcam picture becomes a 3D portrait that turns and tilts, then an animated avatar."></video>
+        </div>
+        <div class="thumbs js-only" role="group" aria-label="3D Videoconferencing clip shown">
+          <button type="button" aria-pressed="true" data-src="media/3dvc_live_portrait.mp4" data-poster="media/3dvc_live_portrait.jpg" data-w="1920" data-h="1080" data-label="At the booth, two laptops with webcams. On one screen a visitor's webcam picture becomes a 3D portrait that turns and tilts, then an animated avatar." data-cap="At the booth, a webcam image becomes a 3D portrait, then an avatar."><img src="media/3dvc_live_portrait.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""><span>Booth</span></button>
+          <button type="button" aria-pressed="false" data-src="media/3dvc_selfie.mp4" data-poster="media/3dvc_selfie.jpg" data-w="1920" data-h="1080" data-label="In a dark booth a person takes a selfie at a laptop. Their face then appears on a small upright 3D display, seen from changing angles." data-cap="A selfie taken at the booth appears as a 3D portrait on a 3D display."><img src="media/3dvc_selfie.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""><span>Selfie</span></button>
+          <button type="button" aria-pressed="false" data-src="media/3dvc_display_lifting.mp4" data-poster="media/3dvc_display_lifting.jpg" data-w="1920" data-h="1080" data-label="A 3D display filmed with a moving camera. It shows a 2D input photo of a person, their head lifted to 3D, and its light field rendering." data-cap="On a 3D display: a 2D image, lifted to 3D, rendered as a light field."><img src="media/3dvc_display_lifting.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""><span>Display</span></button>
+          <button type="button" aria-pressed="false" data-src="media/3dvc.mp4" data-poster="media/3dvc.jpg" data-w="1920" data-h="1080" data-label="Seen from behind, a person sits at a large display that shows two remote participants as 3D portraits." data-cap="A three-person call: two remote participants appear as 3D portraits."><img src="media/3dvc.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt=""><span>Call</span></button>
+        </div>
+        <p class="cap" data-sw-cap>At the booth, a webcam image becomes a 3D portrait, then an avatar.</p>
+        <p class="card__text">Real-time demo for immersive 3D videoconferencing built with Live 3D Portrait.</p>
+        <p class="links">
+          <a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/" target="_blank" rel="noopener" aria-label="3D Videoconferencing: project page">Project page</a>
+          <a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/media/etech_abstract.pdf" target="_blank" rel="noopener" aria-label="3D Videoconferencing: paper">Paper</a>
+          <a href="https://www.youtube.com/watch?v=sZefJHL8X_4" target="_blank" rel="noopener" aria-label="3D Videoconferencing: video">Video</a>
+          <a class="nojs-only" href="media/3dvc_selfie.mp4">Selfie clip</a>
+          <a class="nojs-only" href="media/3dvc_display_lifting.mp4">Display clip</a>
+          <a class="nojs-only" href="media/3dvc.mp4">Call clip</a>
+        </p>
+      </article>
+
+      <article class="card" id="c-nerfdiff">
+        <header class="card__head">
+          <h3 class="card__name"><a href="#p-nerfdiff">NerfDiff</a></h3>
+          <p class="label label--case">ICML 2023</p>
+        </header>
+        <div class="clip clip--white" style="--w:640px;--ar:640/256">
+          <img src="media/nerfdiff_chairs.jpg" width="640" height="256" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/nerfdiff_chairs.mp4" width="640" height="256" aria-label="NerfDiff: an input image of a chair, three earlier methods, our variants and ground truth, all turning."></video>
+        </div>
+        <p class="cap">A chair from one image. Top: three earlier methods. Bottom: ours.</p>
+        <p class="card__text">Distill a 3D-aware conditional diffusion model into a triplane NeRF.</p>
+        <p class="links">
+          <a href="https://jiataogu.me/nerfdiff/" target="_blank" rel="noopener" aria-label="NerfDiff: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2302.10109" target="_blank" rel="noopener" aria-label="NerfDiff: paper">Paper</a>
+        </p>
+      </article>
+
+      <article class="card" id="c-pvp">
+        <header class="card__head">
+          <h3 class="card__name"><a href="#p-pvp">PVP</a></h3>
+          <p class="label label--case">EGSR 2023</p>
+        </header>
+        <div class="clip clip--dark" style="--w:1920px;--ar:1920/1080">
+          <img src="media/pvp_editing.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/pvp_editing.mp4" width="1920" height="1080" aria-label="PVP: a portrait video and the same video edited to add eyeglasses."></video>
+        </div>
+        <p class="cap">The original video beside the same video edited to add eyeglasses.</p>
+        <p class="card__text">Use the StyleGAN latent space for multi-view consistent edits in real time.</p>
+        <p class="links">
+          <a href="https://cseweb.ucsd.edu//~viscomp/projects/EGSR23PVP/" target="_blank" rel="noopener" aria-label="PVP: project page">Project page</a>
+          <a href="https://arxiv.org/pdf/2306.17123.pdf" target="_blank" rel="noopener" aria-label="PVP: paper">Paper</a>
+        </p>
+      </article>
+
+      <article class="card" id="c-grf">
+        <header class="card__head">
+          <h3 class="card__name"><a href="#p-grf">GRF</a></h3>
+          <p class="label label--case">ICCV 2021</p>
+        </header>
+        <div class="clip" style="--w:500px;--ar:500/380">
+          <img src="media/grf_fern.jpg" width="500" height="380" loading="lazy" decoding="async" alt="">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/grf_fern.mp4" width="500" height="380" aria-label="GRF: a fern in a lobby planter, rendered from a moving viewpoint."></video>
+        </div>
+        <p class="cap">A real scene rendered from a moving viewpoint.</p>
+        <p class="card__text">Per-pixel features improve NeRF and let it generalize to new scenes without retraining.</p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2010.04595" target="_blank" rel="noopener" aria-label="GRF: paper">Paper</a>
+          <a href="https://github.com/alextrevithick/GRF" target="_blank" rel="noopener" aria-label="GRF: code">Code</a>
+          <a href="https://www.youtube.com/watch?v=nyLqnyMGfqs" target="_blank" rel="noopener" aria-label="GRF: video">Video</a>
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="papers" aria-labelledby="papers-h">
+  <div class="wrap">
+    <header class="area">
+      <h2 class="area__h" id="papers-h">Papers</h2>
+      <p class="area__p">Twenty-one papers, newest first. An asterisk marks equal contribution. <a href="https://scholar.google.com/citations?user=rnP-s5UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Over 1,300 citations on Google Scholar</a></p>
+    </header>
+
+    <section class="pyear" aria-labelledby="y2026">
+      <h3 class="label pyear__y" id="y2026">2026</h3>
+
+      <article class="prow" id="p-egouniverse">
+        <img class="prow__thumb" src="media/thumb_egouniverse.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://kyungwoncho.github.io/EgoUniVerse/" target="_blank" rel="noopener">EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations</a></h4>
+          <p class="prow__authors">Kyungwon Cho, Byungjun Kim, Shengze Wang, Taeksoo Kim, Hyunsoo Cha, <b>Alex Trevithick</b>, Shalini De Mello, Hanbyul Joo</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">arXiv 2026</p>
+          <p class="links">
+            <a href="https://kyungwoncho.github.io/EgoUniVerse/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2612.37754" target="_blank" rel="noopener">Paper</a>
+            <a href="#egouniverse" aria-label="EgoUniVerse on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-causalpdd">
+        <img class="prow__thumb" src="media/thumb_causalpdd.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/genair/causal-pdd/" target="_blank" rel="noopener">Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation</a></h4>
+          <p class="prow__authors">Chao Liu*, Ying Shen*, Shaowei Liu*, Julius Berner*, Amirmojtaba Sabour*, Liyuan Zhu, <b>Alex Trevithick</b>, Rafał Karp, Enting Liu, Shalini De Mello, Ismini Lourentzou, Arash Vahdat</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">Causal PDD, arXiv 2026</p>
+          <p class="links">
+            <a href="https://research.nvidia.com/labs/genair/causal-pdd/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2612.27215" target="_blank" rel="noopener">Paper</a>
+            <a href="#causalpdd" aria-label="Causal PDD on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-twin">
+        <img class="prow__thumb" src="media/thumb_twin.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://twin-in-the-loop.github.io/" target="_blank" rel="noopener">Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models</a></h4>
+          <p class="prow__authors">Byungjun Kim, Hyunsoo Cha, Shengze Wang, <b>Alex Trevithick</b>, Shalini De Mello, Hanbyul Joo</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">arXiv 2026</p>
+          <p class="links">
+            <a href="https://twin-in-the-loop.github.io/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2612.13701" target="_blank" rel="noopener">Paper</a>
+            <a href="#twin" aria-label="Twin-in-the-Loop on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-codac">
+        <img class="prow__thumb" src="media/thumb_codac.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://mukundvarmat.github.io/CODaC/" target="_blank" rel="noopener">CODaC: Controlling Objects, Dynamics and Cameras in Video Generation</a></h4>
+          <p class="prow__authors">Mukund Varma T, <b>Alex Trevithick</b>, Liyuan Zhu, Shalini De Mello, Ravi Ramamoorthi</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">arXiv 2026</p>
+          <p class="links">
+            <a href="https://mukundvarmat.github.io/CODaC/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2612.08504" target="_blank" rel="noopener">Paper</a>
+            <a href="#codac" aria-label="CODaC on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-codecmem">
+        <img class="prow__thumb" src="media/thumb_codecmem.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/amri/projects/codecmem/" target="_blank" rel="noopener">CodecMem: Fast and Adaptive Visual Memory for Video and World Models</a></h4>
+          <p class="prow__authors">Liyuan Zhu, Chao Liu, Julius Berner, Tao Sun, Ying Shen, Shengyu Huang, Tianye Li, Amrita Mazumdar, Rafał Karp, Enting Liu, Haithem Turki, Gordon Wetzstein, Iro Armeni, Shalini De Mello, <b>Alex Trevithick</b></p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">arXiv 2026</p>
+          <p class="links">
+            <a href="https://research.nvidia.com/labs/amri/projects/codecmem/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2612.04174" target="_blank" rel="noopener">Paper</a>
+            <a href="#codecmem" aria-label="CodecMem on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-m2r">
+        <img class="prow__thumb" src="media/thumb_m2r.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/sil/projects/m2r/" target="_blank" rel="noopener">A Mesh to Remember: Persistent Appearance for Interactive Video Worlds</a></h4>
+          <p class="prow__authors">Joonghyuk Shin, <b>Alex Trevithick</b>, Katarína Tóthová, Liyuan Zhu, Shengyu Huang, Jaesik Park, Shalini De Mello, Laura Leal-Taixé, Riccardo de Lutio, Haithem Turki</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">M2R, arXiv 2026</p>
+          <p class="links">
+            <a href="https://research.nvidia.com/labs/sil/projects/m2r/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2611.32445" target="_blank" rel="noopener">Paper</a>
+            <a href="#m2r" aria-label="M2R on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-lyris">
+        <img class="prow__thumb" src="media/thumb_lyris.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/sil/projects/lyris/" target="_blank" rel="noopener">Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory</a></h4>
+          <p class="prow__authors">Chen Wang, Jiahui Huang, Riccardo de Lutio, <b>Alex Trevithick</b>, Bryan Chu, Jiawei Ren, Laura Leal-Taixé, Shengyu Huang, Lingjie Liu, Haithem Turki</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">arXiv 2026</p>
+          <p class="links">
+            <a href="https://research.nvidia.com/labs/sil/projects/lyris/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2611.31239" target="_blank" rel="noopener">Paper</a>
+            <a href="#lyris" aria-label="Lyris on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-bridging">
+        <img class="prow__thumb" src="media/thumb_bridging.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://pearls-lab.github.io/2bridge/" target="_blank" rel="noopener">Bridging Frontier Reasoning and Robot Execution: From Autonomous Demonstration Generation to Dense Language Supervision</a></h4>
+          <p class="prow__authors">Bosung Kim, <b>Alexander Trevithick</b>, Ruiyi Wang, Prithviraj Ammanabrolu</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">Frontier to Robot, arXiv 2026</p>
+          <p class="links">
+            <a href="https://pearls-lab.github.io/2bridge/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2610.03615" target="_blank" rel="noopener">Paper</a>
+            <a href="https://github.com/pearls-lab/2bridge" target="_blank" rel="noopener">Code</a>
+            <a href="#bridging" aria-label="Frontier to Robot on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-exo2ego">
+        <img class="prow__thumb" src="media/thumb_exo2ego.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/amri/projects/grounded-exo2ego/" target="_blank" rel="noopener">Grounded-Exo2Ego: Structured Semantic Grounding for Robust Exocentric-to-Egocentric Video Generation</a></h4>
+          <p class="prow__authors">Shengze Wang, Michael Stengel, Tianye Li, Seonwook Park, Amrita Mazumdar, Koki Nagano, <b>Alex Trevithick</b>, Shalini De Mello</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">NeurIPS 2026</p>
+          <p class="links">
+            <a href="https://research.nvidia.com/labs/amri/projects/grounded-exo2ego/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2608.20534" target="_blank" rel="noopener">Paper</a>
+            <a href="#exo2ego" aria-label="Grounded-Exo2Ego on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-wfm">
+        <img class="prow__thumb" src="media/thumb_wfm.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/amri/projects/world-from-motion/" target="_blank" rel="noopener">World from Motion: Generative Dynamic Gaussian Reconstruction from Monocular Video</a></h4>
+          <p class="prow__authors">Liyuan Zhu, Shengyu Huang, Amrita Mazumdar, Tianye Li, Zan Gojcic, Gordon Wetzstein, Iro Armeni, Shalini De Mello, <b>Alex Trevithick</b></p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">NeurIPS 2026</p>
+          <p class="links">
+            <a href="https://research.nvidia.com/labs/amri/projects/world-from-motion/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2607.01202" target="_blank" rel="noopener">Paper</a>
+            <a href="#wfm" aria-label="World from Motion on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-demian">
+        <img class="prow__thumb" src="media/thumb_demian.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://pearls-lab.github.io/demian/" target="_blank" rel="noopener">How to Instruct Your Robot: Dense Language Annotations Power Robot Policy Learning</a></h4>
+          <p class="prow__authors">Bosung Kim, Ruiyi Wang, David Acuna, Jaehun Jung, <b>Alexander Trevithick</b>, Brandon Cui, Yejin Choi, Prithviraj Ammanabrolu</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">DeMiAn, NeurIPS 2026</p>
+          <p class="links">
+            <a href="https://pearls-lab.github.io/demian/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2605.17077" target="_blank" rel="noopener">Paper</a>
+            <a href="https://github.com/pearls-lab/demian" target="_blank" rel="noopener">Code</a>
+            <a href="#demian" aria-label="DeMiAn on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pyear" aria-labelledby="y2025">
+      <h3 class="label pyear__y" id="y2025">2025</h3>
+
+      <article class="prow" id="p-gnm">
+        <img class="prow__thumb" src="media/thumb_gnm.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://cseweb.ucsd.edu/~n2raghavan/webpage/gen_neumat.html" target="_blank" rel="noopener">Generative Neural Materials</a></h4>
+          <p class="prow__authors">Nithin Raghavan, Krishna Mullia, <b>Alex Trevithick</b>, Fujun Luan, Miloš Hašan, Ravi Ramamoorthi</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">SIGGRAPH 2025</p>
+          <p class="links">
+            <a href="https://cseweb.ucsd.edu/~n2raghavan/webpage/gen_neumat.html" target="_blank" rel="noopener">Project page</a>
+            <a href="https://doi.org/10.1145/3721238.3730746" target="_blank" rel="noopener">Paper</a>
+            <a href="#c-gnm" aria-label="Generative Neural Materials on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-simvs">
+        <img class="prow__thumb" src="media/thumb_simvs.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://alextrevithick.com/simvs/" target="_blank" rel="noopener">SimVS: Simulating World Inconsistencies for Robust View Synthesis</a></h4>
+          <p class="prow__authors"><b>Alex Trevithick</b>, Roni Paiss, Philipp Henzler, Dor Verbin, Rundi Wu, Hadi Alzayer, Ruiqi Gao, Ben Poole, Jonathan T. Barron, Aleksander Holynski, Ravi Ramamoorthi, Pratul P. Srinivasan</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">CVPR 2025</p>
+          <p class="links">
+            <a href="https://alextrevithick.com/simvs/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2412.07696" target="_blank" rel="noopener">Paper</a>
+            <a href="#c-simvs" aria-label="SimVS on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-cat4d">
+        <img class="prow__thumb" src="media/thumb_cat4d.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://cat-4d.github.io/" target="_blank" rel="noopener">CAT4D: Create Anything in 4D with Multi-View Video Diffusion Models</a></h4>
+          <p class="prow__authors">Rundi Wu, Ruiqi Gao, Ben Poole, <b>Alex Trevithick</b>, Changxi Zheng, Jonathan T. Barron, Aleksander Holynski</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">CVPR 2025</p>
+          <p class="links">
+            <a href="https://cat-4d.github.io/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2411.18613" target="_blank" rel="noopener">Paper</a>
+            <a href="#c-cat4d" aria-label="CAT4D on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-realmdreamer">
+        <img class="prow__thumb" src="media/thumb_realmdreamer.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://realmdreamer.github.io/" target="_blank" rel="noopener">RealmDreamer: Text-Driven 3D Scene Generation with Inpainting and Depth Diffusion</a></h4>
+          <p class="prow__authors">Jaidev Shriram*, <b>Alex Trevithick*</b>, Lingjie Liu, Ravi Ramamoorthi</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">3DV 2025</p>
+          <p class="links">
+            <a href="https://realmdreamer.github.io/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2404.07199" target="_blank" rel="noopener">Paper</a>
+            <a href="https://github.com/jaidevshriram/realmdreamer" target="_blank" rel="noopener">Code</a>
+            <a href="#c-realmdreamer" aria-label="RealmDreamer on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pyear" aria-labelledby="y2024">
+      <h3 class="label pyear__y" id="y2024">2024</h3>
+
+      <article class="prow" id="p-wysiwyg">
+        <img class="prow__thumb" src="media/thumb_wysiwyg.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/amri/projects/wysiwyg/" target="_blank" rel="noopener">What You See Is What You GAN: Rendering Every Pixel for High-Fidelity Geometry in 3D GANs</a></h4>
+          <p class="prow__authors"><b>Alex Trevithick</b>, Matthew Chan, Towaki Takikawa, Umar Iqbal, Shalini De Mello, Manmohan Chandraker, Ravi Ramamoorthi, Koki Nagano</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">WYSIWYG, CVPR 2024</p>
+          <p class="links">
+            <a href="https://research.nvidia.com/labs/amri/projects/wysiwyg/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/wysiwyg/media/WYSIWYG.pdf" target="_blank" rel="noopener">Paper</a>
+            <a href="https://www.youtube.com/watch?v=rA3PreBTIac" target="_blank" rel="noopener">Video</a>
+            <a href="#c-wysiwyg" aria-label="WYSIWYG on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pyear" aria-labelledby="y2023">
+      <h3 class="label pyear__y" id="y2023">2023</h3>
+
+      <article class="prow" id="p-3dvc">
+        <img class="prow__thumb" src="media/thumb_3dvc.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/" target="_blank" rel="noopener">AI-mediated 3D Videoconferencing</a></h4>
+          <p class="prow__authors">Michael Stengel, Koki Nagano, Chao Liu, Matthew Chan, <b>Alex Trevithick</b>, Shalini De Mello, Jonghyun Kim, David Luebke, Amrita Mazumdar, Shengze Wang, Mayoore Jaiswal</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">SIGGRAPH Emerging Technologies 2023</p>
+          <p class="links">
+            <a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/media/etech_abstract.pdf" target="_blank" rel="noopener">Paper</a>
+            <a href="https://www.youtube.com/watch?v=sZefJHL8X_4" target="_blank" rel="noopener">Video</a>
+            <a href="#c-3dvc" aria-label="3D Videoconferencing on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-pvp">
+        <img class="prow__thumb" src="media/thumb_pvp.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://cseweb.ucsd.edu//~viscomp/projects/EGSR23PVP/" target="_blank" rel="noopener">PVP: Personalized Video Prior for Editable Dynamic Portraits using StyleGAN</a></h4>
+          <p class="prow__authors">Kai-En Lin, <b>Alex Trevithick</b>, Keli Cheng, Michel Sarkis, Mohsen Ghafoorian, Ning Bi, Gerhard Reitmayr, Ravi Ramamoorthi</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">EGSR 2023</p>
+          <p class="links">
+            <a href="https://cseweb.ucsd.edu//~viscomp/projects/EGSR23PVP/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/pdf/2306.17123.pdf" target="_blank" rel="noopener">Paper</a>
+            <a href="#c-pvp" aria-label="PVP on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-lp3d">
+        <img class="prow__thumb" src="media/thumb_lp3d.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/amri/projects/lp3d/" target="_blank" rel="noopener">Live 3D Portrait: Real-Time Radiance Fields for Single-Image Portrait View Synthesis</a></h4>
+          <p class="prow__authors"><b>Alex Trevithick</b>, Matthew Chan, Michael Stengel, Eric R. Chan, Chao Liu, Zhiding Yu, Sameh Khamis, Manmohan Chandraker, Ravi Ramamoorthi, Koki Nagano</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">SIGGRAPH 2023</p>
+          <p class="links">
+            <a href="https://research.nvidia.com/labs/amri/projects/lp3d/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2305.02310" target="_blank" rel="noopener">Paper</a>
+            <a href="https://www.youtube.com/watch?v=IbA8oApHWNs" target="_blank" rel="noopener">Video</a>
+            <a href="https://www.youtube.com/watch?v=CyIqd_HR6rY" target="_blank" rel="noopener">Two Minute Papers</a>
+            <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener">Computex keynote</a>
+            <a href="#c-lp3d" aria-label="Live 3D Portrait on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="prow" id="p-nerfdiff">
+        <img class="prow__thumb" src="media/thumb_nerfdiff.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://jiataogu.me/nerfdiff/" target="_blank" rel="noopener">NerfDiff: Single-image View Synthesis with NeRF-guided Distillation from 3D-aware Diffusion</a></h4>
+          <p class="prow__authors">Jiatao Gu, <b>Alex Trevithick</b>, Kai-En Lin, Josh Susskind, Christian Theobalt, Lingjie Liu, Ravi Ramamoorthi</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">ICML 2023</p>
+          <p class="links">
+            <a href="https://jiataogu.me/nerfdiff/" target="_blank" rel="noopener">Project page</a>
+            <a href="https://arxiv.org/abs/2302.10109" target="_blank" rel="noopener">Paper</a>
+            <a href="#c-nerfdiff" aria-label="NerfDiff on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pyear" aria-labelledby="y2021">
+      <h3 class="label pyear__y" id="y2021">2021</h3>
+
+      <article class="prow" id="p-grf">
+        <img class="prow__thumb" src="media/thumb_grf.jpg" width="240" height="135" loading="lazy" decoding="async" alt="">
+        <div class="prow__main">
+          <h4 class="prow__title"><a href="https://arxiv.org/abs/2010.04595" target="_blank" rel="noopener">GRF: Learning a General Radiance Field for 3D Scene Representation and Rendering</a></h4>
+          <p class="prow__authors"><b>Alex Trevithick</b>, Bo Yang</p>
+        </div>
+        <div class="prow__meta">
+          <p class="label label--case">ICCV 2021</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2010.04595" target="_blank" rel="noopener">Paper</a>
+            <a href="https://github.com/alextrevithick/GRF" target="_blank" rel="noopener">Code</a>
+            <a href="https://www.youtube.com/watch?v=nyLqnyMGfqs" target="_blank" rel="noopener">Video</a>
+            <a href="#c-grf" aria-label="GRF on this page">On this page</a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <p class="quiet">More papers are under review; I'll add them when they are public.</p>
+  </div>
+</section>
+
+<section class="sec" id="record" aria-labelledby="record-h">
+  <div class="wrap">
+    <h2 class="label" id="record-h">Record</h2>
+    <ol class="log">
+      <li><span class="log__y">2026</span><p>Five new papers in December: <a href="#egouniverse">EgoUniVerse</a>, <a href="#causalpdd">Causal PDD</a>, <a href="#twin">Twin-in-the-Loop</a>, <a href="#codac">CODaC</a> and <a href="#codecmem">CodecMem</a>.</p></li>
+      <li><span class="log__y">2026</span><p>Three papers at NeurIPS: <a href="#wfm">World from Motion</a>, <a href="#exo2ego">Grounded-Exo2Ego</a> and <a href="#demian">DeMiAn</a>.</p></li>
+      <li><span class="log__y">2025</span><p>Co-organized the <a href="https://scenecomp.github.io/" target="_blank" rel="noopener">SceneComp workshop</a> at ICCV.</p></li>
+      <li><span class="log__y">2025</span><p><a href="#c-cat4d">CAT4D</a> was an oral at CVPR.</p></li>
+      <li><span class="log__y">2024</span><p><a href="https://www.youtube.com/watch?v=CyIqd_HR6rY" target="_blank" rel="noopener">Two Minute Papers</a> covered Live 3D Portrait.</p><img src="media/twominute.jpg" width="1000" height="578" loading="lazy" decoding="async" alt=""></li>
+      <li><span class="log__y">2023</span><p>Live 3D Portrait was shown in <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener">Jensen Huang's Computex keynote</a>.</p><img src="media/jensen.jpg" width="1200" height="620" loading="lazy" decoding="async" alt="Jensen Huang on stage at Computex 2023."></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <header class="area">
+      <h2 class="area__h" id="about-h">About</h2>
+    </header>
+    <div class="about about--two">
+      <div class="about__text">
+        <p>I'm a Research Scientist at NVIDIA Research. I work on memory, generation, world models, robotics and reconstruction.</p>
+        <p>I did my Ph.D. at UC San Diego with <a href="https://cseweb.ucsd.edu/~ravir/" target="_blank" rel="noopener">Ravi Ramamoorthi</a>, supported by an NSF Graduate Research Fellowship, and spent time at Google DeepMind and the Max Planck Institute for Informatics. My Ph.D. work was on 3D and 4D reconstruction and generation. One of those projects, Live 3D Portrait, was shown in <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener">Jensen Huang's Computex 2023 keynote</a>.</p>
+        <h3 class="label">Looking ahead</h3>
+        <p>Language models, video models and robots are starting to require reasoning over longer horizons of visual information. I envision a system which can ingest an arbitrary amount of context and consistently improve with more.</p>
+      </div>
+      <div class="about__cv">
+        <h3 class="label">Experience</h3>
+        <ul class="cv">
+          <li><b>Research Scientist</b><span>NVIDIA Research</span><span class="cv__y">2025 to present</span></li>
+          <li><b>Student Researcher</b><span>Google DeepMind</span><span class="cv__y">2023 to 2024</span></li>
+          <li><b>Research Intern</b><span>NVIDIA Research</span><span class="cv__y">2022 to 2023</span></li>
+          <li><b>Visiting Researcher</b><span>Max Planck Institute for Informatics</span><span class="cv__y">2021</span></li>
+          <li><b>Wilmers Fellow</b><span>University of Oxford</span><span class="cv__y">2020</span></li>
+        </ul>
+        <h3 class="label">Education</h3>
+        <ul class="cv">
+          <li><b>Ph.D. Computer Science</b><span>UC San Diego, advisor Ravi Ramamoorthi</span><span class="cv__y">2021 to 2025</span></li>
+          <li><b>B.A. Computer Science and Mathematics</b><span>Williams College</span><span class="cv__y">2017 to 2021</span></li>
+        </ul>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- Particle.js for background -->
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-  
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Custom particle system with strong cursor interaction but original aesthetic
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      const particlesContainer = document.getElementById('particles-js');
-      
-      // Replace particles.js div with our canvas
-      particlesContainer.innerHTML = '';
-      particlesContainer.appendChild(canvas);
-      
-      // Set canvas to full screen
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      
-      // Resize canvas on window resize
-      window.addEventListener('resize', function() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      });
-      
-      // Mouse position
-      let mouse = {
-        x: canvas.width / 2,
-        y: canvas.height / 2,
-        radius: 150 // Cursor influence radius
-      };
-      
-      // Track mouse position
-      window.addEventListener('mousemove', function(e) {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-      
-      // Particle class
-      class Particle {
-        constructor() {
-          this.x = Math.random() * canvas.width;
-          this.y = Math.random() * canvas.height;
-          this.size = Math.random() * 1.5 + 0.2; // Even smaller particles
-          this.baseX = this.x;
-          this.baseY = this.y;
-          this.density = (Math.random() * 20) + 1;
-          
-          // Match original color scheme
-          this.color = 'rgba(255, 255, 255, 0.8)';
-          if (Math.random() > 0.7) {
-            this.color = 'rgba(100, 255, 218, 0.8)'; // 30% of particles are teal
-          }
-          
-          // Add natural movement
-          this.speedX = Math.random() * 0.5 - 0.25;
-          this.speedY = Math.random() * 0.5 - 0.25;
-          
-          // Add inertia properties
-          this.velocityX = 0;
-          this.velocityY = 0;
-          this.friction = 0.95; // Friction to create smoother motion
-        }
-        
-        draw() {
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-          ctx.closePath();
-          ctx.fillStyle = this.color;
-          ctx.fill();
-        }
-        
-        update() {
-          // Calculate distance between particle and mouse
-          const dx = mouse.x - this.x;
-          const dy = mouse.y - this.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-          
-          // Strong cursor influence
-          if (distance < mouse.radius) {
-            const forceDirectionX = dx / distance;
-            const forceDirectionY = dy / distance;
-            const force = (mouse.radius - distance) / mouse.radius;
-            
-            // Push particles away from cursor with inertia
-            const directionX = forceDirectionX * force * this.density * -1;
-            const directionY = forceDirectionY * force * this.density * -1;
-            
-            this.velocityX += directionX * 0.3;
-            this.velocityY += directionY * 0.3;
-          }
-          
-          // Apply inertia and friction
-          this.velocityX *= this.friction;
-          this.velocityY *= this.friction;
-          
-          // Add base movement
-          this.x += this.speedX + this.velocityX;
-          this.y += this.speedY + this.velocityY;
-          
-          // Boundary check
-          if (this.x > canvas.width || this.x < 0) {
-            this.speedX = -this.speedX;
-            this.x = this.x > canvas.width ? canvas.width : 0;
-          }
-          if (this.y > canvas.height || this.y < 0) {
-            this.speedY = -this.speedY;
-            this.y = this.y > canvas.height ? canvas.height : 0;
-          }
-        }
-      }
-      
-      // Create particle array
-      const particleCount = 150; // Significantly more particles
-      const particles = [];
-      
-      function init() {
-        for (let i = 0; i < particleCount; i++) {
-          particles.push(new Particle());
-        }
-      }
-      
-      function connectParticles() {
-        const maxDistance = 200; // Much longer connection distance for many more connections
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            
-            if (distance < maxDistance) {
-              // Draw connecting lines with opacity based on distance
-              const opacity = 0.1 * (1 - distance/maxDistance); // Adjusted opacity for more connections
-              ctx.beginPath();
-              ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
-              ctx.lineWidth = 0.4; // Thinner lines for more delicate look with many connections
-              ctx.moveTo(particles[i].x, particles[i].y);
-              ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.stroke();
-            }
-          }
-        }
-      }
-      
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        for (let i = 0; i < particles.length; i++) {
-          particles[i].update();
-          particles[i].draw();
-        }
-        
-        connectParticles();
-        requestAnimationFrame(animate);
-      }
-      
-      init();
-      animate();
-      
-      // Cursor glow effect
-      const cursorGlow = document.querySelector('.cursor-glow');
-      let currentX = window.innerWidth / 2;
-      let currentY = window.innerHeight / 2;
-      
-      // Set initial position
-      cursorGlow.style.left = currentX + 'px';
-      cursorGlow.style.top = currentY + 'px';
-      
-      // Smooth animation
-      function animateCursor() {
-        // Smooth interpolation
-        currentX += (mouse.x - currentX) * 0.08;
-        currentY += (mouse.y - currentY) * 0.08;
-        
-        cursorGlow.style.left = currentX + 'px';
-        cursorGlow.style.top = currentY + 'px';
-        
-        requestAnimationFrame(animateCursor);
-      }
-      
-      animateCursor();
-      
-      // Add hover effects for the advisor link in the About section
-      const advisorLink = document.querySelector('#about a[href*="ravir"]');
-      if (advisorLink) {
-        const underline = advisorLink.querySelector('span');
-        
-        advisorLink.addEventListener('mouseenter', function() {
-          if (underline) {
-            underline.style.width = '100%';
-          }
-          this.style.color = 'var(--secondary)';
-        });
-        
-        advisorLink.addEventListener('mouseleave', function() {
-          if (underline) {
-            underline.style.width = '0';
-          }
-          this.style.color = 'var(--text)';
-        });
-      }
-    });
+<section class="sec" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 class="label" id="contact-h">Contact</h2>
+    <div class="contact">
+      <p class="contact__line">Write to me if you're interested in any of the above!</p>
+      <div class="contact__side">
+        <a class="btn-email" href="mailto:atrevith@gmail.com">Email atrevith@gmail.com</a>
+        <p class="links">
+          <a href="https://scholar.google.com/citations?user=rnP-s5UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+          <a href="https://github.com/alextrevithick" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://twitter.com/alextrevith" target="_blank" rel="noopener">X</a>
+          <a href="trevithick-cv.pdf">CV</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    // Scroll progress bar
-    window.addEventListener('scroll', function() {
-      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrollPercentage = (scrollTop / scrollHeight) * 100;
-      document.querySelector('.progress-bar').style.width = scrollPercentage + '%';
-    });
+</main>
 
-    // Fade-in animations
-    document.addEventListener('DOMContentLoaded', function() {
-      const fadeElements = document.querySelectorAll('.fade-in');
-      
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.1
-      });
-      
-      fadeElements.forEach(element => {
-        observer.observe(element);
-      });
-    });
+<footer class="foot">
+  <div class="wrap foot__in">
+    <ul class="foot__links">
+      <li><a href="mailto:atrevith@gmail.com">Email</a></li>
+      <li><a href="https://scholar.google.com/citations?user=rnP-s5UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
+      <li><a href="https://github.com/alextrevithick" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://twitter.com/alextrevith" target="_blank" rel="noopener">X</a></li>
+      <li><a href="trevithick-cv.pdf">CV</a></li>
+      <li><button type="button" class="foot__motion" data-motion>Pause motion</button></li>
+    </ul>
+    <p class="foot__id">Alex Trevithick, Research Scientist, NVIDIA Research</p>
+  </div>
+</footer>
 
-    // Smooth scrolling for anchor links with adjusted offset for About section
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-          // Special case for About section to position it higher
-          const offset = targetId === '#about' ? 50 : 80;
-          window.scrollTo({
-            top: targetElement.offsetTop - offset,
-            behavior: 'smooth'
-          });
-        }
-      });
-    });
+<p class="vh" id="sr-status" aria-live="polite"></p>
 
-    // Mobile menu toggle
-    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
-      document.querySelector('.nav-links').classList.toggle('active');
-    });
-
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', function(e) {
-      const navLinks = document.querySelector('.nav-links');
-      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-      
-      if (!navLinks.contains(e.target) && e.target !== mobileMenuBtn) {
-        navLinks.classList.remove('active');
-      }
-    });
-
-    // Text animation for hero title
-    document.addEventListener('DOMContentLoaded', function() {
-      const heroTitle = document.querySelector('.hero-title');
-      
-      if (heroTitle) {
-        const text = new SplitType(heroTitle, { types: 'chars' });
-        
-        gsap.from(text.chars, {
-          opacity: 0,
-          y: 20,
-          rotateX: -90,
-          stagger: 0.02,
-          duration: 1,
-          ease: "back.out(1.7)",
-          delay: 0.5
-        });
-      }
-    });
-  </script>
+<script src="js/site.js?v=ddc7ba4d" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/counter.js?v=729425d4" defer></script>
+<script src="js/dials.js?v=1ac71505" defer></script>
 </body>
 </html>

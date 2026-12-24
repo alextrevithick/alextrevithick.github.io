@@ -1,0 +1,113 @@
+.counter {
+  display: grid;
+  grid-template-columns: minmax(0, 640px);
+  grid-template-areas:
+    "frame"
+    "ctl"
+    "read";
+  gap: 8px var(--gap);
+}
+
+.counter__frame {
+  grid-area: frame;
+  position: relative;
+  aspect-ratio: 640 / 360;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--tile);
+  container-type: inline-size;
+}
+.counter__frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.counter__chip {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 9.8%;
+  min-height: 16px;
+  padding: 0 0.7em;
+  border-radius: 3px;
+  background: #0A0A0B;
+  color: #fff;
+  font: 500 10px/1 var(--mono);
+  font-size: clamp(10px, 2cqw, 13px);
+  white-space: nowrap;
+}
+.counter__chip--tl { left: 1%; top: 1.7%; min-width: 28.8%; }
+.counter__chip--tr { right: 0.7%; top: 1.7%; min-width: 25.8%; }
+.counter__chip--bl { left: 1%; bottom: 1.7%; min-width: 30.2%; }
+
+.counter__sw {
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.55em;
+  border: 1px solid #62D02F;
+  background: rgba(98, 208, 47, 0.4);
+}
+
+.counter__ctl {
+  grid-area: ctl;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+.counter:not(.is-live) .counter__ctl { visibility: hidden; }
+.counter__time {
+  min-width: 6ch;
+  text-align: right;
+  font: 500 0.8125rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.counter__read { grid-area: read; }
+.counter__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 8px;
+  border-top: 1px solid var(--rule);
+}
+.counter__line > .label { min-width: 0; }
+.counter__n {
+  flex: none;
+  font: 400 1.25rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.counter + .cap { max-width: 640px; }
+
+@media (min-width: 760px) {
+  .counter__read {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gap);
+    margin-top: 8px;
+  }
+  .counter__line { display: block; padding-block: 8px 0; }
+  .counter__line > .label { display: block; }
+  .counter__n { display: block; margin-top: 8px; font-size: 1.5rem; }
+}
+
+@media (min-width: 1000px) {
+  .counter {
+    grid-template-columns: minmax(0, 640px) 128px;
+    grid-template-areas:
+      "frame read"
+      "ctl   read";
+  }
+  .counter__read { display: block; align-self: start; margin-top: 0; }
+  .counter__line + .counter__line { margin-top: 16px; }
+  .counter + .cap { max-width: min(640px, calc(100% - 152px)); }
+}

@@ -1,0 +1,1411 @@
+{
+ "about": "Token counts behind the live counter on the public CodecMem project page (method teaser, top-left panel: a robot cup game seen by a world action model with three cameras). One state per codec window of 4 frames. Dense attention spends 340 tokens on every window. window_tokens is what the codec stored for that window (state 0 is the first frame, kept whole). Totals are running sums.",
+ "video": "cm_codec_cup.mp4",
+ "video_fps": 24,
+ "video_frames": 480,
+ "panel_px": [
+  640,
+  360
+ ],
+ "dense_per_window": 340,
+ "chips_px": {
+  "note": "black label areas burned into the clip, in pixels of the 640x360 panel: cover each with an HTML label",
+  "title_top_left": [
+   9,
+   9,
+   179,
+   31
+  ],
+  "count_top_right": [
+   473,
+   9,
+   160,
+   31
+  ],
+  "status_bottom_left": [
+   9,
+   321,
+   188,
+   31
+  ]
+ },
+ "snapshot_on_project_page": {
+  "state": 34,
+  "dense_total": 11900,
+  "codec_total": 551,
+  "ratio": "21.6",
+  "note": "the still shown on the project page, 9 s into the 20 s clip"
+ },
+ "final": {
+  "dense_total": 25840,
+  "codec_total": 1430,
+  "ratio": "18.1"
+ },
+ "states": [
+  {
+   "f0": 0,
+   "f1": 2,
+   "window_tokens": 340,
+   "dense_total": 340,
+   "codec_total": 340,
+   "ratio": null
+  },
+  {
+   "f0": 2,
+   "f1": 8,
+   "window_tokens": 0,
+   "dense_total": 680,
+   "codec_total": 340,
+   "ratio": "2.0"
+  },
+  {
+   "f0": 8,
+   "f1": 15,
+   "window_tokens": 0,
+   "dense_total": 1020,
+   "codec_total": 340,
+   "ratio": "3.0"
+  },
+  {
+   "f0": 15,
+   "f1": 21,
+   "window_tokens": 0,
+   "dense_total": 1360,
+   "codec_total": 340,
+   "ratio": "4.0"
+  },
+  {
+   "f0": 21,
+   "f1": 28,
+   "window_tokens": 0,
+   "dense_total": 1700,
+   "codec_total": 340,
+   "ratio": "5.0"
+  },
+  {
+   "f0": 28,
+   "f1": 34,
+   "window_tokens": 0,
+   "dense_total": 2040,
+   "codec_total": 340,
+   "ratio": "6.0"
+  },
+  {
+   "f0": 34,
+   "f1": 40,
+   "window_tokens": 0,
+   "dense_total": 2380,
+   "codec_total": 340,
+   "ratio": "7.0"
+  },
+  {
+   "f0": 40,
+   "f1": 47,
+   "window_tokens": 7,
+   "dense_total": 2720,
+   "codec_total": 347,
+   "ratio": "7.8"
+  },
+  {
+   "f0": 47,
+   "f1": 53,
+   "window_tokens": 8,
+   "dense_total": 3060,
+   "codec_total": 355,
+   "ratio": "8.6"
+  },
+  {
+   "f0": 53,
+   "f1": 60,
+   "window_tokens": 9,
+   "dense_total": 3400,
+   "codec_total": 364,
+   "ratio": "9.3"
+  },
+  {
+   "f0": 60,
+   "f1": 66,
+   "window_tokens": 1,
+   "dense_total": 3740,
+   "codec_total": 365,
+   "ratio": "10.2"
+  },
+  {
+   "f0": 66,
+   "f1": 72,
+   "window_tokens": 0,
+   "dense_total": 4080,
+   "codec_total": 365,
+   "ratio": "11.2"
+  },
+  {
+   "f0": 72,
+   "f1": 79,
+   "window_tokens": 0,
+   "dense_total": 4420,
+   "codec_total": 365,
+   "ratio": "12.1"
+  },
+  {
+   "f0": 79,
+   "f1": 85,
+   "window_tokens": 8,
+   "dense_total": 4760,
+   "codec_total": 373,
+   "ratio": "12.8"
+  },
+  {
+   "f0": 85,
+   "f1": 92,
+   "window_tokens": 10,
+   "dense_total": 5100,
+   "codec_total": 383,
+   "ratio": "13.3"
+  },
+  {
+   "f0": 92,
+   "f1": 98,
+   "window_tokens": 7,
+   "dense_total": 5440,
+   "codec_total": 390,
+   "ratio": "13.9"
+  },
+  {
+   "f0": 98,
+   "f1": 104,
+   "window_tokens": 7,
+   "dense_total": 5780,
+   "codec_total": 397,
+   "ratio": "14.6"
+  },
+  {
+   "f0": 104,
+   "f1": 111,
+   "window_tokens": 13,
+   "dense_total": 6120,
+   "codec_total": 410,
+   "ratio": "14.9"
+  },
+  {
+   "f0": 111,
+   "f1": 117,
+   "window_tokens": 10,
+   "dense_total": 6460,
+   "codec_total": 420,
+   "ratio": "15.4"
+  },
+  {
+   "f0": 117,
+   "f1": 124,
+   "window_tokens": 11,
+   "dense_total": 6800,
+   "codec_total": 431,
+   "ratio": "15.8"
+  },
+  {
+   "f0": 124,
+   "f1": 130,
+   "window_tokens": 6,
+   "dense_total": 7140,
+   "codec_total": 437,
+   "ratio": "16.3"
+  },
+  {
+   "f0": 130,
+   "f1": 136,
+   "window_tokens": 0,
+   "dense_total": 7480,
+   "codec_total": 437,
+   "ratio": "17.1"
+  },
+  {
+   "f0": 136,
+   "f1": 143,
+   "window_tokens": 6,
+   "dense_total": 7820,
+   "codec_total": 443,
+   "ratio": "17.7"
+  },
+  {
+   "f0": 143,
+   "f1": 149,
+   "window_tokens": 9,
+   "dense_total": 8160,
+   "codec_total": 452,
+   "ratio": "18.1"
+  },
+  {
+   "f0": 149,
+   "f1": 156,
+   "window_tokens": 13,
+   "dense_total": 8500,
+   "codec_total": 465,
+   "ratio": "18.3"
+  },
+  {
+   "f0": 156,
+   "f1": 162,
+   "window_tokens": 12,
+   "dense_total": 8840,
+   "codec_total": 477,
+   "ratio": "18.5"
+  },
+  {
+   "f0": 162,
+   "f1": 168,
+   "window_tokens": 11,
+   "dense_total": 9180,
+   "codec_total": 488,
+   "ratio": "18.8"
+  },
+  {
+   "f0": 168,
+   "f1": 175,
+   "window_tokens": 7,
+   "dense_total": 9520,
+   "codec_total": 495,
+   "ratio": "19.2"
+  },
+  {
+   "f0": 175,
+   "f1": 181,
+   "window_tokens": 11,
+   "dense_total": 9860,
+   "codec_total": 506,
+   "ratio": "19.5"
+  },
+  {
+   "f0": 181,
+   "f1": 188,
+   "window_tokens": 6,
+   "dense_total": 10200,
+   "codec_total": 512,
+   "ratio": "19.9"
+  },
+  {
+   "f0": 188,
+   "f1": 194,
+   "window_tokens": 0,
+   "dense_total": 10540,
+   "codec_total": 512,
+   "ratio": "20.6"
+  },
+  {
+   "f0": 194,
+   "f1": 200,
+   "window_tokens": 8,
+   "dense_total": 10880,
+   "codec_total": 520,
+   "ratio": "20.9"
+  },
+  {
+   "f0": 200,
+   "f1": 207,
+   "window_tokens": 12,
+   "dense_total": 11220,
+   "codec_total": 532,
+   "ratio": "21.1"
+  },
+  {
+   "f0": 207,
+   "f1": 213,
+   "window_tokens": 11,
+   "dense_total": 11560,
+   "codec_total": 543,
+   "ratio": "21.3"
+  },
+  {
+   "f0": 213,
+   "f1": 220,
+   "window_tokens": 8,
+   "dense_total": 11900,
+   "codec_total": 551,
+   "ratio": "21.6"
+  },
+  {
+   "f0": 220,
+   "f1": 226,
+   "window_tokens": 9,
+   "dense_total": 12240,
+   "codec_total": 560,
+   "ratio": "21.9"
+  },
+  {
+   "f0": 226,
+   "f1": 232,
+   "window_tokens": 11,
+   "dense_total": 12580,
+   "codec_total": 571,
+   "ratio": "22.0"
+  },
+  {
+   "f0": 232,
+   "f1": 239,
+   "window_tokens": 12,
+   "dense_total": 12920,
+   "codec_total": 583,
+   "ratio": "22.2"
+  },
+  {
+   "f0": 239,
+   "f1": 245,
+   "window_tokens": 5,
+   "dense_total": 13260,
+   "codec_total": 588,
+   "ratio": "22.6"
+  },
+  {
+   "f0": 245,
+   "f1": 252,
+   "window_tokens": 0,
+   "dense_total": 13600,
+   "codec_total": 588,
+   "ratio": "23.1"
+  },
+  {
+   "f0": 252,
+   "f1": 258,
+   "window_tokens": 11,
+   "dense_total": 13940,
+   "codec_total": 599,
+   "ratio": "23.3"
+  },
+  {
+   "f0": 258,
+   "f1": 264,
+   "window_tokens": 8,
+   "dense_total": 14280,
+   "codec_total": 607,
+   "ratio": "23.5"
+  },
+  {
+   "f0": 264,
+   "f1": 271,
+   "window_tokens": 11,
+   "dense_total": 14620,
+   "codec_total": 618,
+   "ratio": "23.7"
+  },
+  {
+   "f0": 271,
+   "f1": 277,
+   "window_tokens": 13,
+   "dense_total": 14960,
+   "codec_total": 631,
+   "ratio": "23.7"
+  },
+  {
+   "f0": 277,
+   "f1": 284,
+   "window_tokens": 10,
+   "dense_total": 15300,
+   "codec_total": 641,
+   "ratio": "23.9"
+  },
+  {
+   "f0": 284,
+   "f1": 290,
+   "window_tokens": 11,
+   "dense_total": 15640,
+   "codec_total": 652,
+   "ratio": "24.0"
+  },
+  {
+   "f0": 290,
+   "f1": 296,
+   "window_tokens": 3,
+   "dense_total": 15980,
+   "codec_total": 655,
+   "ratio": "24.4"
+  },
+  {
+   "f0": 296,
+   "f1": 303,
+   "window_tokens": 0,
+   "dense_total": 16320,
+   "codec_total": 655,
+   "ratio": "24.9"
+  },
+  {
+   "f0": 303,
+   "f1": 309,
+   "window_tokens": 1,
+   "dense_total": 16660,
+   "codec_total": 656,
+   "ratio": "25.4"
+  },
+  {
+   "f0": 309,
+   "f1": 316,
+   "window_tokens": 0,
+   "dense_total": 17000,
+   "codec_total": 656,
+   "ratio": "25.9"
+  },
+  {
+   "f0": 316,
+   "f1": 322,
+   "window_tokens": 1,
+   "dense_total": 17340,
+   "codec_total": 657,
+   "ratio": "26.4"
+  },
+  {
+   "f0": 322,
+   "f1": 328,
+   "window_tokens": 0,
+   "dense_total": 17680,
+   "codec_total": 657,
+   "ratio": "26.9"
+  },
+  {
+   "f0": 328,
+   "f1": 335,
+   "window_tokens": 0,
+   "dense_total": 18020,
+   "codec_total": 657,
+   "ratio": "27.4"
+  },
+  {
+   "f0": 335,
+   "f1": 341,
+   "window_tokens": 0,
+   "dense_total": 18360,
+   "codec_total": 657,
+   "ratio": "27.9"
+  },
+  {
+   "f0": 341,
+   "f1": 348,
+   "window_tokens": 1,
+   "dense_total": 18700,
+   "codec_total": 658,
+   "ratio": "28.4"
+  },
+  {
+   "f0": 348,
+   "f1": 354,
+   "window_tokens": 36,
+   "dense_total": 19040,
+   "codec_total": 694,
+   "ratio": "27.4"
+  },
+  {
+   "f0": 354,
+   "f1": 360,
+   "window_tokens": 36,
+   "dense_total": 19380,
+   "codec_total": 730,
+   "ratio": "26.5"
+  },
+  {
+   "f0": 360,
+   "f1": 367,
+   "window_tokens": 39,
+   "dense_total": 19720,
+   "codec_total": 769,
+   "ratio": "25.6"
+  },
+  {
+   "f0": 367,
+   "f1": 373,
+   "window_tokens": 35,
+   "dense_total": 20060,
+   "codec_total": 804,
+   "ratio": "25.0"
+  },
+  {
+   "f0": 373,
+   "f1": 380,
+   "window_tokens": 39,
+   "dense_total": 20400,
+   "codec_total": 843,
+   "ratio": "24.2"
+  },
+  {
+   "f0": 380,
+   "f1": 386,
+   "window_tokens": 37,
+   "dense_total": 20740,
+   "codec_total": 880,
+   "ratio": "23.6"
+  },
+  {
+   "f0": 386,
+   "f1": 393,
+   "window_tokens": 8,
+   "dense_total": 21080,
+   "codec_total": 888,
+   "ratio": "23.7"
+  },
+  {
+   "f0": 393,
+   "f1": 399,
+   "window_tokens": 2,
+   "dense_total": 21420,
+   "codec_total": 890,
+   "ratio": "24.1"
+  },
+  {
+   "f0": 399,
+   "f1": 405,
+   "window_tokens": 42,
+   "dense_total": 21760,
+   "codec_total": 932,
+   "ratio": "23.3"
+  },
+  {
+   "f0": 405,
+   "f1": 412,
+   "window_tokens": 47,
+   "dense_total": 22100,
+   "codec_total": 979,
+   "ratio": "22.6"
+  },
+  {
+   "f0": 412,
+   "f1": 418,
+   "window_tokens": 45,
+   "dense_total": 22440,
+   "codec_total": 1024,
+   "ratio": "21.9"
+  },
+  {
+   "f0": 418,
+   "f1": 424,
+   "window_tokens": 46,
+   "dense_total": 22780,
+   "codec_total": 1070,
+   "ratio": "21.3"
+  },
+  {
+   "f0": 424,
+   "f1": 431,
+   "window_tokens": 46,
+   "dense_total": 23120,
+   "codec_total": 1116,
+   "ratio": "20.7"
+  },
+  {
+   "f0": 431,
+   "f1": 437,
+   "window_tokens": 44,
+   "dense_total": 23460,
+   "codec_total": 1160,
+   "ratio": "20.2"
+  },
+  {
+   "f0": 437,
+   "f1": 444,
+   "window_tokens": 42,
+   "dense_total": 23800,
+   "codec_total": 1202,
+   "ratio": "19.8"
+  },
+  {
+   "f0": 444,
+   "f1": 450,
+   "window_tokens": 30,
+   "dense_total": 24140,
+   "codec_total": 1232,
+   "ratio": "19.6"
+  },
+  {
+   "f0": 450,
+   "f1": 456,
+   "window_tokens": 40,
+   "dense_total": 24480,
+   "codec_total": 1272,
+   "ratio": "19.2"
+  },
+  {
+   "f0": 456,
+   "f1": 463,
+   "window_tokens": 41,
+   "dense_total": 24820,
+   "codec_total": 1313,
+   "ratio": "18.9"
+  },
+  {
+   "f0": 463,
+   "f1": 469,
+   "window_tokens": 27,
+   "dense_total": 25160,
+   "codec_total": 1340,
+   "ratio": "18.8"
+  },
+  {
+   "f0": 469,
+   "f1": 476,
+   "window_tokens": 38,
+   "dense_total": 25500,
+   "codec_total": 1378,
+   "ratio": "18.5"
+  },
+  {
+   "f0": 476,
+   "f1": 480,
+   "window_tokens": 52,
+   "dense_total": 25840,
+   "codec_total": 1430,
+   "ratio": "18.1"
+  }
+ ],
+ "seq": [
+  {
+   "img": "seq/cup_000.jpg",
+   "frame": 0,
+   "state": 0
+  },
+  {
+   "img": "seq/cup_001.jpg",
+   "frame": 2,
+   "state": 1
+  },
+  {
+   "img": "seq/cup_002.jpg",
+   "frame": 5,
+   "state": 1
+  },
+  {
+   "img": "seq/cup_003.jpg",
+   "frame": 8,
+   "state": 2
+  },
+  {
+   "img": "seq/cup_004.jpg",
+   "frame": 11,
+   "state": 2
+  },
+  {
+   "img": "seq/cup_005.jpg",
+   "frame": 15,
+   "state": 3
+  },
+  {
+   "img": "seq/cup_006.jpg",
+   "frame": 18,
+   "state": 3
+  },
+  {
+   "img": "seq/cup_007.jpg",
+   "frame": 21,
+   "state": 4
+  },
+  {
+   "img": "seq/cup_008.jpg",
+   "frame": 24,
+   "state": 4
+  },
+  {
+   "img": "seq/cup_009.jpg",
+   "frame": 28,
+   "state": 5
+  },
+  {
+   "img": "seq/cup_010.jpg",
+   "frame": 31,
+   "state": 5
+  },
+  {
+   "img": "seq/cup_011.jpg",
+   "frame": 34,
+   "state": 6
+  },
+  {
+   "img": "seq/cup_012.jpg",
+   "frame": 37,
+   "state": 6
+  },
+  {
+   "img": "seq/cup_013.jpg",
+   "frame": 40,
+   "state": 7
+  },
+  {
+   "img": "seq/cup_014.jpg",
+   "frame": 43,
+   "state": 7
+  },
+  {
+   "img": "seq/cup_015.jpg",
+   "frame": 47,
+   "state": 8
+  },
+  {
+   "img": "seq/cup_016.jpg",
+   "frame": 50,
+   "state": 8
+  },
+  {
+   "img": "seq/cup_017.jpg",
+   "frame": 53,
+   "state": 9
+  },
+  {
+   "img": "seq/cup_018.jpg",
+   "frame": 56,
+   "state": 9
+  },
+  {
+   "img": "seq/cup_019.jpg",
+   "frame": 60,
+   "state": 10
+  },
+  {
+   "img": "seq/cup_020.jpg",
+   "frame": 63,
+   "state": 10
+  },
+  {
+   "img": "seq/cup_021.jpg",
+   "frame": 66,
+   "state": 11
+  },
+  {
+   "img": "seq/cup_022.jpg",
+   "frame": 69,
+   "state": 11
+  },
+  {
+   "img": "seq/cup_023.jpg",
+   "frame": 72,
+   "state": 12
+  },
+  {
+   "img": "seq/cup_024.jpg",
+   "frame": 75,
+   "state": 12
+  },
+  {
+   "img": "seq/cup_025.jpg",
+   "frame": 79,
+   "state": 13
+  },
+  {
+   "img": "seq/cup_026.jpg",
+   "frame": 82,
+   "state": 13
+  },
+  {
+   "img": "seq/cup_027.jpg",
+   "frame": 85,
+   "state": 14
+  },
+  {
+   "img": "seq/cup_028.jpg",
+   "frame": 88,
+   "state": 14
+  },
+  {
+   "img": "seq/cup_029.jpg",
+   "frame": 92,
+   "state": 15
+  },
+  {
+   "img": "seq/cup_030.jpg",
+   "frame": 95,
+   "state": 15
+  },
+  {
+   "img": "seq/cup_031.jpg",
+   "frame": 98,
+   "state": 16
+  },
+  {
+   "img": "seq/cup_032.jpg",
+   "frame": 101,
+   "state": 16
+  },
+  {
+   "img": "seq/cup_033.jpg",
+   "frame": 104,
+   "state": 17
+  },
+  {
+   "img": "seq/cup_034.jpg",
+   "frame": 107,
+   "state": 17
+  },
+  {
+   "img": "seq/cup_035.jpg",
+   "frame": 111,
+   "state": 18
+  },
+  {
+   "img": "seq/cup_036.jpg",
+   "frame": 114,
+   "state": 18
+  },
+  {
+   "img": "seq/cup_037.jpg",
+   "frame": 117,
+   "state": 19
+  },
+  {
+   "img": "seq/cup_038.jpg",
+   "frame": 120,
+   "state": 19
+  },
+  {
+   "img": "seq/cup_039.jpg",
+   "frame": 124,
+   "state": 20
+  },
+  {
+   "img": "seq/cup_040.jpg",
+   "frame": 127,
+   "state": 20
+  },
+  {
+   "img": "seq/cup_041.jpg",
+   "frame": 130,
+   "state": 21
+  },
+  {
+   "img": "seq/cup_042.jpg",
+   "frame": 133,
+   "state": 21
+  },
+  {
+   "img": "seq/cup_043.jpg",
+   "frame": 136,
+   "state": 22
+  },
+  {
+   "img": "seq/cup_044.jpg",
+   "frame": 139,
+   "state": 22
+  },
+  {
+   "img": "seq/cup_045.jpg",
+   "frame": 143,
+   "state": 23
+  },
+  {
+   "img": "seq/cup_046.jpg",
+   "frame": 146,
+   "state": 23
+  },
+  {
+   "img": "seq/cup_047.jpg",
+   "frame": 149,
+   "state": 24
+  },
+  {
+   "img": "seq/cup_048.jpg",
+   "frame": 152,
+   "state": 24
+  },
+  {
+   "img": "seq/cup_049.jpg",
+   "frame": 156,
+   "state": 25
+  },
+  {
+   "img": "seq/cup_050.jpg",
+   "frame": 159,
+   "state": 25
+  },
+  {
+   "img": "seq/cup_051.jpg",
+   "frame": 162,
+   "state": 26
+  },
+  {
+   "img": "seq/cup_052.jpg",
+   "frame": 165,
+   "state": 26
+  },
+  {
+   "img": "seq/cup_053.jpg",
+   "frame": 168,
+   "state": 27
+  },
+  {
+   "img": "seq/cup_054.jpg",
+   "frame": 171,
+   "state": 27
+  },
+  {
+   "img": "seq/cup_055.jpg",
+   "frame": 175,
+   "state": 28
+  },
+  {
+   "img": "seq/cup_056.jpg",
+   "frame": 178,
+   "state": 28
+  },
+  {
+   "img": "seq/cup_057.jpg",
+   "frame": 181,
+   "state": 29
+  },
+  {
+   "img": "seq/cup_058.jpg",
+   "frame": 184,
+   "state": 29
+  },
+  {
+   "img": "seq/cup_059.jpg",
+   "frame": 188,
+   "state": 30
+  },
+  {
+   "img": "seq/cup_060.jpg",
+   "frame": 191,
+   "state": 30
+  },
+  {
+   "img": "seq/cup_061.jpg",
+   "frame": 194,
+   "state": 31
+  },
+  {
+   "img": "seq/cup_062.jpg",
+   "frame": 197,
+   "state": 31
+  },
+  {
+   "img": "seq/cup_063.jpg",
+   "frame": 200,
+   "state": 32
+  },
+  {
+   "img": "seq/cup_064.jpg",
+   "frame": 203,
+   "state": 32
+  },
+  {
+   "img": "seq/cup_065.jpg",
+   "frame": 207,
+   "state": 33
+  },
+  {
+   "img": "seq/cup_066.jpg",
+   "frame": 210,
+   "state": 33
+  },
+  {
+   "img": "seq/cup_067.jpg",
+   "frame": 213,
+   "state": 34
+  },
+  {
+   "img": "seq/cup_068.jpg",
+   "frame": 216,
+   "state": 34
+  },
+  {
+   "img": "seq/cup_069.jpg",
+   "frame": 220,
+   "state": 35
+  },
+  {
+   "img": "seq/cup_070.jpg",
+   "frame": 223,
+   "state": 35
+  },
+  {
+   "img": "seq/cup_071.jpg",
+   "frame": 226,
+   "state": 36
+  },
+  {
+   "img": "seq/cup_072.jpg",
+   "frame": 229,
+   "state": 36
+  },
+  {
+   "img": "seq/cup_073.jpg",
+   "frame": 232,
+   "state": 37
+  },
+  {
+   "img": "seq/cup_074.jpg",
+   "frame": 235,
+   "state": 37
+  },
+  {
+   "img": "seq/cup_075.jpg",
+   "frame": 239,
+   "state": 38
+  },
+  {
+   "img": "seq/cup_076.jpg",
+   "frame": 242,
+   "state": 38
+  },
+  {
+   "img": "seq/cup_077.jpg",
+   "frame": 245,
+   "state": 39
+  },
+  {
+   "img": "seq/cup_078.jpg",
+   "frame": 248,
+   "state": 39
+  },
+  {
+   "img": "seq/cup_079.jpg",
+   "frame": 252,
+   "state": 40
+  },
+  {
+   "img": "seq/cup_080.jpg",
+   "frame": 255,
+   "state": 40
+  },
+  {
+   "img": "seq/cup_081.jpg",
+   "frame": 258,
+   "state": 41
+  },
+  {
+   "img": "seq/cup_082.jpg",
+   "frame": 261,
+   "state": 41
+  },
+  {
+   "img": "seq/cup_083.jpg",
+   "frame": 264,
+   "state": 42
+  },
+  {
+   "img": "seq/cup_084.jpg",
+   "frame": 267,
+   "state": 42
+  },
+  {
+   "img": "seq/cup_085.jpg",
+   "frame": 271,
+   "state": 43
+  },
+  {
+   "img": "seq/cup_086.jpg",
+   "frame": 274,
+   "state": 43
+  },
+  {
+   "img": "seq/cup_087.jpg",
+   "frame": 277,
+   "state": 44
+  },
+  {
+   "img": "seq/cup_088.jpg",
+   "frame": 280,
+   "state": 44
+  },
+  {
+   "img": "seq/cup_089.jpg",
+   "frame": 284,
+   "state": 45
+  },
+  {
+   "img": "seq/cup_090.jpg",
+   "frame": 287,
+   "state": 45
+  },
+  {
+   "img": "seq/cup_091.jpg",
+   "frame": 290,
+   "state": 46
+  },
+  {
+   "img": "seq/cup_092.jpg",
+   "frame": 293,
+   "state": 46
+  },
+  {
+   "img": "seq/cup_093.jpg",
+   "frame": 296,
+   "state": 47
+  },
+  {
+   "img": "seq/cup_094.jpg",
+   "frame": 299,
+   "state": 47
+  },
+  {
+   "img": "seq/cup_095.jpg",
+   "frame": 303,
+   "state": 48
+  },
+  {
+   "img": "seq/cup_096.jpg",
+   "frame": 306,
+   "state": 48
+  },
+  {
+   "img": "seq/cup_097.jpg",
+   "frame": 309,
+   "state": 49
+  },
+  {
+   "img": "seq/cup_098.jpg",
+   "frame": 312,
+   "state": 49
+  },
+  {
+   "img": "seq/cup_099.jpg",
+   "frame": 316,
+   "state": 50
+  },
+  {
+   "img": "seq/cup_100.jpg",
+   "frame": 319,
+   "state": 50
+  },
+  {
+   "img": "seq/cup_101.jpg",
+   "frame": 322,
+   "state": 51
+  },
+  {
+   "img": "seq/cup_102.jpg",
+   "frame": 325,
+   "state": 51
+  },
+  {
+   "img": "seq/cup_103.jpg",
+   "frame": 328,
+   "state": 52
+  },
+  {
+   "img": "seq/cup_104.jpg",
+   "frame": 331,
+   "state": 52
+  },
+  {
+   "img": "seq/cup_105.jpg",
+   "frame": 335,
+   "state": 53
+  },
+  {
+   "img": "seq/cup_106.jpg",
+   "frame": 338,
+   "state": 53
+  },
+  {
+   "img": "seq/cup_107.jpg",
+   "frame": 341,
+   "state": 54
+  },
+  {
+   "img": "seq/cup_108.jpg",
+   "frame": 344,
+   "state": 54
+  },
+  {
+   "img": "seq/cup_109.jpg",
+   "frame": 348,
+   "state": 55
+  },
+  {
+   "img": "seq/cup_110.jpg",
+   "frame": 351,
+   "state": 55
+  },
+  {
+   "img": "seq/cup_111.jpg",
+   "frame": 354,
+   "state": 56
+  },
+  {
+   "img": "seq/cup_112.jpg",
+   "frame": 357,
+   "state": 56
+  },
+  {
+   "img": "seq/cup_113.jpg",
+   "frame": 360,
+   "state": 57
+  },
+  {
+   "img": "seq/cup_114.jpg",
+   "frame": 363,
+   "state": 57
+  },
+  {
+   "img": "seq/cup_115.jpg",
+   "frame": 367,
+   "state": 58
+  },
+  {
+   "img": "seq/cup_116.jpg",
+   "frame": 370,
+   "state": 58
+  },
+  {
+   "img": "seq/cup_117.jpg",
+   "frame": 373,
+   "state": 59
+  },
+  {
+   "img": "seq/cup_118.jpg",
+   "frame": 376,
+   "state": 59
+  },
+  {
+   "img": "seq/cup_119.jpg",
+   "frame": 380,
+   "state": 60
+  },
+  {
+   "img": "seq/cup_120.jpg",
+   "frame": 383,
+   "state": 60
+  },
+  {
+   "img": "seq/cup_121.jpg",
+   "frame": 386,
+   "state": 61
+  },
+  {
+   "img": "seq/cup_122.jpg",
+   "frame": 389,
+   "state": 61
+  },
+  {
+   "img": "seq/cup_123.jpg",
+   "frame": 393,
+   "state": 62
+  },
+  {
+   "img": "seq/cup_124.jpg",
+   "frame": 396,
+   "state": 62
+  },
+  {
+   "img": "seq/cup_125.jpg",
+   "frame": 399,
+   "state": 63
+  },
+  {
+   "img": "seq/cup_126.jpg",
+   "frame": 402,
+   "state": 63
+  },
+  {
+   "img": "seq/cup_127.jpg",
+   "frame": 405,
+   "state": 64
+  },
+  {
+   "img": "seq/cup_128.jpg",
+   "frame": 408,
+   "state": 64
+  },
+  {
+   "img": "seq/cup_129.jpg",
+   "frame": 412,
+   "state": 65
+  },
+  {
+   "img": "seq/cup_130.jpg",
+   "frame": 415,
+   "state": 65
+  },
+  {
+   "img": "seq/cup_131.jpg",
+   "frame": 418,
+   "state": 66
+  },
+  {
+   "img": "seq/cup_132.jpg",
+   "frame": 421,
+   "state": 66
+  },
+  {
+   "img": "seq/cup_133.jpg",
+   "frame": 424,
+   "state": 67
+  },
+  {
+   "img": "seq/cup_134.jpg",
+   "frame": 427,
+   "state": 67
+  },
+  {
+   "img": "seq/cup_135.jpg",
+   "frame": 431,
+   "state": 68
+  },
+  {
+   "img": "seq/cup_136.jpg",
+   "frame": 434,
+   "state": 68
+  },
+  {
+   "img": "seq/cup_137.jpg",
+   "frame": 437,
+   "state": 69
+  },
+  {
+   "img": "seq/cup_138.jpg",
+   "frame": 440,
+   "state": 69
+  },
+  {
+   "img": "seq/cup_139.jpg",
+   "frame": 444,
+   "state": 70
+  },
+  {
+   "img": "seq/cup_140.jpg",
+   "frame": 447,
+   "state": 70
+  },
+  {
+   "img": "seq/cup_141.jpg",
+   "frame": 450,
+   "state": 71
+  },
+  {
+   "img": "seq/cup_142.jpg",
+   "frame": 453,
+   "state": 71
+  },
+  {
+   "img": "seq/cup_143.jpg",
+   "frame": 456,
+   "state": 72
+  },
+  {
+   "img": "seq/cup_144.jpg",
+   "frame": 459,
+   "state": 72
+  },
+  {
+   "img": "seq/cup_145.jpg",
+   "frame": 463,
+   "state": 73
+  },
+  {
+   "img": "seq/cup_146.jpg",
+   "frame": 466,
+   "state": 73
+  },
+  {
+   "img": "seq/cup_147.jpg",
+   "frame": 469,
+   "state": 74
+  },
+  {
+   "img": "seq/cup_148.jpg",
+   "frame": 472,
+   "state": 74
+  },
+  {
+   "img": "seq/cup_149.jpg",
+   "frame": 476,
+   "state": 75
+  },
+  {
+   "img": "seq/cup_150.jpg",
+   "frame": 478,
+   "state": 75
+  }
+ ]
+}
