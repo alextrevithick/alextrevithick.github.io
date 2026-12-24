@@ -49,6 +49,8 @@
     touched: false,
     hold: 0,
     preloaded: false,
+    resume: null,
+    waited: 0,
     cache: [],
     seen: false
   };
@@ -113,6 +115,8 @@
     var next = 0;
     var active = 0;
     function pump() {
+      if (!codec.seen && !codec.touched) { codec.resume = pump; return; }
+      if (window.Stills && !window.Stills.settled()) { window.Stills.then(pump); return; }
       while (active < 4 && next <= codec.last) {
         var im = new Image();
         active++;
@@ -137,6 +141,9 @@
       }
       return;
     }
+    var im = codec.cache[codec.i + 1];
+    if (codec.preloaded && !(im && im.complete) && codec.waited < 23) { codec.waited++; return; }
+    codec.waited = 0;
     setCodec(codec.i + 1);
   }
   function codecStart() {
@@ -213,6 +220,7 @@
           if (on === codec.seen) return;
           codec.seen = on;
           if (on) {
+            if (codec.resume) { var go = codec.resume; codec.resume = null; go(); }
             if (!saver) preloadStills();
             codecAuto();
           } else {

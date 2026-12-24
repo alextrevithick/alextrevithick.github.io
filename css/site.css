@@ -495,6 +495,7 @@ html.js .nojs-only { display: none !important; }
 }
 .dial__tile { background: var(--p-tile); }
 
+img[style*="background-image"] { background-size: cover; background-position: var(--pos, 50% 50%); background-repeat: no-repeat; }
 :is(.clip, .dial__tile) > :is(img, video) {
   grid-area: 1 / 1;
   width: 100%;

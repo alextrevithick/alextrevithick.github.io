@@ -241,6 +241,10 @@
         if (seek && onScreen && !saver) prime(v, true);
         return;
       }
+      if (!userPlay && v.readyState < 2 && window.Stills && !window.Stills.settled()) {
+        window.Stills.then(sync);
+        return;
+      }
       if (run === 'ready' && !userPlay) {
         run = 'on';
         go(min, false); /* ends in sync(), which then plays and arms the first stop */
