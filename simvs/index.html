@@ -7,15 +7,16 @@
 
     <title>SimVS: Simulating World Inconsistencies for Robust View Synthesis</title>
 
-    <meta name="description" content="">
+    <meta name="description" content="SimVS turns inconsistent captures into consistent multi-view images through simulation with video models. CVPR 2025.">
+    <link rel="canonical" href="https://alextrevithick.com/simvs/">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta property="og:image" content="https://alextrevithick.github.io/simvs/img/simvs_logo2.png">
+    <meta property="og:image" content="https://alextrevithick.com/simvs/img/twitter_image.png">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="349">
-    <meta property="og:image:height" content="348">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1080">
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://alextrevithick.github.io/simvs" />
+    <meta property="og:url" content="https://alextrevithick.com/simvs/" />
     <meta property="og:title" content="SimVS: Simulating World Inconsistencies for Robust View Synthesis" />
     <meta property="og:description"
         content="Novel-view synthesis techniques achieve impressive results for static scenes but struggle when faced with the inconsistencies inherent to casual capture settings: varying illumination, scene motion, and other unintended effects that are difficult to model explicitly. We present an approach for leveraging generative video models to simulate the inconsistencies in the world that can occur during capture. We use this process, along with existing multi-view datasets, to create synthetic data for training a multi-view harmonization network that is able to reconcile inconsistent observations into a consistent 3D scene. We demonstrate that our world-simulation strategy significantly outperforms traditional augmentation methods in handling real-world scene variations, thereby enabling highly accurate static 3D reconstructions in the presence of a variety of challenging inconsistencies." />
@@ -24,11 +25,11 @@
     <meta name="twitter:title" content="SimVS: Simulating World Inconsistencies for Robust View Synthesis"/>
     <meta name="twitter:description"
         content="Novel-view synthesis techniques achieve impressive results for static scenes but struggle when faced with the inconsistencies inherent to casual capture settings: varying illumination, scene motion, and other unintended effects that are difficult to model explicitly. We present an approach for leveraging generative video models to simulate the inconsistencies in the world that can occur during capture. We use this process, along with existing multi-view datasets, to create synthetic data for training a multi-view harmonization network that is able to reconcile inconsistent observations into a consistent 3D scene. We demonstrate that our world-simulation strategy significantly outperforms traditional augmentation methods in handling real-world scene variations, thereby enabling highly accurate static 3D reconstructions in the presence of a variety of challenging inconsistencies." />
-    <meta name="twitter:image" content="https://alextrevithick.github.io/simvs/img/twitter_image.png" />
+    <meta name="twitter:image" content="https://alextrevithick.com/simvs/img/twitter_image.png" />
     <meta name="twitter:image:alt" content="SimVS Card" />
     <meta property="og:site_name" content="SimVS" />
 
-    <link rel="icon" href="https://alextrevithick.github.io/simvs/img/simvs_logo2.png">
+    <link rel="icon" href="https://alextrevithick.com/simvs/img/simvs_logo2.png">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
@@ -92,7 +93,7 @@
                 </div>
                 <div class="container-fluid text-center">
                     <ul class="list-inline" style="white-space: nowrap; margin:0px 0px 0px 0px;" >
-                        <li><a style="font-size: calc(min(3vw, 15px))" href="https://alextrevithick.github.io/">Alex Trevithick<sup>1,2</sup></a></li>
+                        <li><a style="font-size: calc(min(3vw, 15px))" href="https://alextrevithick.com/">Alex Trevithick<sup>1,2</sup></a></li>
                         <li><a style="font-size: calc(min(3vw, 15px))" href="https://scholar.google.com/citations?user=-KSDNZQAAAAJ&hl=en">Roni Paiss<sup>2</sup></a></li>
                         <li><a style="font-size: calc(min(3vw, 15px))" href="https://henzler.github.io/">Philipp Henzler<sup>3</sup></a></li>
                         <li><a style="font-size: calc(min(3vw, 15px))" href="https://dorverbin.github.io/">Dor Verbin<sup>2</sup></a></li>
@@ -921,11 +922,11 @@
                         <h4 style="text-align: center">BibTeX </h4>
                     </label>
                     <textarea id="bibtex" class="form-control" readonly>
-@article{trevithick2024simvs,
+@inproceedings{trevithick2025simvs,
     title={SimVS: Simulating World Inconsistencies for Robust View Synthesis},
     author={Alex Trevithick and Roni Paiss and Philipp Henzler and Dor Verbin and Rundi Wu and Hadi Alzayer and Ruiqi Gao and Ben Poole and Jonathan T. Barron and Aleksander Holynski and Ravi Ramamoorthi and Pratul P. Srinivasan},
-    journal={arXiv},
-    year={2024}
+    booktitle={Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR)},
+    year={2025}
 }
                         </textarea>
                 </div>

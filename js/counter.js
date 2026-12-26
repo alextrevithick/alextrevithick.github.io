@@ -204,6 +204,7 @@
     }
     if (codecRange) {
       codecRange.addEventListener('pointerdown', function () { codecTouch(); codecStop(); preloadStills(); });
+      codecRange.addEventListener('focus', function () { codecTouch(); codecStop(); });
       codecRange.addEventListener('input', function () {
         codecTouch();
         codecStop();

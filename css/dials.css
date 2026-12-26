@@ -122,7 +122,6 @@
 .push__item.is-on > .dial__tile { outline: 2px solid var(--orange); outline-offset: 2px; }
 .push__item.is-on > .push__label { color: #fff; }
 .dial.is-live .push__item.is-next > .dial__tile { opacity: 0.28; }
-.dial.is-live .push__item.is-next > .push__label { opacity: 0.6; }
 .dial.is-live .push__item:not(.is-on) video { visibility: hidden; }
 .push__pick { display: none; }
 .dial.is-live .push__pick {
@@ -182,6 +181,10 @@
 @media (min-width: 760px) {
   .solved { grid-template-columns: 240px minmax(0, 1fr); }
   .solved > .label { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .solved--large { grid-template-columns: minmax(0, 1fr); }
+  .solved--large > .solved__plot { max-width: 400px; }
 }
 
 .views {

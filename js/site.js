@@ -94,16 +94,51 @@
 
   safe(function () {
     doc.addEventListener('loadeddata', function (ev) {
-      if (isMine(ev.target)) ev.target.classList.add('has-frame');
+      if (!isMine(ev.target)) return;
+      ev.target.classList.add('has-frame');
+      ev.target._tries = 0;
     }, true);
     doc.addEventListener('emptied', function (ev) {
       if (isMine(ev.target)) ev.target.classList.remove('has-frame');
     }, true);
   });
 
+  safe(function () {
+    doc.addEventListener('error', function (ev) {
+      var v = ev.target;
+      if (!isMine(v) || !v.error || !v.getAttribute('src')) return;
+      if (v._bad !== v.getAttribute('src')) { v._bad = v.getAttribute('src'); v._tries = 0; }
+      v._tries++;
+      detach(v);
+      v._wait = v._tries > 3 ? Infinity : Date.now() + 5000;
+      if (v._tries > 3) return;
+      setTimeout(function () {
+        v._wait = 0;
+        var l = v.hasAttribute('data-follow') ? byId(v.getAttribute('data-follow')) : null;
+        if (noAuto || held) attach(v);
+        else if (l && !l.paused) { attach(v); tryPlay(v); }
+        syncVideos();
+      }, 5000);
+    }, true);
+  });
+
+  window.addEventListener('online', function () {
+    mine.forEach(function (v) { v._tries = 0; v._wait = 0; });
+    syncVideos();
+  });
+
+  function groupSeen(v) {
+    var h = window.innerHeight || root.clientHeight || 0;
+    return (followersOf.get(v) || []).some(function (f) {
+      var r = boxOf(f).getBoundingClientRect();
+      return r.height > 0 && Math.min(r.bottom, h) - Math.max(r.top, 0) >= 0.25 * r.height;
+    });
+  }
+
   function playable(v) {
     if (doc.hidden || held || ratioOf(v) < 0.25) return false;
     if (v.closest('[data-inactive]') || v.hasAttribute('data-user-paused')) return false;
+    if (v._wait && Date.now() < v._wait) return false;
     if (v === hoverClip) return true;
     var t = since.get(boxOf(v));
     return !!t && (Date.now() - t) >= 350;
@@ -207,7 +242,7 @@
         return;
       } else if (held && ratioOf(v) > 0) {
         if (v.hasAttribute('controls')) attach(v);
-      } else if (!v.paused && (!noAuto || !playable(v))) {
+      } else if (!v.paused && (!noAuto || !playable(v)) && !(v._tapAt && Date.now() - v._tapAt < 1000) && !(noAuto && !doc.hidden && !held && groupSeen(v))) {
         autoPause(v);
       }
     });
@@ -290,12 +325,47 @@
         tryPlay(f);
       });
       l.addEventListener('pause', function () { autoPause(f); });
+      l.addEventListener('emptied', function () { autoPause(f); });
       l.addEventListener('timeupdate', function () {
-        if (f.paused || f.readyState < 1 || l.readyState < 1) return;
+        if (f.paused || f.seeking || f.readyState < 1 || l.readyState < 1) return;
         if (Math.abs(f.currentTime - l.currentTime) > 0.25) {
           try { f.currentTime = l.currentTime; } catch (e) { /* not seekable yet */ }
         }
       });
+      l.addEventListener('seeked', function () {
+        if (!l.paused || f.readyState < 1) return;
+        try { f.currentTime = l.currentTime; } catch (e) { /* not seekable yet */ }
+      });
+    });
+  });
+
+  safe(function () {
+    videos.forEach(function (l) {
+      var fs = followersOf ? (followersOf.get(l) || []) : [];
+      var group = l.closest('.trio, .duo');
+      if (!fs.length || !group) return;
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'btn group__play';
+      b.textContent = 'Play';
+      b.addEventListener('click', function () {
+        if (!l.paused) { autoPause(l); return; }
+        l._tapAt = Date.now();
+        [l].concat(fs).forEach(function (v) {
+          if (v.offsetParent === null) return;
+          attach(v);
+          tryPlay(v);
+        });
+      });
+      l.addEventListener('play', function () { setText(b, 'Pause'); });
+      l.addEventListener('pause', function () { setText(b, 'Play'); });
+      l.addEventListener('emptied', function () { setText(b, 'Play'); });
+      group.parentNode.insertBefore(b, group.nextSibling);
+      function noControls() {
+        if (!root.classList.contains('autoplay') && !l.hasAttribute('data-keep-controls')) l.removeAttribute('controls');
+      }
+      noControls();
+      panRefresh.push(noControls);
     });
   });
 
@@ -323,6 +393,7 @@
     var img = v.parentNode ? v.parentNode.querySelector('img') : null;
     detach(v);
     v.setAttribute('data-src', src);
+    v._wait = 0;
     if (img && poster && img.getAttribute('src') !== poster) {
       if (small) img.style.backgroundImage = 'url("' + small + '")';
       img.removeAttribute('src');
@@ -422,6 +493,7 @@
       });
       pv.addEventListener('play', function () { setText(pb, 'Pause'); });
       pv.addEventListener('pause', function () { setText(pb, 'Play'); });
+      pv.addEventListener('emptied', function () { setText(pb, 'Play'); });
       view.parentNode.insertBefore(pb, view.nextSibling);
       function panControls() {
         if (root.classList.contains('autoplay')) return;

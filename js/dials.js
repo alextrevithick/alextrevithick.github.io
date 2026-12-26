@@ -159,6 +159,7 @@
     function play(v) {
       if (!v || !v.paused) return;
       v._primed = 2;
+      if (v.error) safe(function () { v.load(); });
       var p;
       try { p = v.play(); } catch (e) { return; }
       if (p && typeof p.catch === 'function') {
@@ -175,6 +176,7 @@
       var v = videos[0];
       if (!v) return;
       want = t;
+      if (v.error) { v._primed = 0; safe(function () { v.load(); }); }   /* the time waits in `want` until the file is back */
       if (v.readyState < 1) { prime(v, saver); return; }
       if (v.seeking) return;
       want = null;
@@ -367,6 +369,11 @@
           setText(playBtn, 'Play');
           paint(true); /* aria-valuetext gets the time the video stopped at */
         } else if (!ours && !v.ended && v === shown) userPlay = false; /* paused with the clip's own controls */
+      });
+      v.addEventListener('error', function () {
+        v._primed = 0;
+        started = false;
+        pause(v);
       });
       if (seek) {
         v.addEventListener('loadedmetadata', onReady);

@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alex Trevithick | Memory, world models, robotics</title>
-<meta name="description" content="Alex Trevithick is a Research Scientist at NVIDIA working on memory, generation, world models, robotics and reconstruction.">
+<meta name="description" content="Alex Trevithick is a Research Scientist at NVIDIA working on visual memory, robotics, world models, video generation and reconstruction.">
 <meta property="og:title" content="Alex Trevithick | Memory, world models, robotics">
-<meta property="og:description" content="Alex Trevithick is a Research Scientist at NVIDIA working on memory, generation, world models, robotics and reconstruction.">
+<meta property="og:description" content="Alex Trevithick is a Research Scientist at NVIDIA working on visual memory, robotics, world models, video generation and reconstruction.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alextrevithick.com/">
+<meta property="og:image" content="https://alextrevithick.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alex Trevithick, Research Scientist, NVIDIA, with three stills from the projects.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EDEEF0">
 <link rel="icon" href="media/icon-48.png?v=1" sizes="48x48" type="image/png">
 <link rel="icon" href="media/icon.svg?v=1" sizes="any" type="image/svg+xml">
@@ -16,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=5ac6d8be">
+<link rel="stylesheet" href="css/site.css?v=8d1fb66d">
 <link rel="stylesheet" href="css/counter.css?v=b8b9a8b8">
-<link rel="stylesheet" href="css/dials.css?v=42c9ec7e">
+<link rel="stylesheet" href="css/dials.css?v=0daa30ce">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +39,7 @@
   ]
 }
 </script>
-<script>document.documentElement.className += ' js';</script>
+<script>document.documentElement.className += ' js'; document.addEventListener('DOMContentLoaded', function () { document.documentElement.classList.add('ready'); });</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -77,9 +82,9 @@
     <figure class="hero__strip">
       <div class="trio">
         <div>
-          <div class="clip clip--own clip--cover" style="--w:400px;--ar:20/11;--pos:50% 0">
-            <img fetchpriority="high" src="media/cm_push_seq_3_end.webp" width="400" height="338" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAABQBQCdASocABgAPv1ysFGrJqSiqAqpYB+JaACsINiBKa7PS8jHe2kEISI3bLVnfW4AKIAA/tbqn5RUFuTjgY1XZdV6GwYVautTbV+QGghmzgUYJpYew2U45c5gBkOWWp1Pkq6ge7QBTu17cCTMay5xZTWHb6k3w70WlzQ20g9LlLFk82DKpeBPw/fAC5g/280zT8N+gNZQb9e3WDgJYNwOsl4OM95QfPJNKjEMXKsbtbbUYkeyJiaWiAJTL1VkoqGAAA==)">
-            <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_push_seq_3.mp4" width="400" height="338" aria-label="A simulated robot arm, seen from its wrist camera, pushes a blue block onto an orange target dot on its third attempt."></video>
+          <div class="clip clip--own clip--cover" style="--w:640px;--ar:20/11">
+            <img fetchpriority="high" src="media/cm_push_tile.webp" width="640" height="352" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASocAA8APv1qrE6rJiQiMAgBYB+JZgCw7BnJfqaJo6EQAAD838BB7k0MlxxQEg7Cq1hqtm1JrYir66WaFnBIjh6ZB33sW1b/2yorwzq3UqBYGP9WT/qAAA==)">
+            <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_push_tile.mp4" width="640" height="352" aria-label="Four pushes in a row, seen from the wrist camera of a simulated robot arm. The blue block ends closer to the orange target dot each time."></video>
           </div>
           <p class="trio__label"><a href="#add-attempts">More attempts</a>: a robot pushes closer to its target on each try.</p>
         </div>
@@ -88,7 +93,7 @@
             <img fetchpriority="high" src="media/m2r_tile_watermill.webp" width="800" height="440" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwAwCdASocAA8APv1oq06rJaOiMAgBYB+JQBOgBDisBVky7AAA8SSiI55NrcwIfA/afIfahCFL22UHaHMRwZpezx3cV/IzO9MLiXy/aNf3ehnyE1XUctFSpqVc0DNBEN2cTRqfQ/6u9X+qorP5Ul6NRYX9MJxgAAA=)">
             <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/m2r_tile_watermill.mp4" width="800" height="440" aria-label="M2R: a stone watermill with a wooden wheel beside an arched bridge. The camera leaves over the bridge to two cottages and returns to the opening view. A small inset shows the coarse mesh the frame is rendered from."></video>
           </div>
-          <p class="trio__label"><a href="#m2r">More places</a>: a world model remembers the watermill it left.</p>
+          <p class="trio__label"><a href="#m2r">More places</a>: a world model remembers the watermill after the camera leaves.</p>
         </div>
         <div>
           <div class="clip clip--own clip--cover" style="--w:1024px;--ar:20/11">
@@ -112,11 +117,11 @@
       <div class="feature__text">
         <p class="label label--case">arXiv 2026</p>
         <h3 class="feature__name">CodecMem</h3>
-        <p>CodecMem uses a video codec as the memory of a video model. A still scene costs nothing and fast motion costs more.</p>
-        <p class="feature__key">18x fewer inference FLOPs than dense attention on the benchmark; first average rank among 12 compressed-memory baselines.</p>
+        <p>CodecMem uses a video codec as the memory of a video model. A still scene costs few or no tokens and fast motion costs more.</p>
+        <p class="feature__key">On our long-context memory benchmark: 18x fewer inference FLOPs than dense attention, and the best average rank against 12 compressed-memory baselines.</p>
         <p class="links">
-          <a href="https://research.nvidia.com/labs/amri/projects/codecmem/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2612.04174" target="_blank" rel="noopener">Paper</a>
+          <a href="https://research.nvidia.com/labs/amri/projects/codecmem/" target="_blank" rel="noopener" aria-label="CodecMem: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2612.04174" target="_blank" rel="noopener" aria-label="CodecMem: paper">Paper</a>
           <a href="#add-time">In a video model</a>
           <a href="#add-attempts">In a robot policy</a>
         </p>
@@ -126,8 +131,8 @@
           <div class="counter__frame">
             <img id="codec-img" src="media/seq/cup_150.jpg" width="640" height="360" loading="lazy" decoding="sync" alt="Wrist-camera view of a robot cup game. Green boxes mark the regions the codec stored for the 4 frames on screen." style="background-image:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASocABAAPv1orE6rJaQiMAgBYB+JbACdMoMrZOO3077Yhnt34Nw9pCjh97oAAP2dfYSgCP9/Fj/JR3WlQonS1pyWsf4NPo+9nOfprhpkDnZZjKrbcQWibBbrBPT29uYhEciICSZZ7ZlB3qgR+3/DduVuANYN+iPxct7a7t4xRFNF6wCbPmZXWcKCw9cA+Q/0xk9Tes3EA6KMRqN7eyno2x6GQAA=)">
             <span class="counter__chip counter__chip--tl">Robot cup game</span>
-            <span class="counter__chip counter__chip--tr"><i class="counter__sw" aria-hidden="true"></i>Codec stored&nbsp;<span id="codec-chip-n">52</span></span>
-            <span class="counter__chip counter__chip--bl">Dense: 340 per window</span>
+            <span class="counter__chip counter__chip--tr"><i class="counter__sw" aria-hidden="true"></i>Codec:&nbsp;<span id="codec-chip-n">52</span>&nbsp;tokens</span>
+            <span class="counter__chip counter__chip--bl">Dense: 340 tokens</span>
           </div>
           <div class="counter__ctl">
             <button type="button" class="btn" id="codec-play">Play</button>
@@ -141,7 +146,7 @@
             <p class="counter__line"><span class="label">Fewer tokens</span> <span class="counter__n" id="codec-ratio">18.1x</span></p>
           </div>
         </div>
-        <figcaption class="cap">Green boxes mark what the codec stored for the 4 frames on screen. Whole clip: 1,430 codec tokens; dense attention keeps every token, 25,840.</figcaption>
+        <figcaption class="cap">Green boxes mark what the codec stored in this view for the 4 frames on screen. Counts cover all three robot cameras. Whole clip: 1,430 tokens against 25,840 for dense attention.</figcaption>
       </figure>
     </article>
 
@@ -150,10 +155,10 @@
         <p class="label label--case">arXiv 2026</p>
         <h3 class="feature__name">M2R</h3>
         <p>A real-time video renderer that stores what it generates on mesh surfaces, so a place looks the same when you return. It runs on worlds written by coding agents.</p>
-        <p class="feature__key">720p at 40 FPS; more than doubles object permanence.</p>
+        <p class="feature__key">720p at 40 FPS; more than doubles the best baseline's object permanence.</p>
         <p class="links">
-          <a href="https://research.nvidia.com/labs/sil/projects/m2r/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2611.32445" target="_blank" rel="noopener">Paper</a>
+          <a href="https://research.nvidia.com/labs/sil/projects/m2r/" target="_blank" rel="noopener" aria-label="M2R: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2611.32445" target="_blank" rel="noopener" aria-label="M2R: paper">Paper</a>
         </p>
       </div>
       <figure class="feature__media" data-sw>
@@ -176,11 +181,11 @@
       <div class="feature__text">
         <p class="label label--case">arXiv 2026</p>
         <h3 class="feature__name">Lyris</h3>
-        <p>Walkthroughs of over three minutes from one photo. A 3D point cloud remembers what the camera has seen and grows as it reaches new places. A vision-language model plans the 3D layout of rooms the camera has not seen.</p>
-        <p class="feature__key">Consistency upon return improved 22% on average; camera error reduced 3.8x.</p>
+        <p>Walkthroughs of over three minutes from one photo. A 3D point cloud remembers what the camera has seen and grows as it reaches new places. A vision-language model plans the 3D layout of areas the camera has not seen.</p>
+        <p class="feature__key">On average against the best baselines: consistency upon return improved 22%; camera error reduced 3.8x.</p>
         <p class="links">
-          <a href="https://research.nvidia.com/labs/sil/projects/lyris/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2611.31239" target="_blank" rel="noopener">Paper</a>
+          <a href="https://research.nvidia.com/labs/sil/projects/lyris/" target="_blank" rel="noopener" aria-label="Lyris: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2611.31239" target="_blank" rel="noopener" aria-label="Lyris: paper">Paper</a>
         </p>
       </div>
       <figure class="feature__media" data-sw>
@@ -213,7 +218,7 @@
 
     <div class="dial" id="add-attempts" role="group" aria-labelledby="add-attempts-h" data-dial="steps" data-auto-ms="2500">
       <p class="dial__kicker"><span class="dial__tag dial__tag--case">CodecMem, in a robot policy</span></p>
-      <h3 class="dial__title" id="add-attempts-h">Add attempts</h3>
+      <h3 class="dial__title" id="add-attempts-h">More attempts</h3>
 
       <div class="dial__stage">
         <ol class="push">
@@ -270,13 +275,13 @@
         <p class="dial__note">The orange dot is the target.</p>
       </div>
       <div class="dial__measured">
-        <div class="solved">
+        <div class="solved solved--large">
           <p class="label">Scenes solved within N attempts</p>
           <div class="solved__plot" data-chart="solved-data">
             <p>After 10 attempts: dense attention 94.8%, CodecMem 92.7%, no memory 68.8%.</p>
           </div>
           <div class="solved__text">
-            <p>96 unseen scenes, in simulation.</p>
+            <p>96 unseen scenes, in simulation. CodecMem uses 4.7x fewer inference FLOPs than dense attention.</p>
           </div>
           <div class="vh">
             <table id="solved-data">
@@ -342,12 +347,12 @@
       <div class="feature__text">
         <p class="label label--case">NeurIPS 2026</p>
         <h3 class="feature__name">DeMiAn</h3>
-        <p>DeMiAn re-labels existing robot demonstrations with dense language: over 1M robot clips and 50K egocentric videos. Policies improve without new demonstrations.</p>
+        <p>DeMiAn re-labels existing demonstrations with dense language about the motion, the scene, the arm pose and the reasoning: over 1M robot clips and 50K first-person videos of people. Policies improve without new demonstrations.</p>
         <p class="feature__key">+5 points on RoboCasa over a task-only baseline.</p>
         <p class="links">
-          <a href="https://pearls-lab.github.io/demian/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2605.17077" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/pearls-lab/demian" target="_blank" rel="noopener">Code</a>
+          <a href="https://pearls-lab.github.io/demian/" target="_blank" rel="noopener" aria-label="DeMiAn: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2605.17077" target="_blank" rel="noopener" aria-label="DeMiAn: paper">Paper</a>
+          <a href="https://github.com/pearls-lab/demian" target="_blank" rel="noopener" aria-label="DeMiAn: code">Code</a>
         </p>
       </div>
       <figure class="feature__media">
@@ -361,25 +366,25 @@
           </div>
           <div class="scrollx" role="group" aria-label="Rollout with the dense instruction. On a small screen it scrolls sideways.">
             <div class="clip" style="--w:672px;--ar:672/298;--pos:50% 100%">
-              <span class="tag">Dense instruction with reasoning</span>
+              <span class="tag">Dense instruction</span>
               <img src="media/demian_comparison.webp" width="1344" height="316" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwAwCdASocAAcALsF+v1+jqysrCwDASxAE6AI/IvnUZubDdPgA/j5TYqI2TXt8yDaZ6k08BKcmu0MyYeZC1iM1GFhRaOViHiPsmZi8khMAh3jeGc3iNyHuQ2HSVzlKj2/D5nXwFMIwAA==)">
-              <video data-follow="demian-l" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/demian_comparison.mp4" width="1344" height="316" aria-label="Rollout with the dense instruction, which adds reasoning about how to open the drawer."></video>
+              <video data-follow="demian-l" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/demian_comparison.mp4" width="1344" height="316" aria-label="Rollout with the dense instruction, which describes how the robot reaches, grips and pulls the handle."></video>
             </div>
           </div>
         </div>
-        <figcaption class="cap">Two rollouts of 'Open the right drawer'. Under each, the instruction the policy reads.</figcaption>
+        <figcaption class="cap">Two rollouts of “Open the right drawer.” Under each, the instruction the policy reads.</figcaption>
       </figure>
     </article>
 
     <article class="feature" id="bridging">
       <div class="feature__text">
         <p class="label label--case">arXiv 2026</p>
-        <h3 class="feature__name">Frontier to Robot</h3>
-        <p>A frontier model writes demonstrations and instructions; a fast local policy learns from them and executes in real time.</p>
+        <h3 class="feature__name">2Bridge</h3>
+        <p>A frontier model runs the robot to make new demonstrations. A fast local policy trains on these and on human ones, then follows the model's instructions.</p>
         <p class="links">
-          <a href="https://pearls-lab.github.io/2bridge/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2610.03615" target="_blank" rel="noopener">Paper</a>
-          <a href="https://github.com/pearls-lab/2bridge" target="_blank" rel="noopener">Code</a>
+          <a href="https://pearls-lab.github.io/2bridge/" target="_blank" rel="noopener" aria-label="2Bridge: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2610.03615" target="_blank" rel="noopener" aria-label="2Bridge: paper">Paper</a>
+          <a href="https://github.com/pearls-lab/2bridge" target="_blank" rel="noopener" aria-label="2Bridge: code">Code</a>
         </p>
       </div>
       <figure class="feature__media">
@@ -425,8 +430,10 @@
         <h3 class="feature__name">World from Motion</h3>
         <p>Turns one video into a dynamic 3D scene you can view from new angles. A video model fills in what the camera never saw.</p>
         <p class="links">
-          <a href="https://research.nvidia.com/labs/amri/projects/world-from-motion/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2607.01202" target="_blank" rel="noopener">Paper</a>
+          <a href="https://research.nvidia.com/labs/amri/projects/world-from-motion/" target="_blank" rel="noopener" aria-label="World from Motion: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2607.01202" target="_blank" rel="noopener" aria-label="World from Motion: paper">Paper</a>
+          <a href="https://github.com/GradientSpaces/World-from-Motion" target="_blank" rel="noopener" aria-label="World from Motion: code">Code</a>
+          <a href="https://huggingface.co/liyzzz/World-from-Motion" target="_blank" rel="noopener" aria-label="World from Motion: weights">Weights</a>
         </p>
       </div>
       <figure class="feature__media pan pan--4" data-sw data-start="3" style="--w:2048px;--ar:2048/384">
@@ -448,12 +455,12 @@
           <button type="button" aria-pressed="true" aria-label="Final scene">Final</button>
         </div>
         <div class="thumbs thumbs--part js-only" role="group" aria-label="Scene shown in the four views">
-          <button type="button" aria-pressed="true" data-src="media/wfm_strip_dancer.mp4" data-poster="media/wfm_strip_dancer.webp" data-label="Four views in step. The input video: a dancer in a red dress spinning in a courtyard. The initial reconstruction from a new viewpoint, smeared and with white holes. The video model's sample for that viewpoint. The final scene rendered from that viewpoint." data-cap="From a new angle the initial reconstruction is smeared; the video model repairs it."><img src="media/wfm_strip_dancer_th.webp" width="2048" height="384" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASocAAUAPv1orU8rJiQiMAgBYB+JZgCdMoR3CQAGyEKpAKlW7t4AAP5AaqnH1+AhmvuL6vetrf4fbW5lS5hX0sOChT9YiIeIxGGgSCkKxjlpcmxlo98mdlKnf5TTLpKs2bO5qP4rtjIAMZoG1iwD6IgT9jd49lF2J5+kSf6yAAA=)"><span>Courtyard</span></button>
-          <button type="button" aria-pressed="false" data-src="media/wfm_strip_shopper.mp4" data-poster="media/wfm_strip_shopper.webp" data-label="Four views in step. The input video: a man in a green jacket walking through a clothing shop. The initial reconstruction from a new, closer viewpoint, mostly white holes. The video model's sample for that viewpoint. The final scene rendered from that viewpoint." data-cap="The initial reconstruction of the shopper has holes; the video model fills them in."><img src="media/wfm_strip_shopper_th.webp" width="2048" height="384" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwAwCdASocAAUAPv1srU8rJiQiMAgBYB+JZwC06BQUYu7mADwsAAD9cHzryJcofAlY3Urc+/B8/pK+h26GU4R8mDVwGEO76pfiJ42IQ7MDVTYjYear/JrwAhUjL3yn02O1nBoGAlAAAA==)"><span>Shop</span></button>
+          <button type="button" aria-pressed="true" data-src="media/wfm_strip_dancer.mp4" data-poster="media/wfm_strip_dancer.webp" data-label="Four views in step. The input video: a dancer in a red dress spinning in a courtyard. The initial reconstruction from a new viewpoint, smeared and with white holes. The video model's sample for that viewpoint. The final scene rendered from that viewpoint." data-cap="From a new angle the initial reconstruction is smeared; the video model repairs the view, and the final scene is refit to it."><img src="media/wfm_strip_dancer_th.webp" width="2048" height="384" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASocAAUAPv1orU8rJiQiMAgBYB+JZgCdMoR3CQAGyEKpAKlW7t4AAP5AaqnH1+AhmvuL6vetrf4fbW5lS5hX0sOChT9YiIeIxGGgSCkKxjlpcmxlo98mdlKnf5TTLpKs2bO5qP4rtjIAMZoG1iwD6IgT9jd49lF2J5+kSf6yAAA=)"><span>Courtyard</span></button>
+          <button type="button" aria-pressed="false" data-src="media/wfm_strip_shopper.mp4" data-poster="media/wfm_strip_shopper.webp" data-label="Four views in step. The input video: a man in a green jacket walking through a clothing shop. The initial reconstruction from a new, closer viewpoint, mostly white holes. The video model's sample for that viewpoint. The final scene rendered from that viewpoint." data-cap="The initial reconstruction of the shopper has holes; the video model fills them in, and the final scene is refit to it."><img src="media/wfm_strip_shopper_th.webp" width="2048" height="384" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwAwCdASocAAUAPv1srU8rJiQiMAgBYB+JZwC06BQUYu7mADwsAAD9cHzryJcofAlY3Urc+/B8/pK+h26GU4R8mDVwGEO76pfiJ42IQ7MDVTYjYear/JrwAhUjL3yn02O1nBoGAlAAAA==)"><span>Shop</span></button>
           <button type="button" aria-pressed="false" data-src="media/wfm_strip_basketball.mp4" data-poster="media/wfm_strip_basketball.webp" data-label="Four views in step. The input video: a man with a basketball in a lab room. The initial reconstruction from a new viewpoint, with a white hole and the man as a faint ghost. The video model's sample for that viewpoint. The final scene rendered from that viewpoint." data-cap="A person with a basketball in a lab, in the same four views."><img src="media/wfm_strip_basketball_th.webp" width="2048" height="384" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQAwCdASocAAUAPv1srE6rJiQiMAgBYB+JZwAAO8tcF47x6FUAAMs/mCDoBUwtxlUvFFXI7RZ+3v0+3DKM4rfvuGRhZSLJ9vuspeaiabXboTwHgWPeEYaOpI6cdIQA)"><span>Lab</span></button>
         </div>
         <p class="links nojs-only"><a href="media/wfm_strip_shopper.mp4">Shop, four views</a><a href="media/wfm_strip_basketball.mp4">Lab, four views</a></p>
-        <figcaption class="cap"><span class="nojs-only">Left to right: input video, initial reconstruction, video model sample, final scene. </span><span data-sw-cap>From a new angle the initial reconstruction is smeared; the video model repairs it.</span></figcaption>
+        <figcaption class="cap"><span class="nojs-only">Left to right: input video, initial reconstruction, video model sample, final scene. </span><span data-sw-cap>From a new angle the initial reconstruction is smeared; the video model repairs the view, and the final scene is refit to it.</span></figcaption>
       </figure>
     </article>
 
@@ -462,9 +469,10 @@
         <p class="label label--case">arXiv 2026</p>
         <h3 class="feature__name">Twin-in-the-Loop</h3>
         <p>Two people act in one generated world. A shared digital twin stores where the objects end up, so what one person moves is there when the other looks.</p>
+        <p class="feature__key">Updating the twin cuts later views that still show the old scene from 29% to 4%.</p>
         <p class="links">
-          <a href="https://twin-in-the-loop.github.io/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2612.13701" target="_blank" rel="noopener">Paper</a>
+          <a href="https://twin-in-the-loop.github.io/" target="_blank" rel="noopener" aria-label="Twin-in-the-Loop: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2612.13701" target="_blank" rel="noopener" aria-label="Twin-in-the-Loop: paper">Paper</a>
         </p>
       </div>
       <figure class="feature__media">
@@ -479,19 +487,19 @@
           <div>
             <div class="clip clip--own" style="--w:720px;--ar:720/720">
               <img src="media/twin_without.webp" width="720" height="720" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACQBQCdASocABwAPv1mrE6rJSQiMBgMAWAfiUAYmw5A2zAXqfQE9EljBRrEXCGNqMOy0yRPAAD+IkKo3VJ6b01F/8+5G8nZv1qaEjL/GxYettcBeTWjJPf/GSeNkMYJdF1v9IrcuUogeKXHrbTZfbOBK+eB5NH22is+o2O7MCRx7uGVbpTXEtlgAAA=)">
-              <video data-follow="twin-lead" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/twin_without.mp4" width="720" height="720" aria-label="Person A looks at the island later. Without the twin the generator still draws a red tube there."></video>
+              <video data-follow="twin-lead" controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/twin_without.mp4" width="720" height="720" aria-label="Person A looks at the island later. The twin was not updated, so the generator still draws the red tube that A took away."></video>
             </div>
-            <p class="trio__label">What A sees later, without the twin</p>
+            <p class="trio__label">What A sees later, twin not updated</p>
           </div>
           <div>
             <div class="clip clip--own" style="--w:720px;--ar:720/720">
               <img src="media/twin_with.webp" width="720" height="720" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwBQCdASocABwAPvlmrk6qpaSiMBgMAVAfCWUAxCR7kBt3XWmGhwhvEFbkkObWhuHLNu11WoAA/ZZc2ULkzVidnomcgWA4oQFcuoic5I9DwoiQrKwDVwaIyglSlTQlS51Xp7g2kwxhUVQpAyR4H3e0Rw05+QPKubReSJLJAQpzSh6B9WkAAA==)">
-              <video id="twin-lead" data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/twin_with.mp4" width="720" height="720" aria-label="Person A looks at the island later. With the twin the jug stands where B left it."></video>
+              <video id="twin-lead" data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/twin_with.mp4" width="720" height="720" aria-label="Person A looks at the island later. The twin was updated, so the jug stands where B left it."></video>
             </div>
-            <p class="trio__label">What A sees later, with the twin</p>
+            <p class="trio__label">What A sees later, twin updated</p>
           </div>
         </div>
-        <figcaption class="cap">The box marks where the twin says the jug is.</figcaption>
+        <figcaption class="cap">Meanwhile A took the red tube away. The box marks where B left the jug.</figcaption>
       </figure>
     </article>
 
@@ -499,10 +507,11 @@
       <div class="feature__text">
         <p class="label label--case">arXiv 2026</p>
         <h3 class="feature__name">EgoUniVerse</h3>
-        <p>Generates first-person video together with the wearer's body motion and head camera, from one image and a line of text. The same model recovers the body and camera from a video.</p>
+        <p>Generates first-person video together with the wearer's body motion and head-camera path, from one image and a line of text. The same model recovers body and camera motion from a video, or generates video that follows a given motion.</p>
+        <p class="feature__key">Halves the world-frame body joint error of the best earlier estimator, on two datasets.</p>
         <p class="links">
-          <a href="https://kyungwoncho.github.io/EgoUniVerse/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2612.37754" target="_blank" rel="noopener">Paper</a>
+          <a href="https://kyungwoncho.github.io/EgoUniVerse/" target="_blank" rel="noopener" aria-label="EgoUniVerse: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2612.37754" target="_blank" rel="noopener" aria-label="EgoUniVerse: paper">Paper</a>
         </p>
       </div>
       <figure class="feature__media">
@@ -525,21 +534,21 @@
 
     <div class="dial" id="add-time" role="group" aria-labelledby="add-time-h" data-dial="seek">
       <p class="dial__kicker"><span class="dial__tag dial__tag--case">CodecMem, in a video model</span></p>
-      <h3 class="dial__title" id="add-time-h">Add time</h3>
+      <h3 class="dial__title" id="add-time-h">More time</h3>
 
       <div class="dial__stage">
         <div class="strip" data-parts data-start="2">
           <div class="strip__view" data-parts-view>
             <div class="dial__tile strip__film" style="--w:1920px;--ar:1920/360">
               <img src="media/cm_longcmp_classroom_scrub.webp" width="1920" height="360" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQAwCdASocAAUALsF+v1+jqysrCwDASzAE6ZQAMvDg3ALTdzvAAP2bCDMVqBB3vKdHKj3WTxE/gMMRs8Pq/jWEnF/75jlMTowl4z3Kpd7gKqYvxCA1U4QXXlOfz61++i3Fl5+gaRdK2qyf3YHrAAAA)">
-              <video controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_longcmp_classroom_scrub.mp4" data-src-narrow="media/cm_longcmp_classroom_scrub_1280.mp4" width="1920" height="360" aria-label="One prompt generated for 60 seconds with three memories, side by side: MosaiChunk, RAVEN, CodecMem. A teacher and a class set off a model volcano in a classroom."></video>
+              <video controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/cm_longcmp_classroom_scrub.mp4" data-src-narrow="media/cm_longcmp_classroom_scrub_1280.mp4" width="1920" height="360" aria-label="One prompt generated for 60 seconds with three methods, side by side: MosaiChunk, RAVEN, CodecMem. A teacher and a class set off a model volcano in a classroom."></video>
               <span class="tag">MosaiChunk</span>
               <span class="tag">RAVEN</span>
               <span class="tag tag--ours">CodecMem</span>
               <i class="strip__snap"></i><i class="strip__snap"></i><i class="strip__snap"></i>
             </div>
           </div>
-          <div class="strip__nav" role="group" aria-label="Memory shown" data-parts-nav>
+          <div class="strip__nav" role="group" aria-label="Method shown" data-parts-nav>
             <button type="button" aria-pressed="false">MosaiChunk</button>
             <button type="button" aria-pressed="false">RAVEN</button>
             <button type="button" aria-pressed="true">CodecMem</button>
@@ -561,7 +570,7 @@
           <span class="dial__time" data-dial-time aria-hidden="true">0:36 of 1:00</span>
         </div>
       </div>
-      <p class="dial__text">One prompt, three kinds of memory. Only CodecMem keeps the volcano for the whole minute.</p>
+      <p class="dial__text">One prompt, three methods built on the same video model, MiniMax-H3. Only CodecMem keeps the volcano for the whole minute.</p>
       <p class="dial__note">Drift was rated by a VLM judge.</p>
     </div>
 
@@ -569,11 +578,11 @@
       <div class="feature__text">
         <p class="label label--case">arXiv 2026</p>
         <h3 class="feature__name">CODaC</h3>
-        <p>Sketch a path in 3D and an object in the picture follows it while the camera moves. One photo of a new object is enough to put it into an existing video.</p>
-        <p class="feature__key">3D object path error down 37% against earlier methods.</p>
+        <p>Sketch a path in 3D and an object in the picture follows it while the camera moves. CODaC can also add a new object to an existing video, from one photo and a sketched path.</p>
+        <p class="feature__key">3D object path error down 37% against the best earlier method.</p>
         <p class="links">
-          <a href="https://mukundvarmat.github.io/CODaC/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2612.08504" target="_blank" rel="noopener">Paper</a>
+          <a href="https://mukundvarmat.github.io/CODaC/" target="_blank" rel="noopener" aria-label="CODaC: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2612.08504" target="_blank" rel="noopener" aria-label="CODaC: paper">Paper</a>
         </p>
       </div>
       <figure class="feature__media">
@@ -590,9 +599,11 @@
         <p class="label label--case">arXiv 2026</p>
         <h3 class="feature__name">Causal PDD</h3>
         <p>Distills a large video model into one that streams video in real time.</p>
+        <p class="feature__key">16 FPS on one GPU, with camera control.</p>
         <p class="links">
-          <a href="https://research.nvidia.com/labs/genair/causal-pdd/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2612.27215" target="_blank" rel="noopener">Paper</a>
+          <a href="https://research.nvidia.com/labs/genair/causal-pdd/" target="_blank" rel="noopener" aria-label="Causal PDD: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2612.27215" target="_blank" rel="noopener" aria-label="Causal PDD: paper">Paper</a>
+          <a href="https://github.com/NVlabs/FastGen" target="_blank" rel="noopener" aria-label="Causal PDD: code">Code</a>
         </p>
       </div>
       <figure class="feature__media" data-sw>
@@ -615,9 +626,10 @@
         <p class="label label--case">NeurIPS 2026</p>
         <h3 class="feature__name">Grounded-Exo2Ego</h3>
         <p>Generates the first-person view of a scene from one third-person video.</p>
+        <p class="feature__key">Object location error down 83% against EgoX in environments not seen in training.</p>
         <p class="links">
-          <a href="https://research.nvidia.com/labs/amri/projects/grounded-exo2ego/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2608.20534" target="_blank" rel="noopener">Paper</a>
+          <a href="https://research.nvidia.com/labs/amri/projects/grounded-exo2ego/" target="_blank" rel="noopener" aria-label="Grounded-Exo2Ego: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2608.20534" target="_blank" rel="noopener" aria-label="Grounded-Exo2Ego: paper">Paper</a>
         </p>
       </div>
       <figure class="feature__media">
@@ -644,7 +656,7 @@
             <p class="trio__label">Real first-person view</p>
           </div>
         </div>
-        <figcaption class="cap">All three show the same moment and play in step.</figcaption>
+        <figcaption class="cap">All three show the same moment. The generated view follows the head-camera path of the real recording.</figcaption>
       </figure>
     </article>
   </div>
@@ -659,12 +671,12 @@
 
     <article class="feature" id="c-cat4d">
       <div class="feature__text">
-        <p class="label label--case">CVPR 2025</p>
+        <p class="label label--case">CVPR 2025, oral</p>
         <h3 class="feature__name">CAT4D</h3>
-        <p>Sample 4D scenes from text, video, or sparse images.</p>
+        <p>Samples 4D scenes from text, video or sparse images.</p>
         <p class="links">
-          <a href="https://cat-4d.github.io/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://arxiv.org/abs/2411.18613" target="_blank" rel="noopener">Paper</a>
+          <a href="https://cat-4d.github.io/" target="_blank" rel="noopener" aria-label="CAT4D: project page">Project page</a>
+          <a href="https://arxiv.org/abs/2411.18613" target="_blank" rel="noopener" aria-label="CAT4D: paper">Paper</a>
         </p>
       </div>
       <figure class="feature__media">
@@ -687,12 +699,12 @@
           <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/realmdreamer_wipe.mp4" width="1620" height="1024" aria-label="RealmDreamer: four generated 3D scenes with the camera moving through each: a marble bust in a rotunda, a desk in an oval office, a boat on a stylized ocean, a bear at a classroom desk."></video>
         </div>
         <div class="thumbs js-only" role="group" aria-label="RealmDreamer clip shown">
-          <button type="button" aria-pressed="true" data-src="media/realmdreamer_wipe.mp4" data-poster="media/realmdreamer_wipe.webp" data-w="1620" data-h="1024" data-label="RealmDreamer: four generated 3D scenes with the camera moving through each: a marble bust in a rotunda, a desk in an oval office, a boat on a stylized ocean, a bear at a classroom desk." data-cap="Four generated 3D scenes, with the camera moving through each."><img src="media/realmdreamer_wipe_th.webp" width="1620" height="1024" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBQCdASocABIAPv1wrVArJqQisBgIAWAfiWIAsO2M7lSa5AC3zkNxR2UoASzozTrcRA82AAD2uw9IHbooS1zYjx8bPxH/oqbK+7AcN7XWWWrXJThTNQj9bqWomFHfgSjafy9HhRKlKWED2yDgVNB3gDV/l9PYget/jugvlkhk4FuZ8w5WyK7q/rD7Mmr3SBs6AXcVL8dfNMKKiiZaR8NgIY0pUUHKvtgrdDcB7OiR6YrXfxZgkvFPHeCMx5ImXb4/yAmMV8f5WMmAOwrT7+tYL2ePYkl/oAAAAA==)"><span>Four scenes</span></button>
-          <button type="button" aria-pressed="false" data-src="media/realmdreamer_image_gate.mp4" data-poster="media/realmdreamer_image_gate.webp" data-w="1024" data-h="512" data-label="RealmDreamer: the Brandenburg Gate as a 3D scene seen from a moving camera. Left, the rendering. Right, its depth map." data-cap="The Brandenburg Gate as a 3D scene: rendering left, depth right."><img src="media/realmdreamer_image_gate_th.webp" width="1024" height="512" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASocAA4ALsF+v1+jqysrCwDAS2AE6OwB7owI+Uc4rfPrk3gphiAA/J6RhliaDUIazmmPMHXH697XJCXFTdSiApvrO3xB8hW4EG4qufn0jfcNIce3aVmdhF5OpCKb7lh7XbrA8ArOMSnZwGm/zFO25pyGych/n/mUdwwKbNFO/s4qLnr4v0AAAA==)"><span>Gate</span></button>
-          <button type="button" aria-pressed="false" data-src="media/realmdreamer_image_conference.mp4" data-poster="media/realmdreamer_image_conference.webp" data-w="1024" data-h="512" data-label="RealmDreamer: a conference room as a 3D scene seen from a moving camera. Left, the rendering. Right, its depth map." data-cap="A conference room as a 3D scene: rendering left, depth right."><img src="media/realmdreamer_image_conference_th.webp" width="1024" height="512" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBQCdASocAA4APv1srE8rJiQiMAgBYB+JbAC7MoMjlMzySXeZGcACmmKIMqQ+xYLZ3uewAMsK/NU0xQaozFon7n1jACwHF45bNCga/3rX+6MIncOgNR1+XiYmqmWTuGX5f48MbesI+DXAmnp59Y/fuKo6o2Ct0SGRPMdr/g4vfw45mTCM0v0pssxub/8TuPw8faDvunwvkmV7/te/jt1/4/z/os18bTYML3NAAAA=)"><span>Conference room</span></button>
+          <button type="button" aria-pressed="true" data-src="media/realmdreamer_wipe.mp4" data-poster="media/realmdreamer_wipe.webp" data-w="1620" data-h="1024" data-label="RealmDreamer: four generated 3D scenes with the camera moving through each: a marble bust in a rotunda, a desk in an oval office, a boat on a stylized ocean, a bear at a classroom desk." data-cap="Four 3D scenes generated from text, with the camera moving through each."><img src="media/realmdreamer_wipe_th.webp" width="1620" height="1024" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBQCdASocABIAPv1wrVArJqQisBgIAWAfiWIAsO2M7lSa5AC3zkNxR2UoASzozTrcRA82AAD2uw9IHbooS1zYjx8bPxH/oqbK+7AcN7XWWWrXJThTNQj9bqWomFHfgSjafy9HhRKlKWED2yDgVNB3gDV/l9PYget/jugvlkhk4FuZ8w5WyK7q/rD7Mmr3SBs6AXcVL8dfNMKKiiZaR8NgIY0pUUHKvtgrdDcB7OiR6YrXfxZgkvFPHeCMx5ImXb4/yAmMV8f5WMmAOwrT7+tYL2ePYkl/oAAAAA==)"><span>Four scenes</span></button>
+          <button type="button" aria-pressed="false" data-src="media/realmdreamer_image_gate.mp4" data-poster="media/realmdreamer_image_gate.webp" data-w="1024" data-h="512" data-label="RealmDreamer: a 3D scene made from one image of the Brandenburg Gate, seen from a moving camera. Left, the rendering. Right, its depth map." data-cap="From one image of the Brandenburg Gate: rendering left, depth right."><img src="media/realmdreamer_image_gate_th.webp" width="1024" height="512" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASocAA4ALsF+v1+jqysrCwDAS2AE6OwB7owI+Uc4rfPrk3gphiAA/J6RhliaDUIazmmPMHXH697XJCXFTdSiApvrO3xB8hW4EG4qufn0jfcNIce3aVmdhF5OpCKb7lh7XbrA8ArOMSnZwGm/zFO25pyGych/n/mUdwwKbNFO/s4qLnr4v0AAAA==)"><span>Gate</span></button>
+          <button type="button" aria-pressed="false" data-src="media/realmdreamer_image_conference.mp4" data-poster="media/realmdreamer_image_conference.webp" data-w="1024" data-h="512" data-label="RealmDreamer: a 3D scene made from one image of a conference room, seen from a moving camera. Left, the rendering. Right, its depth map." data-cap="From one image of a conference room: rendering left, depth right."><img src="media/realmdreamer_image_conference_th.webp" width="1024" height="512" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBQCdASocAA4APv1srE8rJiQiMAgBYB+JbAC7MoMjlMzySXeZGcACmmKIMqQ+xYLZ3uewAMsK/NU0xQaozFon7n1jACwHF45bNCga/3rX+6MIncOgNR1+XiYmqmWTuGX5f48MbesI+DXAmnp59Y/fuKo6o2Ct0SGRPMdr/g4vfw45mTCM0v0pssxub/8TuPw8faDvunwvkmV7/te/jt1/4/z/os18bTYML3NAAAA=)"><span>Conference room</span></button>
         </div>
-        <p class="cap" data-sw-cap>Four generated 3D scenes, with the camera moving through each.</p>
-        <p class="card__text">Sample 3D scenes from text with diffusion.</p>
+        <p class="cap" data-sw-cap>Four 3D scenes generated from text, with the camera moving through each.</p>
+        <p class="card__text">Samples 3D scenes from text or one image with diffusion.</p>
         <p class="links">
           <a href="https://realmdreamer.github.io/" target="_blank" rel="noopener" aria-label="RealmDreamer: project page">Project page</a>
           <a href="https://arxiv.org/abs/2404.07199" target="_blank" rel="noopener" aria-label="RealmDreamer: paper">Paper</a>
@@ -712,13 +724,13 @@
           <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/gnm_hero.mp4" width="1920" height="1080" aria-label="Generative Neural Materials: a rendered still life of about fifteen vases and pots on a wooden table, each in a different material, in a wide view and a close view."></video>
         </div>
         <div class="thumbs js-only" role="group" aria-label="Generative Neural Materials clip shown">
-          <button type="button" aria-pressed="true" data-src="media/gnm_hero.mp4" data-poster="media/gnm_hero.webp" data-w="1920" data-h="1080" data-label="Generative Neural Materials: a rendered still life of about fifteen vases and pots on a wooden table, each in a different material, in a wide view and a close view." data-cap="A still life of vases, each with its own material."><img src="media/gnm_hero_th.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASocABAAPv1urU+rJqQiMAgBYB+JYwCdMoADT5rd8cmK0ldvgFoAAP4TsBgRRbkIoeoJqa1D4HIXnd9nok0SBgwd+m6p6wk7o3tkkVZPp09BVO0SEUnnxKHCymXMruOjopgqbcXRB4qiyec/52bZ8VOoMaxLzO4AAAA=)"><span>Still life</span></button>
+          <button type="button" aria-pressed="true" data-src="media/gnm_hero.mp4" data-poster="media/gnm_hero.webp" data-w="1920" data-h="1080" data-label="Generative Neural Materials: a rendered still life of about fifteen vases and pots on a wooden table, each in a different material, in a wide view and a close view." data-cap="Every surface is a neural material; some were generated from one image."><img src="media/gnm_hero_th.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASocABAAPv1urU+rJqQiMAgBYB+JYwCdMoADT5rd8cmK0ldvgFoAAP4TsBgRRbkIoeoJqa1D4HIXnd9nok0SBgwd+m6p6wk7o3tkkVZPp09BVO0SEUnnxKHCymXMruOjopgqbcXRB4qiyec/52bZ8VOoMaxLzO4AAAA=)"><span>Still life</span></button>
           <button type="button" aria-pressed="false" data-src="media/gnm_etched_glass.mp4" data-poster="media/gnm_etched_glass.webp" data-w="1024" data-h="1024" data-label="Generative Neural Materials: pale blue-gray frosted glass with raised, swirling ridges, under changing light." data-cap="Etched glass with raised swirls."><img src="media/gnm_etched_glass_th.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBQCdASocABwAPv1wq1ErJiOiqA1RYB+JZwDDcBCM7PqUbLfLLEInK+3PT4jxSDWdEAAA/lG7J+1Wk2F3UoZdZCXzlcn5RxohGhimCaSdBHlees67/Gn/GGcuAYcggVNsfxXDt6WFQlRlEIq+h39l6METaGfXBLPKWirkh0AVzq4JsDzZbXrZrTAAAA==)"><span>Etched glass</span></button>
           <button type="button" aria-pressed="false" data-src="media/gnm_fur.mp4" data-poster="media/gnm_fur.webp" data-w="1024" data-h="1024" data-label="Generative Neural Materials: cream and ginger fur under changing light." data-cap="Fur as a neural material."><img src="media/gnm_fur_th.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASocABwAPv1yrVIrJqQiqAqpYB+JQBajcdglkL9tEDaVgoRk5IxRsLkQXFVWsAD+k5dKZ/vhRsJakwVhWxrmAgveQdAxwOqjgb9ruhSRudlMDPnVr0aiayiDCcRfDOn2pXd6KkNXjJXQTQoZXNtnM8kujuRDzp59Fhtr+PZAQ9LYeMgUMjJPdeeSddRJf+HR00wtuxQmeJV3UKMAAAA=)"><span>Fur</span></button>
           <button type="button" aria-pressed="false" data-src="media/gnm_perforated_metal.mp4" data-poster="media/gnm_perforated_metal.webp" data-w="1024" data-h="1024" data-label="Generative Neural Materials: silver sheet metal with a fine grid of small holes, in soft folds with a moving sheen." data-cap="Perforated sheet metal."><img src="media/gnm_perforated_metal_th.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQBACdASocABwAPv1ssFCrJaSisBgIAWAfiWkAAI3fJYYKu/4phmgNb6o7NwRiAAD8U4zJVtdBZkLOc/LgAnmXbS8n+ju6E2bBM1unH2DJ1IuDwVyNgNJXiTR7X8IkzQCgAA==)"><span>Perforated metal</span></button>
         </div>
-        <p class="cap" data-sw-cap>A still life of vases, each with its own material.</p>
-        <p class="card__text">Generate neural materials from an image or a text prompt with diffusion.</p>
+        <p class="cap" data-sw-cap>Every surface is a neural material; some were generated from one image.</p>
+        <p class="card__text">Generates neural materials from an image or a text prompt with diffusion.</p>
         <p class="links">
           <a href="https://cseweb.ucsd.edu/~n2raghavan/webpage/gen_neumat.html" target="_blank" rel="noopener" aria-label="Generative Neural Materials: project page">Project page</a>
           <a href="https://doi.org/10.1145/3721238.3730746" target="_blank" rel="noopener" aria-label="Generative Neural Materials: paper">Paper</a>
@@ -735,13 +747,14 @@
         </header>
         <div class="clip clip--white" style="--w:1920px;--ar:1920/1080">
           <img src="media/simvs_explainer.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASocABAAPv1orE6rJaQiMAgBYB+JZwAAN0/sF4Wp4KpWUAAA/u2NalGId+CsJ3WNT+PfnryfUgzceGeGwOlTkPbfopSIAawnr3VY+wDq9quPeE8XWPonGyk2PlRA3yuEX7Gxl9sV9mkrhAAA)">
-          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/simvs_explainer.mp4" width="1920" height="1080" aria-label="SimVS: a few inconsistent photos of a person in a lobby go into a multiview harmonization model and come out consistent. The radiance field built from them is shown beside the one from CAT3D."></video>
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/simvs_explainer.mp4" width="1920" height="1080" aria-label="SimVS: a few inconsistent photos of a person in a lobby go into a multi-view harmonization model and come out consistent. The radiance field built from them is shown beside the one from CAT3D."></video>
         </div>
-        <p class="cap">Inconsistent photos come out consistent; the 3D result beside CAT3D's.</p>
-        <p class="card__text">Turn inconsistent captures into consistent multiview images through simulation with video models.</p>
+        <p class="cap">Inconsistent photos come out consistent. The 3D result is shown beside that of CAT3D, an earlier method.</p>
+        <p class="card__text">Turns inconsistent captures into consistent multi-view images through simulation with video models.</p>
         <p class="links">
           <a href="https://alextrevithick.com/simvs/" target="_blank" rel="noopener" aria-label="SimVS: project page">Project page</a>
           <a href="https://arxiv.org/abs/2412.07696" target="_blank" rel="noopener" aria-label="SimVS: paper">Paper</a>
+          <a href="https://github.com/alextrevithick/simvs_lighting_dataset" target="_blank" rel="noopener" aria-label="SimVS: dataset">Dataset</a>
         </p>
       </article>
 
@@ -800,12 +813,12 @@
           <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/3dvc_live_portrait.mp4" width="1920" height="1080" aria-label="At the booth, two laptops with webcams. On one screen a visitor's webcam picture becomes a 3D portrait that turns and tilts, then an animated avatar."></video>
         </div>
         <div class="thumbs js-only" role="group" aria-label="3D Videoconferencing clip shown">
-          <button type="button" aria-pressed="true" data-src="media/3dvc_live_portrait.mp4" data-poster="media/3dvc_live_portrait.webp" data-w="1920" data-h="1080" data-label="At the booth, two laptops with webcams. On one screen a visitor's webcam picture becomes a 3D portrait that turns and tilts, then an animated avatar." data-cap="At the booth, a webcam image becomes a 3D portrait, then an avatar."><img src="media/3dvc_live_portrait_th.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBACdASocABAAPv1orE6rJiQiMAgBYB+JYwAAVOOMKKG+SOIsV6XUAAD9I/03+REnEIClMlXTzFx8g2t5SwTVwGjPytNMDyDJmyIr1jL+rZoRap+Fyhe64DhvjHfj7zHCUGMUqXVfiMuNYofu2NwQ559ath/HdeAz9D9pXGEtjId5GPWbXzQYLmi98yYLnKMpU3YvKdKHhfA7n4AAAA==)"><span>Booth</span></button>
+          <button type="button" aria-pressed="true" data-src="media/3dvc_live_portrait.mp4" data-poster="media/3dvc_live_portrait.webp" data-w="1920" data-h="1080" data-label="At the booth, two laptops with webcams. On one screen a visitor's webcam picture becomes a 3D portrait that turns and tilts, then an animated avatar." data-cap="At the SIGGRAPH booth, a webcam image becomes a 3D portrait, then an avatar."><img src="media/3dvc_live_portrait_th.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBACdASocABAAPv1orE6rJiQiMAgBYB+JYwAAVOOMKKG+SOIsV6XUAAD9I/03+REnEIClMlXTzFx8g2t5SwTVwGjPytNMDyDJmyIr1jL+rZoRap+Fyhe64DhvjHfj7zHCUGMUqXVfiMuNYofu2NwQ559ath/HdeAz9D9pXGEtjId5GPWbXzQYLmi98yYLnKMpU3YvKdKHhfA7n4AAAA==)"><span>Booth</span></button>
           <button type="button" aria-pressed="false" data-src="media/3dvc_selfie.mp4" data-poster="media/3dvc_selfie.webp" data-w="1920" data-h="1080" data-label="In a dark booth a person takes a selfie at a laptop. Their face then appears on a small upright 3D display, seen from changing angles." data-cap="A selfie taken at the booth appears as a 3D portrait on a 3D display."><img src="media/3dvc_selfie_th.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASocABAAPv1srE8rJiQiMAgBYB+JZwABH1spAPNtW8e+lb8MAAD+/WDIkanrVvFgnyvJu9GgHlBFovnw5ebjqvwjbIkjbQJ3ucCFhE5ysmoccs37Eu0IW2+6c2YYwxpFYcrTi1OZh6WFO+fAAAA=)"><span>Selfie</span></button>
           <button type="button" aria-pressed="false" data-src="media/3dvc_display_lifting.mp4" data-poster="media/3dvc_display_lifting.webp" data-w="1920" data-h="1080" data-label="A 3D display filmed with a moving camera. It shows a 2D input photo of a person, their head lifted to 3D, and its light field rendering." data-cap="On a 3D display: a 2D image, lifted to 3D, rendered as a light field."><img src="media/3dvc_display_lifting_th.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBACdASocABAAPv1orE6rJiQiMAgBYB+JQBfnBH4bWAfvcMoYHJuzeMgAAP7lCrQXrgr48bLSdrAyPYRi8ytWDmpr3RAm0JSlWjpFbQoCSP6JpCOaVRP4SMPukoAonz3OgYxWiiQNf/G4YzMwtQBpYqrH8jhVMv54o+AcKjvE1tR7bNlctR6+GBt69odmWi63zGqM1aeSzJgkk/hIAA==)"><span>Display</span></button>
           <button type="button" aria-pressed="false" data-src="media/3dvc.mp4" data-poster="media/3dvc.webp" data-w="1920" data-h="1080" data-label="Seen from behind, a person sits at a large display that shows two remote participants as 3D portraits." data-cap="A three-person call: two remote participants appear as 3D portraits."><img src="media/3dvc_th.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASocABAAPv1oq06rJaOiMAgBYB+JZwAAT8G2EVqu5i80uVeAAP7jhXvFX411awx0fFa+Nczc96dxyH7zKcja5lFADpmmJbD/gsFtF8cEmHhjAHsl/OXIxwCZ/Dob4Op2y7tyertwJOUOCXO4TBSH+bLlMGckrc7GOAA=)"><span>Call</span></button>
         </div>
-        <p class="cap" data-sw-cap>At the booth, a webcam image becomes a 3D portrait, then an avatar.</p>
+        <p class="cap" data-sw-cap>At the SIGGRAPH booth, a webcam image becomes a 3D portrait, then an avatar.</p>
         <p class="card__text">Real-time demo for immersive 3D videoconferencing built with Live 3D Portrait.</p>
         <p class="links">
           <a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/" target="_blank" rel="noopener" aria-label="3D Videoconferencing: project page">Project page</a>
@@ -827,7 +840,7 @@
           <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/nerfdiff_chairs.mp4" width="640" height="256" aria-label="NerfDiff: an input image of a chair, three earlier methods, our variants and ground truth, all turning."></video>
         </div>
         <p class="cap">A chair from one image. Top: three earlier methods. Bottom: ours.</p>
-        <p class="card__text">Distill a 3D-aware conditional diffusion model into a triplane NeRF.</p>
+        <p class="card__text">Distills a 3D-aware conditional diffusion model into a triplane NeRF.</p>
         <p class="links">
           <a href="https://jiataogu.me/nerfdiff/" target="_blank" rel="noopener" aria-label="NerfDiff: project page">Project page</a>
           <a href="https://arxiv.org/abs/2302.10109" target="_blank" rel="noopener" aria-label="NerfDiff: paper">Paper</a>
@@ -839,12 +852,12 @@
           <h3 class="card__name"><a href="#p-pvp">PVP</a></h3>
           <p class="label label--case">EGSR 2023</p>
         </header>
-        <div class="clip clip--dark" style="--w:1920px;--ar:1920/1080">
-          <img src="media/pvp_editing.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASocABAALsF+v1+jqysrCwDASxgF2QLmMDX/7tX+qF1b+wyPwAD++E5rPS+zVH7ebNjvuo7CDXwSiXQNjpGkMKWDNEgOePY9OqrlSs61YUUo9/K3JgMTBTNcWhfk0ebaxKcAAA==)">
-          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/pvp_editing.mp4" width="1920" height="1080" aria-label="PVP: a portrait video and the same video edited to add eyeglasses."></video>
+        <div class="clip clip--dark" style="--w:1536px;--ar:1536/864">
+          <img src="media/pvp_pose.webp" width="1536" height="864" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASocABAAPv1srU8rJiQiMAgBYB+JYgCdGaAAYlX96qqFz1f9UAygq+AA/u+QzmMdf+IivutgO0+ZjUWucEjcoSzvQwTycAIUHCrKYqtIZVt9hw2P5nzI/vsOgPmmVzdtjxgtchfXzLis0ntA7VXq4UQNfZI7saiuOLPCR4/IAx0JUllZn2dNjdWh2cSwUjJH9Fj2AA==)">
+          <video data-auto controls muted loop playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="media/pvp_pose.mp4" width="1536" height="864" aria-label="PVP: one portrait shown twice with the same expression. On the left the head tilts up and down, on the right it turns from side to side."></video>
         </div>
-        <p class="cap">The original video beside the same video edited to add eyeglasses.</p>
-        <p class="card__text">Use the StyleGAN latent space for multi-view consistent edits in real time.</p>
+        <p class="cap">One portrait with its head pose changed, up and down at left and side to side at right.</p>
+        <p class="card__text">Uses the StyleGAN latent space for multi-view consistent edits in real time.</p>
         <p class="links">
           <a href="https://cseweb.ucsd.edu//~viscomp/projects/EGSR23PVP/" target="_blank" rel="noopener" aria-label="PVP: project page">Project page</a>
           <a href="https://arxiv.org/pdf/2306.17123.pdf" target="_blank" rel="noopener" aria-label="PVP: paper">Paper</a>
@@ -865,7 +878,6 @@
         <p class="links">
           <a href="https://arxiv.org/abs/2010.04595" target="_blank" rel="noopener" aria-label="GRF: paper">Paper</a>
           <a href="https://github.com/alextrevithick/GRF" target="_blank" rel="noopener" aria-label="GRF: code">Code</a>
-          <a href="https://www.youtube.com/watch?v=nyLqnyMGfqs" target="_blank" rel="noopener" aria-label="GRF: video">Video</a>
         </p>
       </article>
 
@@ -875,7 +887,9 @@
 
 <section class="sec" id="highlights" aria-labelledby="highlights-h">
   <div class="wrap">
-    <h2 class="label" id="highlights-h">Highlights</h2>
+    <header class="area">
+      <h2 class="area__h" id="highlights-h">Highlights</h2>
+    </header>
     <ol class="log">
       <li><span class="log__y">2026</span><p>Five new papers in December: <a href="#egouniverse">EgoUniVerse</a>, <a href="#causalpdd">Causal PDD</a>, <a href="#twin">Twin-in-the-Loop</a>, <a href="#codac">CODaC</a> and <a href="#codecmem">CodecMem</a>.</p></li>
       <li><span class="log__y">2026</span><p>Spoke on the panel at the <a href="https://continual-world-models-workshop.github.io/" target="_blank" rel="noopener">Continual World Models workshop</a> at NeurIPS.</p></li>
@@ -895,7 +909,7 @@
     </header>
     <div class="about about--two">
       <div class="about__text">
-        <p>I'm a Research Scientist at NVIDIA. I work on memory, generation, world models, robotics and reconstruction.</p>
+        <p>I'm a Research Scientist at NVIDIA. I work on visual memory, robotics, world models, video generation and reconstruction.</p>
         <p>I did my Ph.D. at UC San Diego with <a href="https://cseweb.ucsd.edu/~ravir/" target="_blank" rel="noopener">Ravi Ramamoorthi</a>, supported by an NSF Graduate Research Fellowship, and spent time at Google DeepMind and the Max Planck Institute for Informatics. My Ph.D. work was on 3D and 4D reconstruction and generation. One of those projects, Live 3D Portrait, was shown in <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener">Jensen Huang's Computex 2023 keynote</a>.</p>
         <h3 class="label">Looking ahead</h3>
         <p>Language models, video models and robots are starting to require reasoning over longer horizons of visual information. I envision a system which can ingest an arbitrary amount of context and consistently improve with more.</p>
@@ -942,8 +956,8 @@
         <div class="prow__meta">
           <p class="label label--case">arXiv 2026</p>
           <p class="links">
-            <a href="https://kyungwoncho.github.io/EgoUniVerse/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2612.37754" target="_blank" rel="noopener">Paper</a>
+            <a href="https://kyungwoncho.github.io/EgoUniVerse/" target="_blank" rel="noopener" aria-label="EgoUniVerse: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2612.37754" target="_blank" rel="noopener" aria-label="EgoUniVerse: paper">Paper</a>
             <a href="#egouniverse" aria-label="EgoUniVerse on this page">On this page</a>
           </p>
         </div>
@@ -958,8 +972,9 @@
         <div class="prow__meta">
           <p class="label label--case">Causal PDD, arXiv 2026</p>
           <p class="links">
-            <a href="https://research.nvidia.com/labs/genair/causal-pdd/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2612.27215" target="_blank" rel="noopener">Paper</a>
+            <a href="https://research.nvidia.com/labs/genair/causal-pdd/" target="_blank" rel="noopener" aria-label="Causal PDD: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2612.27215" target="_blank" rel="noopener" aria-label="Causal PDD: paper">Paper</a>
+            <a href="https://github.com/NVlabs/FastGen" target="_blank" rel="noopener" aria-label="Causal PDD: code">Code</a>
             <a href="#causalpdd" aria-label="Causal PDD on this page">On this page</a>
           </p>
         </div>
@@ -974,8 +989,8 @@
         <div class="prow__meta">
           <p class="label label--case">arXiv 2026</p>
           <p class="links">
-            <a href="https://twin-in-the-loop.github.io/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2612.13701" target="_blank" rel="noopener">Paper</a>
+            <a href="https://twin-in-the-loop.github.io/" target="_blank" rel="noopener" aria-label="Twin-in-the-Loop: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2612.13701" target="_blank" rel="noopener" aria-label="Twin-in-the-Loop: paper">Paper</a>
             <a href="#twin" aria-label="Twin-in-the-Loop on this page">On this page</a>
           </p>
         </div>
@@ -990,8 +1005,8 @@
         <div class="prow__meta">
           <p class="label label--case">arXiv 2026</p>
           <p class="links">
-            <a href="https://mukundvarmat.github.io/CODaC/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2612.08504" target="_blank" rel="noopener">Paper</a>
+            <a href="https://mukundvarmat.github.io/CODaC/" target="_blank" rel="noopener" aria-label="CODaC: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2612.08504" target="_blank" rel="noopener" aria-label="CODaC: paper">Paper</a>
             <a href="#codac" aria-label="CODaC on this page">On this page</a>
           </p>
         </div>
@@ -1006,8 +1021,8 @@
         <div class="prow__meta">
           <p class="label label--case">arXiv 2026</p>
           <p class="links">
-            <a href="https://research.nvidia.com/labs/amri/projects/codecmem/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2612.04174" target="_blank" rel="noopener">Paper</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/codecmem/" target="_blank" rel="noopener" aria-label="CodecMem: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2612.04174" target="_blank" rel="noopener" aria-label="CodecMem: paper">Paper</a>
             <a href="#codecmem" aria-label="CodecMem on this page">On this page</a>
           </p>
         </div>
@@ -1022,8 +1037,8 @@
         <div class="prow__meta">
           <p class="label label--case">M2R, arXiv 2026</p>
           <p class="links">
-            <a href="https://research.nvidia.com/labs/sil/projects/m2r/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2611.32445" target="_blank" rel="noopener">Paper</a>
+            <a href="https://research.nvidia.com/labs/sil/projects/m2r/" target="_blank" rel="noopener" aria-label="M2R: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2611.32445" target="_blank" rel="noopener" aria-label="M2R: paper">Paper</a>
             <a href="#m2r" aria-label="M2R on this page">On this page</a>
           </p>
         </div>
@@ -1038,8 +1053,8 @@
         <div class="prow__meta">
           <p class="label label--case">arXiv 2026</p>
           <p class="links">
-            <a href="https://research.nvidia.com/labs/sil/projects/lyris/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2611.31239" target="_blank" rel="noopener">Paper</a>
+            <a href="https://research.nvidia.com/labs/sil/projects/lyris/" target="_blank" rel="noopener" aria-label="Lyris: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2611.31239" target="_blank" rel="noopener" aria-label="Lyris: paper">Paper</a>
             <a href="#lyris" aria-label="Lyris on this page">On this page</a>
           </p>
         </div>
@@ -1052,12 +1067,12 @@
           <p class="prow__authors">Bosung Kim, <b>Alexander Trevithick</b>, Ruiyi Wang, Prithviraj Ammanabrolu</p>
         </div>
         <div class="prow__meta">
-          <p class="label label--case">Frontier to Robot, arXiv 2026</p>
+          <p class="label label--case">2Bridge, arXiv 2026</p>
           <p class="links">
-            <a href="https://pearls-lab.github.io/2bridge/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2610.03615" target="_blank" rel="noopener">Paper</a>
-            <a href="https://github.com/pearls-lab/2bridge" target="_blank" rel="noopener">Code</a>
-            <a href="#bridging" aria-label="Frontier to Robot on this page">On this page</a>
+            <a href="https://pearls-lab.github.io/2bridge/" target="_blank" rel="noopener" aria-label="2Bridge: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2610.03615" target="_blank" rel="noopener" aria-label="2Bridge: paper">Paper</a>
+            <a href="https://github.com/pearls-lab/2bridge" target="_blank" rel="noopener" aria-label="2Bridge: code">Code</a>
+            <a href="#bridging" aria-label="2Bridge on this page">On this page</a>
           </p>
         </div>
       </article>
@@ -1071,8 +1086,8 @@
         <div class="prow__meta">
           <p class="label label--case">NeurIPS 2026</p>
           <p class="links">
-            <a href="https://research.nvidia.com/labs/amri/projects/grounded-exo2ego/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2608.20534" target="_blank" rel="noopener">Paper</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/grounded-exo2ego/" target="_blank" rel="noopener" aria-label="Grounded-Exo2Ego: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2608.20534" target="_blank" rel="noopener" aria-label="Grounded-Exo2Ego: paper">Paper</a>
             <a href="#exo2ego" aria-label="Grounded-Exo2Ego on this page">On this page</a>
           </p>
         </div>
@@ -1087,8 +1102,10 @@
         <div class="prow__meta">
           <p class="label label--case">NeurIPS 2026</p>
           <p class="links">
-            <a href="https://research.nvidia.com/labs/amri/projects/world-from-motion/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2607.01202" target="_blank" rel="noopener">Paper</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/world-from-motion/" target="_blank" rel="noopener" aria-label="World from Motion: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2607.01202" target="_blank" rel="noopener" aria-label="World from Motion: paper">Paper</a>
+            <a href="https://github.com/GradientSpaces/World-from-Motion" target="_blank" rel="noopener" aria-label="World from Motion: code">Code</a>
+            <a href="https://huggingface.co/liyzzz/World-from-Motion" target="_blank" rel="noopener" aria-label="World from Motion: weights">Weights</a>
             <a href="#wfm" aria-label="World from Motion on this page">On this page</a>
           </p>
         </div>
@@ -1098,14 +1115,14 @@
         <img class="prow__thumb" src="media/thumb_demian.jpg" width="240" height="135" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASocABAAPv1qrE6rJiQiMAgBYB+JbACdOUB1f6BABBexqR27jH4lAADcHvWk+3JZ7PSxzbiEIGslF+oS+AhNlvS9GBaNqhpfCF/XHzIUieulagOmCZhxmBpzMjfzIyvseV0pBIuli19P8mlj7y/l9Aayd1CWzmw+jxX2GjXh/6LezbGT+WbTmzsWSkFmfAAA)">
         <div class="prow__main">
           <h4 class="prow__title"><a href="https://pearls-lab.github.io/demian/" target="_blank" rel="noopener">How to Instruct Your Robot: Dense Language Annotations Power Robot Policy Learning</a></h4>
-          <p class="prow__authors">Bosung Kim, Ruiyi Wang, David Acuna, Jaehun Jung, <b>Alexander Trevithick</b>, Brandon Cui, Yejin Choi, Prithviraj Ammanabrolu</p>
+          <p class="prow__authors">Bosung Kim*, Ruiyi Wang*, David Acuna, Jaehun Jung, <b>Alexander Trevithick</b>, Brandon Cui, Yejin Choi, Prithviraj Ammanabrolu</p>
         </div>
         <div class="prow__meta">
           <p class="label label--case">DeMiAn, NeurIPS 2026</p>
           <p class="links">
-            <a href="https://pearls-lab.github.io/demian/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2605.17077" target="_blank" rel="noopener">Paper</a>
-            <a href="https://github.com/pearls-lab/demian" target="_blank" rel="noopener">Code</a>
+            <a href="https://pearls-lab.github.io/demian/" target="_blank" rel="noopener" aria-label="DeMiAn: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2605.17077" target="_blank" rel="noopener" aria-label="DeMiAn: paper">Paper</a>
+            <a href="https://github.com/pearls-lab/demian" target="_blank" rel="noopener" aria-label="DeMiAn: code">Code</a>
             <a href="#demian" aria-label="DeMiAn on this page">On this page</a>
           </p>
         </div>
@@ -1119,13 +1136,13 @@
         <img class="prow__thumb" src="media/thumb_gnm.jpg" width="240" height="135" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASocABAAPv1urU+rJqQiMAgBYB+JYwCdACHf3jzOOz/qT6gsAP4TsBgRRdIKMr3UeOqZ9RZuZYW5I9B6W4DBg79N1T1hJ3RvbJIqyfTp6Cr5UcGGxKP4dEot4dgevC0OTBz0a97CphMX5wmjNWpZtrrBPoAAAA==)">
         <div class="prow__main">
           <h4 class="prow__title"><a href="https://cseweb.ucsd.edu/~n2raghavan/webpage/gen_neumat.html" target="_blank" rel="noopener">Generative Neural Materials</a></h4>
-          <p class="prow__authors">Nithin Raghavan, Krishna Mullia, <b>Alex Trevithick</b>, Fujun Luan, Miloš Hašan, Ravi Ramamoorthi</p>
+          <p class="prow__authors">Nithin Raghavan*, Krishna Mullia*, <b>Alex Trevithick</b>, Fujun Luan, Miloš Hašan, Ravi Ramamoorthi</p>
         </div>
         <div class="prow__meta">
           <p class="label label--case">SIGGRAPH 2025</p>
           <p class="links">
-            <a href="https://cseweb.ucsd.edu/~n2raghavan/webpage/gen_neumat.html" target="_blank" rel="noopener">Project page</a>
-            <a href="https://doi.org/10.1145/3721238.3730746" target="_blank" rel="noopener">Paper</a>
+            <a href="https://cseweb.ucsd.edu/~n2raghavan/webpage/gen_neumat.html" target="_blank" rel="noopener" aria-label="Generative Neural Materials: project page">Project page</a>
+            <a href="https://doi.org/10.1145/3721238.3730746" target="_blank" rel="noopener" aria-label="Generative Neural Materials: paper">Paper</a>
             <a href="#c-gnm" aria-label="Generative Neural Materials on this page">On this page</a>
           </p>
         </div>
@@ -1140,8 +1157,9 @@
         <div class="prow__meta">
           <p class="label label--case">CVPR 2025</p>
           <p class="links">
-            <a href="https://alextrevithick.com/simvs/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2412.07696" target="_blank" rel="noopener">Paper</a>
+            <a href="https://alextrevithick.com/simvs/" target="_blank" rel="noopener" aria-label="SimVS: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2412.07696" target="_blank" rel="noopener" aria-label="SimVS: paper">Paper</a>
+            <a href="https://github.com/alextrevithick/simvs_lighting_dataset" target="_blank" rel="noopener" aria-label="SimVS: dataset">Dataset</a>
             <a href="#c-simvs" aria-label="SimVS on this page">On this page</a>
           </p>
         </div>
@@ -1154,10 +1172,10 @@
           <p class="prow__authors">Rundi Wu, Ruiqi Gao, Ben Poole, <b>Alex Trevithick</b>, Changxi Zheng, Jonathan T. Barron, Aleksander Holynski</p>
         </div>
         <div class="prow__meta">
-          <p class="label label--case">CVPR 2025</p>
+          <p class="label label--case">CVPR 2025, oral</p>
           <p class="links">
-            <a href="https://cat-4d.github.io/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2411.18613" target="_blank" rel="noopener">Paper</a>
+            <a href="https://cat-4d.github.io/" target="_blank" rel="noopener" aria-label="CAT4D: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2411.18613" target="_blank" rel="noopener" aria-label="CAT4D: paper">Paper</a>
             <a href="#c-cat4d" aria-label="CAT4D on this page">On this page</a>
           </p>
         </div>
@@ -1172,9 +1190,9 @@
         <div class="prow__meta">
           <p class="label label--case">3DV 2025</p>
           <p class="links">
-            <a href="https://realmdreamer.github.io/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2404.07199" target="_blank" rel="noopener">Paper</a>
-            <a href="https://github.com/jaidevshriram/realmdreamer" target="_blank" rel="noopener">Code</a>
+            <a href="https://realmdreamer.github.io/" target="_blank" rel="noopener" aria-label="RealmDreamer: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2404.07199" target="_blank" rel="noopener" aria-label="RealmDreamer: paper">Paper</a>
+            <a href="https://github.com/jaidevshriram/realmdreamer" target="_blank" rel="noopener" aria-label="RealmDreamer: code">Code</a>
             <a href="#c-realmdreamer" aria-label="RealmDreamer on this page">On this page</a>
           </p>
         </div>
@@ -1193,9 +1211,9 @@
         <div class="prow__meta">
           <p class="label label--case">WYSIWYG, CVPR 2024</p>
           <p class="links">
-            <a href="https://research.nvidia.com/labs/amri/projects/wysiwyg/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://research.nvidia.com/labs/amri/projects/wysiwyg/media/WYSIWYG.pdf" target="_blank" rel="noopener">Paper</a>
-            <a href="https://www.youtube.com/watch?v=rA3PreBTIac" target="_blank" rel="noopener">Video</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/wysiwyg/" target="_blank" rel="noopener" aria-label="WYSIWYG: project page">Project page</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/wysiwyg/media/WYSIWYG.pdf" target="_blank" rel="noopener" aria-label="WYSIWYG: paper">Paper</a>
+            <a href="https://www.youtube.com/watch?v=rA3PreBTIac" target="_blank" rel="noopener" aria-label="WYSIWYG: video">Video</a>
             <a href="#c-wysiwyg" aria-label="WYSIWYG on this page">On this page</a>
           </p>
         </div>
@@ -1208,22 +1226,22 @@
       <article class="prow" id="p-3dvc">
         <img class="prow__thumb" src="media/thumb_3dvc.jpg" width="240" height="135" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABQBACdASocABAAPv1srE6rJiQiMAgBYB+JQBbdBLg/srkJ3yiUImAZWoXAAP6ovMNPzIueAHB0CJrNQ3Mu6jHfyBsAm1w1hwaIN9GsevxcVJ5TxEXtXBG3Gt53pfD6ggPjySGIZgXnoFxp/E01uISfmcTU/EEP/FgQC767dJioQhXV5p30Pz6DCf1j1pSUfNi73qnPcuZUr9+AtysJ95+X/hG+S+Abn+5I8ReqZkSRpYL6KMQR0AAA)">
         <div class="prow__main">
-          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/" target="_blank" rel="noopener">AI-mediated 3D Videoconferencing</a></h4>
-          <p class="prow__authors">Michael Stengel, Koki Nagano, Chao Liu, Matthew Chan, <b>Alex Trevithick</b>, Shalini De Mello, Jonghyun Kim, David Luebke, Amrita Mazumdar, Shengze Wang, Mayoore Jaiswal</p>
+          <h4 class="prow__title"><a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/" target="_blank" rel="noopener">AI-Mediated 3D Video Conferencing</a></h4>
+          <p class="prow__authors">Michael Stengel, Koki Nagano, Chao Liu, Matthew Chan, <b>Alex Trevithick</b>, Shalini De Mello, Jonghyun Kim, David Luebke. Additional contributors: Amrita Mazumdar, Shengze Wang, Mayoore Jaiswal</p>
         </div>
         <div class="prow__meta">
           <p class="label label--case">SIGGRAPH Emerging Technologies 2023</p>
           <p class="links">
-            <a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/media/etech_abstract.pdf" target="_blank" rel="noopener">Paper</a>
-            <a href="https://www.youtube.com/watch?v=sZefJHL8X_4" target="_blank" rel="noopener">Video</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/" target="_blank" rel="noopener" aria-label="3D Videoconferencing: project page">Project page</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/3dvc-siggraph-etech/media/etech_abstract.pdf" target="_blank" rel="noopener" aria-label="3D Videoconferencing: paper">Paper</a>
+            <a href="https://www.youtube.com/watch?v=sZefJHL8X_4" target="_blank" rel="noopener" aria-label="3D Videoconferencing: video">Video</a>
             <a href="#c-3dvc" aria-label="3D Videoconferencing on this page">On this page</a>
           </p>
         </div>
       </article>
 
       <article class="prow" id="p-pvp">
-        <img class="prow__thumb" src="media/thumb_pvp.jpg" width="240" height="135" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASocABAALsF+v1+jqysrCwDASxgF2QLmMDXoOSUqYZ+26zKAAP74Tms9L8l7n5VIyX6owuTNxXIe3Dlv8+xzgQDhetfYnQIL2R/TEfjJQ2bZ7Kvrfbbobb7Y0YSAwMrWJTgAAA==)">
+        <img class="prow__thumb" src="media/thumb_pvp_pose.jpg" width="240" height="135" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBACdASocABAAPv1oq06rJaOiMAgBYB+JYgCdACKLP0eOlHz6f2yr0C3cgAD+75DOYx1/4iK+62A7T5mNRa5wSNyhLO9DBPJwAk47e79caXwovS+JdXop3BSCc+xDnwjmZQ5/uNJZIOUdfHGae+txkvY4fIeMg29IXTJDz1d2qNrvQxCQD17dvL3tkkL+9u3VN/gEN4F+2Gf7EgAAAA==)">
         <div class="prow__main">
           <h4 class="prow__title"><a href="https://cseweb.ucsd.edu//~viscomp/projects/EGSR23PVP/" target="_blank" rel="noopener">PVP: Personalized Video Prior for Editable Dynamic Portraits using StyleGAN</a></h4>
           <p class="prow__authors">Kai-En Lin, <b>Alex Trevithick</b>, Keli Cheng, Michel Sarkis, Mohsen Ghafoorian, Ning Bi, Gerhard Reitmayr, Ravi Ramamoorthi</p>
@@ -1231,8 +1249,8 @@
         <div class="prow__meta">
           <p class="label label--case">EGSR 2023</p>
           <p class="links">
-            <a href="https://cseweb.ucsd.edu//~viscomp/projects/EGSR23PVP/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/pdf/2306.17123.pdf" target="_blank" rel="noopener">Paper</a>
+            <a href="https://cseweb.ucsd.edu//~viscomp/projects/EGSR23PVP/" target="_blank" rel="noopener" aria-label="PVP: project page">Project page</a>
+            <a href="https://arxiv.org/pdf/2306.17123.pdf" target="_blank" rel="noopener" aria-label="PVP: paper">Paper</a>
             <a href="#c-pvp" aria-label="PVP on this page">On this page</a>
           </p>
         </div>
@@ -1247,11 +1265,11 @@
         <div class="prow__meta">
           <p class="label label--case">SIGGRAPH 2023</p>
           <p class="links">
-            <a href="https://research.nvidia.com/labs/amri/projects/lp3d/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2305.02310" target="_blank" rel="noopener">Paper</a>
-            <a href="https://www.youtube.com/watch?v=IbA8oApHWNs" target="_blank" rel="noopener">Video</a>
-            <a href="https://www.youtube.com/watch?v=CyIqd_HR6rY" target="_blank" rel="noopener">Two Minute Papers</a>
-            <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener">Computex keynote</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/lp3d/" target="_blank" rel="noopener" aria-label="Live 3D Portrait: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2305.02310" target="_blank" rel="noopener" aria-label="Live 3D Portrait: paper">Paper</a>
+            <a href="https://www.youtube.com/watch?v=IbA8oApHWNs" target="_blank" rel="noopener" aria-label="Live 3D Portrait: video">Video</a>
+            <a href="https://www.youtube.com/watch?v=CyIqd_HR6rY" target="_blank" rel="noopener" aria-label="Live 3D Portrait: Two Minute Papers">Two Minute Papers</a>
+            <a href="https://youtu.be/i-wpzS9ZsCs?t=3894" target="_blank" rel="noopener" aria-label="Live 3D Portrait: Computex keynote">Computex keynote</a>
             <a href="#c-lp3d" aria-label="Live 3D Portrait on this page">On this page</a>
           </p>
         </div>
@@ -1266,8 +1284,8 @@
         <div class="prow__meta">
           <p class="label label--case">ICML 2023</p>
           <p class="links">
-            <a href="https://jiataogu.me/nerfdiff/" target="_blank" rel="noopener">Project page</a>
-            <a href="https://arxiv.org/abs/2302.10109" target="_blank" rel="noopener">Paper</a>
+            <a href="https://jiataogu.me/nerfdiff/" target="_blank" rel="noopener" aria-label="NerfDiff: project page">Project page</a>
+            <a href="https://arxiv.org/abs/2302.10109" target="_blank" rel="noopener" aria-label="NerfDiff: paper">Paper</a>
             <a href="#c-nerfdiff" aria-label="NerfDiff on this page">On this page</a>
           </p>
         </div>
@@ -1280,15 +1298,14 @@
       <article class="prow" id="p-grf">
         <img class="prow__thumb" src="media/thumb_grf.jpg" width="240" height="135" loading="lazy" decoding="async" alt="" style="background-image:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBACdASocABAAPv1orE6rJaQiMAgBYB+JZACdAYwwmN5PfOtKHv/2Lc7rgAD8VC+fjz5z+EjLSwx+CVY+fsvEmNDeDt9ZZ9FdV051u1ktc3umIaTIvC1uEFnmzKO9Rv7DdXzhRxNfV6Rs2ZrZ/heZ1QNmSTv5aKcNHzoGgos1yrKp0jzd3qCirf+thPZAA81J8QIruYxT0AO1hVQAAA==)">
         <div class="prow__main">
-          <h4 class="prow__title"><a href="https://arxiv.org/abs/2010.04595" target="_blank" rel="noopener">GRF: Learning a General Radiance Field for 3D Scene Representation and Rendering</a></h4>
+          <h4 class="prow__title"><a href="https://arxiv.org/abs/2010.04595" target="_blank" rel="noopener">GRF: Learning a General Radiance Field for 3D Representation and Rendering</a></h4>
           <p class="prow__authors"><b>Alex Trevithick</b>, Bo Yang</p>
         </div>
         <div class="prow__meta">
           <p class="label label--case">ICCV 2021</p>
           <p class="links">
-            <a href="https://arxiv.org/abs/2010.04595" target="_blank" rel="noopener">Paper</a>
-            <a href="https://github.com/alextrevithick/GRF" target="_blank" rel="noopener">Code</a>
-            <a href="https://www.youtube.com/watch?v=nyLqnyMGfqs" target="_blank" rel="noopener">Video</a>
+            <a href="https://arxiv.org/abs/2010.04595" target="_blank" rel="noopener" aria-label="GRF: paper">Paper</a>
+            <a href="https://github.com/alextrevithick/GRF" target="_blank" rel="noopener" aria-label="GRF: code">Code</a>
             <a href="#c-grf" aria-label="GRF on this page">On this page</a>
           </p>
         </div>
@@ -1337,9 +1354,9 @@
 <p class="vh" id="sr-status" aria-live="polite"></p>
 
 <script src="js/stills.js?v=cef196a5" defer></script>
-<script src="js/site.js?v=2cd5eeb1" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/site.js?v=b081219f" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script src="js/nav.js?v=f21ad8f1" defer></script>
-<script src="js/counter.js?v=1adba04f" defer></script>
-<script src="js/dials.js?v=5a71d6ab" defer></script>
+<script src="js/counter.js?v=3faebdda" defer></script>
+<script src="js/dials.js?v=3f7de872" defer></script>
 </body>
 </html>
